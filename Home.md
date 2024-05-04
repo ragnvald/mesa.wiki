@@ -1,3 +1,3 @@
 The MESA (Methods for Environmental Sensitivity Assessment) method and tool are innovative approaches used to assess and map environmental sensitivity in relation to potential pollution incidents, particularly in the context of the petroleum industry. MESA provides a systematic framework for evaluating the vulnerability and sensitivity of various environmental assets, such as coastal areas, ecosystems, and wildlife, to potential pollution impacts.
-| style="vertical-align: top"|<youtube width="300" height="200">https://youtu.be/ggF-j4l-6zE‎</youtube>
-<youtube width="300" height="200">https://youtu.be/kHo3_LDXp68</youtube>
+
+[![Everything Is AWESOME](https://img.youtube.com/vi/ggF-j4l-6zE‎/0.jpg)](https://www.youtube.com/watch?v=ggF-j4l-6zE‎ "Everything Is AWESOME")
