@@ -1,9 +1,8 @@
 The MESA method primarily identifies and evaluates key environmental factors such as ecological significance, biodiversity, species abundance, habitat quality, and the presence of sensitive or protected areas. By integrating these factors, this method facilitates a comprehensive assessment of the potential impacts that pollution incidents may have on the environment.
 
-[[images/Conflicting_interests.png]]
-
-<img align="right" width="100" height="100" src="images/Conflicting_interests.png">
-
+<img align="right" width="200" height="100" src="images/1182px-Waste.png">
 Complementing the MESA method, the MESA tool provides a user-friendly software platform designed for conducting environmental sensitivity assessments and creating sensitivity atlases. This tool leverages geospatial data and mapping functionalities, allowing users to visualize and analyze environmental sensitivity at various scales. It includes data processing capabilities that support the storage, retrieval, and analysis of environmental data critical to the assessment process. As an open-source software, the tool's code is freely available under an open license, promoting transparency and community contributions.
 
+
+<img align="left" width="200" height="100" src="images/Conflicting_interests.png">
 Together, the MESA method and tool are valuable resources for improving pollution preparedness, response, and cooperative efforts in the petroleum industry. By systematically assessing and mapping environmental sensitivities, stakeholders can make well-informed decisions, implement proactive measures, and devise effective strategies to reduce and manage the environmental impacts of pollution incidents. The MESA approach also supports sustainable environmental management by prioritizing the protection and preservation of critical environmental assets and promoting responsible practices within the industry.
