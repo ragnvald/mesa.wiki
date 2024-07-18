@@ -1,5 +1,5 @@
 ## How to get started
-Download the test version following the below link. You will be working with version 4.1.2-beta:
+Download the test version following the below link:
 https://zenodo.org/communities/mesatool
 Unzip the software and place it in a folder on your computer.
 Make sure you are using the right version for your computer.
