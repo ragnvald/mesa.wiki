@@ -17,19 +17,4 @@ If the program freezes up
 - Files not open by other programs etc
 * Start the program
 
-## The user interface
-
-
-## Starting activities
-The 5 most important activities are available as separate buttons. 
-Start on the top and move down to the next one.
-
-## Import data
-Make sure you import all data.
-If you import again after doing the setup you will have to enter your setup data again.
-When you have tried using the test data we suggest you replace it with your own data.
-
-## Statistics and help updated
-When you have imported asset, geocodes and lines the traffic signs will be green.
-You are then advised on how to proceed.
-Next step is to set up the processing parameters.
+s.
