@@ -9,6 +9,7 @@ MESA tool allows the user to do perform complex and sophisticated geoprocessing 
 The tool is considered a digital public good and access is thus available to all.
 
 <img width="900" src="images/process_overview.png">
+<br><br>
 
 ## Getting ready
 
