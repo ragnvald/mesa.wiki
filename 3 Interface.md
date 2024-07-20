@@ -43,5 +43,39 @@ This is where initiate the processing. Just press the Process-button. The proces
 
 Although you can get by with the default settings your results might be more aligned with your requirements if you take time to set up some of your processing parameters.
 
-<img width="600" align=center src="images/other_Settings.png">
+<img width="600" align=center src="images/other_settings.png">
 <br><br>
+
+## Edit assets
+The Assets you have imported will be adjusted to conform with the data model being used by MESA. This means all asset data is placed in one table. We will still try to keep some of your metadata.
+
+In this user interface you can adjust the layer filename used when you imported your data and a title. We suggest the title is a less technical one. 
+
+<img width="600" align=center src="images/edit_assets.png">
+<br><br>
+
+## Edit geocodes
+The geocodes are polygons where your data will be aggregating. HEre you can adjust import file name, title and also add a descriptive text for future reference.
+
+<img width="600" align=center src="images/edit_geocodes.png">
+<br><br>
+
+## Edit lines
+The lines you have imported will default to a title aligning with the internam name, usually line_01, line_02 etc. Feel free to replace the title with a more meaningfull name like "Main coastline", "Green island coastline", "Northern pipeline" etc.
+
+The lines are subject to segmentation. They will be bufferend and the buffered line will be split into chunks. HEre you can set the buffer distancce from the line and the desired length of the line segments.
+
+The description contains metadata from the orignially imported line for your reference. We suggest you replace this information wth a detailed account of your line.
+
+<img width="600" align=center src="images/edit_lines.png">
+<br><br>
+
+## Edit atlas
+text
+
+<img width="600" align=center src="images/edit_atlas.png">
+<br><br>
+
+# Registration
+
+<img width="600" align=center src="images/registration.png">

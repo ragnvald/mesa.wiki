@@ -9,12 +9,10 @@ Wait for the start up screen. It can take up to 20 seconds.
 
 ## When it stops working
 If the program freezes up
-* Stop the program
+* Close the program
 * Delete the mesa.gpkg-file in the output-folder
 * Review the log.txt-file for indications of why it stops working.
 * Review your input files:
 - Correct for faulty geometry
 - Files not open by other programs etc
 * Start the program
-
-s.
