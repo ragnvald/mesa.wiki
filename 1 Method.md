@@ -11,6 +11,14 @@ Figure 1: Process for developing environmental sensitivity atlas.
 
 ''Note: This document addresses the environmental sensitivity mapping process in relation to ecological assets. A separate process should be conducted for socio-economic assets with the appropriate stakeholders and experts. Due to a lack of comparability, the sensitivities of ecological and socio-economic assets are not to be aggregated. Instead, the atlas should present both asset types side-by-side so that both are considered in the decision-making process.''
 
+<img width="240" align=right src="images/sensitivity_table.png">
+The MESA methodology combines the ecological and socioeconomic importance of an asset with the susceptibility of that asset to a defined pressure, to determine the overall Sensitivity of a given area. Whilst MESA was developed initially for pressures related to oil and gas, it can be applied to a variety of pressures (e.g., habitat loss, flooding). The sensitivity of an area is the product of asset importance and asset susceptibility.
+
+To learn more about the process of determining Importance, Susceptibility, and Sensitivity, please see the MESA guidance document. The short version:
+
+* **Asset importance:** An asset’s value is based on its rarity, significance, functional and intrinsic value. The importance is quantified with a value from 1 to 5.
+* **Asset susceptibility:** The degree to which an asset will be affected by a pressure is based on the predicted severity of the impact and the asset’s ability to recover once the pressure has ceased. The sensitivity is quantified with a value from 1 to 5.
+
 ## Terminology
 We will start with defining some core terminology.
 

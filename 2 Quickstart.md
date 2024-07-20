@@ -2,23 +2,13 @@ This quick-start guide provides step-by-step instructions on how to run the sens
 
 For an extensive overview of the MESA tool please open the User interface-page.
 
-## The Mesa Method
-
-<img width="240" align=right src="images/sensitivity_table.png">
-The MESA methodology combines the ecological and socioeconomic importance of an asset with the susceptibility of that asset to a defined pressure, to determine the overall Sensitivity of a given area. Whilst MESA was developed initially for pressures related to oil and gas, it can be applied to a variety of pressures (e.g., habitat loss, flooding). The sensitivity of an area is the product of asset importance and asset susceptibility.
-
-To learn more about the process of determining Importance, Susceptibility, and Sensitivity, please see the MESA guidance document. The short version:
-
-* **Asset importance:** An asset’s value is based on its rarity, significance, functional and intrinsic value. The importance is quantified with a value from 1 to 5.
-* **Asset susceptibility:** The degree to which an asset will be affected by a pressure is based on the predicted severity of the impact and the asset’s ability to recover once the pressure has ceased. The sensitivity is quantified with a value from 1 to 5.
-
 ## The MESA tool
 
 MESA tool allows the user to do perform complex and sophisticated geoprocessing within a couple of minutes. Environmental officers with a minimum of GIS training can do their own analysis and create basic maps.
 
 The tool is considered a digital public good and access is thus available to all.
 
-<img width="900" src="images/mesaworkflow.png">
+<img width="900" src="images/process_overview.png">
 
 ## Getting ready
 

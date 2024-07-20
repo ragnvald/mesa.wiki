@@ -69,5 +69,10 @@ text
 <br><br>
 
 # Registration
+We have set up a reporting system for the use of MESA. We can collect two types of data. Both are optional:
+* Installation ID: All installs of the MESA tool are given a unique ID. Together with information about which user interfaces are used the unique ID will give us an idea bout what parts of the ystem are used and which parts are used less.
+* Name and email: IF you opt to enter your name and email this infomration will be connected to the unique installation ID. This means we will both be able to see whic user intefaces you are using. We will also use this information to contact you about updates and bugfixes
+
+The registration is voluntary. Just keep the boxes unchecked and no information will be collected.
 
 <img width="600" align=center src="images/registration.png">
