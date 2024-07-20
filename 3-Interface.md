@@ -1,11 +1,3 @@
-# Getting ready
-<img width="100" align=right src="images/mesa_folders_files.png">To start MESA, you will first need to download the zip file and unpack it to a folder of your choice. Once the software has been unpacked, you can begin using it. Along with the program, you will also find a collection of folders with which the program interacts.
-
-To the right, you will find an image of the folder and its contents.
-
-> [!TIP]
-> Helpful advice for doing things better or more easily.
-
 # Overview
 When the program starts, you will see a user interface consisting of buttons and a section for statistics and help.
 
