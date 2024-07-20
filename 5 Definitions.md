@@ -37,7 +37,13 @@ Lines in MESA should be used to research sensitivty along lines. This could be r
 <br><br>
 
 ## Atlas
-Atlas objects are polygons which will be used to frame...
+In the context of MESA, the QGIS atlas functionality is a powerful tool for creating detailed maps that visualize spatial data effectively. This feature allows users to automate the creation of map series based on a given layout and data, making it ideal for presenting comprehensive spatial analyses and reports. By using the QGIS atlas, MESA users can generate multiple maps from a single template, each focusing on different segments of their study area, which is crucial for thorough sensitivity analysis as prescribed by the MESA method.
+
+The MESA method involves importing spatial data, setting up processing parameters, and analyzing the data for sensitivities and susceptibilities. The QGIS atlas functionality complements this workflow by enabling users to create tailored maps that highlight these aspects across different regions or data segments. This helps in visualizing and communicating the results of the analysis more effectively.
+
+Similarly, ESRI's ArcGIS Pro offers comparable functionality through its Map Series tool, which allows for the automation of map production and the creation of series based on the same layout template. Both QGIS and ArcGIS Pro streamline the process of generating consistent and professional-quality maps, which is essential for the detailed spatial analysis required in MESA.
+
+By integrating the QGIS atlas functionality with MESA, users can efficiently produce a series of maps that align with the MESA method, facilitating better visualization and decision-making in conservation planning and resource management.
 
 ## Other definitions
 
