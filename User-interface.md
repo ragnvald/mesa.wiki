@@ -29,6 +29,7 @@ Running the MESA geoprocessing requires you to register both asset values and su
 
 When you register values for susceptibility and importance, the MESA tool will calculate the product and the associated sensitivity values. If you enter an invalid value (e.g., a number above 35), the sensitivity value and category will not compute. Occasionally, even if your values are valid, the sensitivity value and code might not update. In this case, place your cursor in the susceptibility cell and press `Tab`. This should refresh the value.
 
+
 <img width="600" align=middle src="images/setting_up_parameters.png">
 <br><br>
 
@@ -36,4 +37,11 @@ When you register values for susceptibility and importance, the MESA tool will c
 This is where initiate the processing. Just press the Process-button. The processing is dependent on the size of your asset and geocode data. Yor computers memory and processing capacity is also relevant. The processing could take anything from some seconds to well above 10 minutes.
 
 <img width="600" align=center src="images/opening_processing.png">
+<br><br>
+
+# Other settings
+
+Although you can get by with the default settings your results might be more aligned with your requirements if you take time to set up some of your processing parameters.
+
+<img width="600" align=center src="images/other_Settings.png">
 <br><br>
