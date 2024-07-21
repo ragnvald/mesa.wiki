@@ -10,6 +10,21 @@ You will need assets and geocodes to run the program. This means the `assets` an
 <img width="600" align=middle src="images/opening_import.png">
 <br><br>
 
+## Assets
+
+<img width="120" align=right src="images/import_folder_assets.png">
+The import assets button will import all shapefiles and geopackage files in the input/asset-folder.
+
+## Geocodes
+
+<img width="120" align=right src="images/import_folder_geocodes.png">
+The Import geocodes-button will import all shapefiles and geopackage files in the input/geocodes-folder.
+
+## Lines
+
+<img width="120" align=right src="images/import_folder_lines.png">
+The Import lines-button will import all shapefiles and geopackage files in the input/lines-folder.
+
 # Statistics and help
 Once you have imported data and closed the interface, you will notice that the statistics and help section is updated with traffic signs and other indicators of your progress towards processing the sensitivity of an area. The circeled `i` icons will direct you to further information about the related steps. In fact, they will bring you to this page.
 
@@ -30,6 +45,12 @@ This is where initiate the processing. Just press the Process-button. The proces
 
 <img width="600" align=center src="images/opening_processing.png">
 <br><br>
+
+# Lines and segments
+
+Line segmentation based on length and width definitions is crucial for developing detailed coastal sensitivity atlases and analyzing the impact of roads on the environment. In creating these atlases, coaslines, lines representing roads or pipelines are first buffered, converting them into polygons that can be analyzed similarly to geocoded areas. This transformation allows for a detailed linear analysis of environmental sensitivity, which is essential in understanding and mitigating potential impacts.
+
+The process begins with segmenting lines by length and width, defining the buffer zone around each segment.  By overlaying these buffered segments with assets, such as habitat maps and socio-economic data, the analysis results in a sensitivity value for each segment, where each segment's importance and susceptibility to various pressures are ranked.
 
 # Other settings
 
