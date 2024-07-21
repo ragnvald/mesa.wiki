@@ -40,6 +40,10 @@ This is where initiate the processing. Just press the Process-button. The proces
 <img width="600" align=center src="images/opening_processing.png">
 <br><br>
 
+# Lines and segments
+
+Explaning about lines and segments.
+
 # Other settings
 
 Although you can get by with the default settings your results might be more aligned with your requirements if you take time to set up some of your processing parameters.
