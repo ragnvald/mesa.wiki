@@ -26,26 +26,17 @@ To run MESA 4 software you will need Windows 10 or 11, QGIS software. Data for t
 
 The first part of using Mesa is to set up the data so that it can be prepared for processing. To do this you will have to place your data in the asset-folder.
 
-## Setting up tje processing
+## Setting up the processing
 
 Open the set up and enter your asset importance and susceptibility levels.
 
 ## Processing steps
 
-1. ![The processing step form](Mesa processing.png){: .right .width="300"} [Open the processing step](https://sensitivityatlas-norkart.fmecloud.com/fmeserver/apps/SensitivityAtlasProcessing)
-2. Upload the completed excel file 
-3. For large areas, an atlas (set of map plates) may be required to best interpret results. Upload pre-selected atlas files (zipped shapefile/geopackage) OR select an atlas layout from the drop-down menu 
-4. Click “OK”.
-5. The sensitivity atlas files will be delivered via the email address provided.
+Processing should be farily fast. When it has concluded you can start using the output data.
 
 ## Using the output data
-
-1. You will receive a data package containing a QGIS project file. Open this file in QGIS software
-2. The QGIS file will give you enough context for basic interpretation of the results.
+The database is produced locally. The next step is to open the mesa.qgz-file in the QGIS-folder. This will open a map canvas with your data.
 
 ## Sample outputs
 
 Create maps with high detail using the atlas functionality in QGIS. Using labels you can also add useful data to your map helping you to describe the land use complexity in higher detail.
-
-![Sample Output 01](Mesa sample 01.png){: .center .width="500"}
-![Sample Output 02](Mesa sample 02.png){: .center .width="500"}
