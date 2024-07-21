@@ -1,4 +1,4 @@
-This page will provide details on some core terms.
+This page will provide definitions and explanations to some core terms.
 
 ## Assets
 While identifying all features that meet the broad definition of ecological assets is ideal, there is a need to find a pragmatic starting point that captures key biodiversity values and limits processing time at the outset. Some recommended ecological assets include:
