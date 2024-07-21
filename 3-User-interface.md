@@ -10,6 +10,15 @@ You will need assets and geocodes to run the program. This means the `assets` an
 <img width="600" align=middle src="images/opening_import.png">
 <br><br>
 
+## Assets
+Text
+
+## Geocodes
+Text
+
+## Lines
+Text
+
 # Statistics and help
 Once you have imported data and closed the interface, you will notice that the statistics and help section is updated with traffic signs and other indicators of your progress towards processing the sensitivity of an area. The circeled `i` icons will direct you to further information about the related steps. In fact, they will bring you to this page.
 
