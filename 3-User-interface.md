@@ -42,7 +42,9 @@ This is where initiate the processing. Just press the Process-button. The proces
 
 # Lines and segments
 
-Explaning about lines and segments.
+Line segmentation based on length and width definitions is crucial for developing detailed coastal sensitivity atlases and analyzing the impact of roads on the environment. In creating these atlases, coaslines, lines representing roads or pipelines are first buffered, converting them into polygons that can be analyzed similarly to geocoded areas. This transformation allows for a detailed linear analysis of environmental sensitivity, which is essential in understanding and mitigating potential impacts.
+
+The process begins with segmenting lines by length and width, defining the buffer zone around each segment.  By overlaying these buffered segments with assets, such as habitat maps and socio-economic data, the analysis results in a sensitivity value for each segment, where each segment's importance and susceptibility to various pressures are ranked.
 
 # Other settings
 
