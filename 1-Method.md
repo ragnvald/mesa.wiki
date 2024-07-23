@@ -1,3 +1,5 @@
+
+<img width="300" align=right src="images/sensitivity_table.png">
 MESA (Mapping Environmentally Sensitive Assets) is a method intended for a broad audience of individuals working on the development and use of environmental sensitivity maps in various contexts. The method provides a step-by-step protocol for developing an environmental sensitivity atlas based on a standardized methodology that was developed following a review of several existing methods.
 
 It can be applied for a variety of intended uses (e.g. strategic planning, project management and emergency response). It includes context-specific considerations to be made during the mapping process. Its key purpose is to support environmental management of the oil & gas sector, which is referred throughout, but it is equally applicable to other sectors.
@@ -5,11 +7,9 @@ It can be applied for a variety of intended uses (e.g. strategic planning, proje
 ## Introduction
 Environmental Sensitivity Atlases are tools that display relative sensitivity of areas to any given pressure. There have been a range of approaches developed for different geographies and sectors, capturing aspects of the importance of a predicted impact upon environmental assets. Atlases are used to screen areas for development, support the Environmental Impact Assessment (EIA) process or to plan response to pollution incidents. The goal is to help decision-makers understand where vulnerable assets are located and where to plan industrial operations or responses in order to minimize the environmental and social risk.
 
-<img width="300" align=right src="images/sensitivity_table.png">
+<img width="600" src="images/process overview.png">
 In general, the development of an environmental sensitivity atlas should follow the procedure outlined in Figure 1, however each step can be adapted to the local context based on the intended use of the atlas, stakeholders’ values, drivers of change, data availability and the technical capacity of the users. This document provides step-by-step guidance for the process outlined in Figthe next figure.
 
-
-<img width="600" src="images/process overview.png">
 This document addresses the environmental sensitivity mapping process in relation to ecological assets. A separate process should be conducted for socio-economic assets with the appropriate stakeholders and experts. Due to a lack of comparability, the sensitivities of ecological and socio-economic assets are not to be aggregated. Instead, the atlas should present both asset types side-by-side so that both are considered in the decision-making process.
 
 The MESA methodology combines the ecological and socioeconomic importance of an asset with the susceptibility of that asset to a defined pressure, to determine the overall Sensitivity of a given area. Whilst MESA was developed initially for pressures related to oil and gas, it can be applied to a variety of pressures (e.g., habitat loss, flooding). The sensitivity of an area is the product of asset importance and asset susceptibility.
