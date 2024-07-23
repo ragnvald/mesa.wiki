@@ -16,6 +16,7 @@ The MESA methodology combines the ecological and socioeconomic importance of an 
 
 To learn more about the process of determining Importance, Susceptibility, and Sensitivity, please see the MESA guidance document. The short version:
 
+<img width="240" align=right src="images/calculation_mesa.png">
 * **Asset importance:** An asset’s value is based on its rarity, significance, functional and intrinsic value. The importance is quantified with a value from 1 to 5.
 * **Asset susceptibility:** The degree to which an asset will be affected by a pressure is based on the predicted severity of the impact and the asset’s ability to recover once the pressure has ceased. The sensitivity is quantified with a value from 1 to 5.
 
