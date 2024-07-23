@@ -72,9 +72,9 @@ Considerations associated with different intended uses of a sensitivity atlas:
 
 Atlas 1
 
-'''Intended use:''' Informing the national planning of oil & gas operations.
+**Intended use:** Informing the national planning of oil & gas operations.
 
-'''Pressures:''' A wide range of pressures associated to oil & gas development should be considered including habitat loss, oil spill and disturbance.
+**'''Pressures:'''** A wide range of pressures associated to oil & gas development should be considered including habitat loss, oil spill and disturbance.
 
 '''Resolution:''' Assets should be mapped to moderate resolution in order to present information at a scale at which national strategic planning can be conducted.
 
