@@ -219,7 +219,6 @@ Scores for impact severity and the potential for recovery are then combined in a
 <table border="1" class="wikitable">
   <tr>
     <th rowspan="5">Potential for Recovery</th>
-    <th></th>
     <th>&lt;1 year</th>
     <th>1</th>
     <th>2</th>
