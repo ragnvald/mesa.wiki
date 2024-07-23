@@ -108,48 +108,59 @@ When considering development, it is necessary to consider a number of pressures.
 
 This process is to be completed in collaboration with appropriate national and industry experts. They may include academics, government institutions, NGOs, civil society, consultants, as well as the industry.
 
-''Table 1: Potential pressures from oil & gas operations.''
-{| class="wikitable"
-|'''Terrestrial'''
-|'''Coastal'''
-|'''Marine'''
-|-
-|Oil Spill 
-|Oil Spill
-|Oil Spill
-|-
-|Habitat Loss
-|Habitat Loss
-|Habitat Loss
-|-
-|Habitat Fragmentation
-|Habitat Fragmentation 
-|Habitat Fragmentation
-|-
-|Disturbance
-|Disturbance
-|Disturbance
-|-
-|Atmospheric emissions
-|Atmospheric emissions
-|Atmospheric emissions
-|-
-|Aquatic pollution (excl. oil)
-|Aquatic pollution (excl. oil)
-|Aquatic pollution (excl. oil)
-|-
-|Soil erosion and degradation
-|Soil erosion
-|Increased biological resource use
-|-
-|Airborne particulates (e.g. dust) 
-|Airborne particulates (e.g. dust)
-|
-|-
-|Increased biological resource use 
-|Increased biological resource use
-|
-|}
+<table border="1" style="border-collapse: collapse; width: 100%;">
+    <tr>
+        <th style="background-color: #f2f2f2;">Terrestrial</th>
+        <th style="background-color: #f2f2f2;">Coastal</th>
+        <th style="background-color: #f2f2f2;">Marine</th>
+    </tr>
+    <tr>
+        <td>Oil Spill</td>
+        <td>Oil Spill</td>
+        <td>Oil Spill</td>
+    </tr>
+    <tr>
+        <td>Habitat Loss</td>
+        <td>Habitat Loss</td>
+        <td>Habitat Loss</td>
+    </tr>
+    <tr>
+        <td>Habitat Fragmentation</td>
+        <td>Habitat Fragmentation</td>
+        <td>Habitat Fragmentation</td>
+    </tr>
+    <tr>
+        <td>Disturbance</td>
+        <td>Disturbance</td>
+        <td>Disturbance</td>
+    </tr>
+    <tr>
+        <td>Atmospheric emissions</td>
+        <td>Atmospheric emissions</td>
+        <td>Atmospheric emissions</td>
+    </tr>
+    <tr>
+        <td>Aquatic pollution (excl. oil)</td>
+        <td>Aquatic pollution (excl. oil)</td>
+        <td>Aquatic pollution (excl. oil)</td>
+    </tr>
+    <tr>
+        <td>Soil erosion and degradation</td>
+        <td>Soil erosion</td>
+        <td>Increased biological resource use</td>
+    </tr>
+    <tr>
+        <td>Airborne particulates (e.g. dust)</td>
+        <td>Airborne particulates (e.g. dust)</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Increased biological resource use</td>
+        <td>Increased biological resource use</td>
+        <td></td>
+    </tr>
+</table>
+
 
 # Assets
 While identifying all features that meet the broad definition of ecological assets is ideal, there is a need to find a pragmatic starting point that captures key biodiversity values and limits processing time at the outset. Some recommended ecological assets include:
@@ -219,13 +230,13 @@ Scores for impact severity and the potential for recovery are then combined in a
 
 <table border="1" style="border-collapse: collapse; width: 100%;">
     <tr>
-        <th rowspan="6" style="background-color: #f2f2f2; width: 20%;">Potential for Recovery</th>
-        <th style="background-color: #f2f2f2;">&lt;1 year</th>
-        <th style="background-color: #f2f2f2;">1</th>
-        <th style="background-color: #f2f2f2;">2</th>
-        <th style="background-color: #f2f2f2;">2</th>
-        <th style="background-color: #f2f2f2;">3</th>
-        <th style="background-color: #f2f2f2;">3</th>
+        <td rowspan="6" style="background-color: #f2f2f2; width: 20%;">Potential for Recovery</th>
+        <td style="background-color: #f2f2f2;">&lt;1 year</th>
+        <td style="background-color: #f2f2f2;">1</th>
+        <td style="background-color: #f2f2f2;">2</th>
+        <td style="background-color: #f2f2f2;">2</th>
+        <td style="background-color: #f2f2f2;">3</th>
+        <td style="background-color: #f2f2f2;">3</th>
     </tr>
     <tr>
         <td style="background-color: #f2f2f2;">1-5 years</td>
