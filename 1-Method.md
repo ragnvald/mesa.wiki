@@ -217,11 +217,9 @@ For ecological assets, the potential for recovery score is based on the time it 
 
 Scores for impact severity and the potential for recovery are then combined in a matrix to identify the overall susceptibility of the asset to an impact (see Figure 4).
 
-
-<table border="1" style="border-collapse: collapse;">
+<table border="1" style="border-collapse: collapse; width: 100%;">
     <tr>
-        <th rowspan="6" style="background-color: #f2f2f2;">Potential for Recovery</th>
-        <th style="background-color: #f2f2f2;"></th>
+        <th rowspan="6" style="background-color: #f2f2f2; width: 20%;">Potential for Recovery</th>
         <th style="background-color: #f2f2f2;">&lt;1 year</th>
         <th style="background-color: #f2f2f2;">1</th>
         <th style="background-color: #f2f2f2;">2</th>
@@ -274,6 +272,7 @@ Scores for impact severity and the potential for recovery are then combined in a
         <td colspan="5" style="background-color: #f2f2f2; font-weight: bold;">Impact Severity</td>
     </tr>
 </table>
+
 
 
 Susceptibility matrix combining impact severity and potential to recover. Susceptibility ranges from Low (green) to Very High (red), with assets that experience very severe impacts with limited or no potential to recover being the most susceptible.
