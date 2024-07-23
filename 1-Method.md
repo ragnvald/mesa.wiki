@@ -216,70 +216,70 @@ The approach outlined for the assessment of potential for recovery has been desi
 For ecological assets, the potential for recovery score is based on the time it will take for the asset to return to a pre-impact state once the pressure has ceased. The categories of recovery times are shown in Figure 4. Careful judgement is needed in determining when a pressure has ceased and whether restoration is a mandatory requirement of applicable environmental legislation. For example, although habitat loss is likely to occur in a short time frame, its impacts could be long lasting or permanent if the land is not left to regenerate following the activity, while recovery time would be greatly reduced if active restoration is conducted. Recovery that takes greater than 40 years to occur has been classified as irreplaceable as a precautionary measure due to the unpredictable nature of future political, commercial and climatic factors that may influence recovery beyond this timeframe.
 
 Scores for impact severity and the potential for recovery are then combined in a matrix to identify the overall susceptibility of the asset to an impact (see Figure 4).
-    <table>
-        <tr>
-            <th rowspan="6">Potential for Recovery</th>
-            <th></th>
-            <th>&lt;1 year</th>
-            <th>1</th>
-            <th>2</th>
-            <th>2</th>
-            <th>3</th>
-            <th>3</th>
-        </tr>
-        <tr>
-            <td>1-5 years</td>
-            <td>2</td>
-            <td>2</td>
-            <td>3</td>
-            <td>3</td>
-            <td>4</td>
-        </tr>
-        <tr>
-            <td>&gt;5-20 years</td>
-            <td>2</td>
-            <td>3</td>
-            <td>3</td>
-            <td>4</td>
-            <td>4</td>
-        </tr>
-        <tr>
-            <td>&gt;20-40 years</td>
-            <td>3</td>
-            <td>3</td>
-            <td>4</td>
-            <td>4</td>
-            <td>5</td>
-        </tr>
-        <tr>
-            <td>Irreplaceable (&gt;40 years)</td>
-            <td>3</td>
-            <td>4</td>
-            <td>4</td>
-            <td>5</td>
-            <td>5</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td>&lt;1%</td>
-            <td>1-10%</td>
-            <td>&gt;10-30%</td>
-            <td>&gt;30-50%</td>
-            <td>&gt;50%</td>
-        </tr>
-        <tr>
-            <td colspan="2"></td>
-            <td colspan="5">Impact Severity</td>
-        </tr>
-    </table>
+
+
+<table border="1" style="border-collapse: collapse;">
+    <tr>
+        <th rowspan="6" style="background-color: #f2f2f2;">Potential for Recovery</th>
+        <th style="background-color: #f2f2f2;"></th>
+        <th style="background-color: #f2f2f2;">&lt;1 year</th>
+        <th style="background-color: #f2f2f2;">1</th>
+        <th style="background-color: #f2f2f2;">2</th>
+        <th style="background-color: #f2f2f2;">2</th>
+        <th style="background-color: #f2f2f2;">3</th>
+        <th style="background-color: #f2f2f2;">3</th>
+    </tr>
+    <tr>
+        <td style="background-color: #f2f2f2;">1-5 years</td>
+        <td>2</td>
+        <td>2</td>
+        <td>3</td>
+        <td>3</td>
+        <td>4</td>
+    </tr>
+    <tr>
+        <td style="background-color: #f2f2f2;">&gt;5-20 years</td>
+        <td>2</td>
+        <td>3</td>
+        <td>3</td>
+        <td>4</td>
+        <td>4</td>
+    </tr>
+    <tr>
+        <td style="background-color: #f2f2f2;">&gt;20-40 years</td>
+        <td>3</td>
+        <td>3</td>
+        <td>4</td>
+        <td>4</td>
+        <td>5</td>
+    </tr>
+    <tr>
+        <td style="background-color: #f2f2f2;">Irreplaceable (&gt;40 years)</td>
+        <td>3</td>
+        <td>4</td>
+        <td>4</td>
+        <td>5</td>
+        <td>5</td>
+    </tr>
+    <tr>
+        <td style="background-color: #f2f2f2;"></td>
+        <td>&lt;1%</td>
+        <td>1-10%</td>
+        <td>&gt;10-30%</td>
+        <td>&gt;30-50%</td>
+        <td>&gt;50%</td>
+    </tr>
+    <tr>
+        <td colspan="2" style="background-color: #f2f2f2;"></td>
+        <td colspan="5" style="background-color: #f2f2f2; font-weight: bold;">Impact Severity</td>
+    </tr>
+</table>
 
 
 Susceptibility matrix combining impact severity and potential to recover. Susceptibility ranges from Low (green) to Very High (red), with assets that experience very severe impacts with limited or no potential to recover being the most susceptible.
 
 # Combining
-Once the importance and susceptibility rankings have been established, they are combined to produce sensitivity rankings for each asset type. This is done multiplicatively and translated into one of five sensitivity rankings using the ranking matrix (see Figure 5). It is this sensitivity ranking that is displayed in the environmental sensitivity atlas.
+Once the importance and susceptibility rankings have been established, they are combined to produce sensitivity rankings for each asset type. This is done multiplicatively and translated into one of five sensitivity rankings using the ranking matrix. It is this sensitivity ranking that is displayed in the environmental sensitivity atlas.
 
 Sensitivity ranking matrix combining the importance and susceptibility rankings for each asset.
-
-While this can be conducted manually if desired, in practice the combination is automated as part of the atlas production using the FME-based tool (see Section 6.5).
 
