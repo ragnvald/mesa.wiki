@@ -5,14 +5,14 @@ It can be applied for a variety of intended uses (e.g. strategic planning, proje
 ## Introduction
 Environmental Sensitivity Atlases are tools that display relative sensitivity of areas to any given pressure. There have been a range of approaches developed for different geographies and sectors, capturing aspects of the importance of a predicted impact upon environmental assets. Atlases are used to screen areas for development, support the Environmental Impact Assessment (EIA) process or respond to incidents. The goal is to help decision-makers understand where vulnerable assets are located and where to plan industrial operations in order to minimize the environmental and social risk.
 
-<img width="240" align=right src="images/sensitivity_table.png">
+<img width="300" align=right src="images/sensitivity_table.png">
 In general, the development of an environmental sensitivity atlas should follow the procedure outlined in Figure 1, however each step can be adapted to the local context based on the intended use of the atlas, stakeholders’ values, drivers of change, data availability and the technical capacity of the users. This document provides step-by-step guidance for the process outlined in Figure 1.
 
 This document addresses the environmental sensitivity mapping process in relation to ecological assets. A separate process should be conducted for socio-economic assets with the appropriate stakeholders and experts. Due to a lack of comparability, the sensitivities of ecological and socio-economic assets are not to be aggregated. Instead, the atlas should present both asset types side-by-side so that both are considered in the decision-making process.
 
 The MESA methodology combines the ecological and socioeconomic importance of an asset with the susceptibility of that asset to a defined pressure, to determine the overall Sensitivity of a given area. Whilst MESA was developed initially for pressures related to oil and gas, it can be applied to a variety of pressures (e.g., habitat loss, flooding). The sensitivity of an area is the product of asset importance and asset susceptibility.
 
-<img width="240" align=right src="images/calculation_mesa.png">
+<img width="320" align=right src="images/calculation_mesa.png">
 To learn more about the process of determining Importance, Susceptibility, and Sensitivity, please see the MESA guidance document. The short version:
 
 * **Asset importance:** An asset’s value is based on its rarity, significance, functional and intrinsic value. The importance is quantified with a value from 1 to 5.
