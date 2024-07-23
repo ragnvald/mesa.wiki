@@ -72,35 +72,35 @@ Considerations associated with different intended uses of a sensitivity atlas:
 
 Atlas 1
 
-'''Intended use:''' Informing the national planning of oil & gas operations.
+**Intended use:** Informing the national planning of oil & gas operations.
 
-'''Pressures:''' A wide range of pressures associated to oil & gas development should be considered including habitat loss, oil spill and disturbance.
+**Pressures:** A wide range of pressures associated to oil & gas development should be considered including habitat loss, oil spill and disturbance.
 
-'''Resolution:''' Assets should be mapped to moderate resolution in order to present information at a scale at which national strategic planning can be conducted.
+**Resolution:** Assets should be mapped to moderate resolution in order to present information at a scale at which national strategic planning can be conducted.
 
-'''Time:''' Temporal aspects not required as at least some pressures will be present year round. A precautionary approach using the assets’ maximum sensitivity should be used.
+**Time:** Temporal aspects not required as at least some pressures will be present year round. A precautionary approach using the assets’ maximum sensitivity should be used.
 
-'''Prioritisation of assets:''' Global and national priorities should be considered when ranking importance.
+**Prioritisation of assets:** Global and national priorities should be considered when ranking importance.
 
-'''Key audience:''' Atlas should be shared with government institutions involved in national level planning. This may extend outside of institutions involved with oil & gas development.
+**Key audience:** Atlas should be shared with government institutions involved in national level planning. This may extend outside of institutions involved with oil & gas development.
 
-'''Format:''' Atlas should be provided in a GIS format which allows users to interrogate underlying data and establish the causes of sensitivity. Detailed information about assets within each grid cell will give a broader background for further analysis.
+**Format:** Atlas should be provided in a GIS format which allows users to interrogate underlying data and establish the causes of sensitivity. Detailed information about assets within each grid cell will give a broader background for further analysis.
 
 Atlas 2
 
-'''Intended use:''' Emergency response to oil spill.
+**Intended use:** Emergency response to oil spill.
 
-'''Pressures:''' Oil spill should be the only pressure considered.
+**Pressures:** Oil spill should be the only pressure considered.
 
-'''Resolution:''' Assets should be mapped to high resolution in order identify where localised oil spills would likely have the most significant impacts.
+**Resolution:** Assets should be mapped to high resolution in order identify where localised oil spills would likely have the most significant impacts.
 
-'''Time:''' Temporal aspects of sensitivity should be considered (e.g. breeding times) as areas may range from high to low sensitivity depending on when the oil spill occurs.
+**Time:** Temporal aspects of sensitivity should be considered (e.g. breeding times) as areas may range from high to low sensitivity depending on when the oil spill occurs.
 
-'''Prioritization of assets:''' Local importance as well as global and national importance should be considered to reflect the level at which decisions will be made.
+**Prioritization of assets:** Local importance as well as global and national importance should be considered to reflect the level at which decisions will be made.
 
-'''Key audience:''' Atlas should be shared with emergency responders, which may include environmental management authorities, coastguards, military or police departments, and companies.
+**Key audience:** Atlas should be shared with emergency responders, which may include environmental management authorities, coastguards, military or police departments, and companies.
 
-'''Format:''' Both GIS and PDF formats should be provided. This would provide emergency response coordinates full access to sensitivity information, while providing on-the-ground response teams quick and easy access to key information. Detailed information about assets within each grid cell will give a broader background for situation specific responses.
+**Format:** Both GIS and PDF formats should be provided. This would provide emergency response coordinates full access to sensitivity information, while providing on-the-ground response teams quick and easy access to key information. Detailed information about assets within each grid cell will give a broader background for situation specific responses.
 
 # Pressures
 The pressures considered will determine which assets will be most sensitive. Sources of impact are to be clearly identified by users prior to carrying out mapping exercises, as this will determine the selection of experts, stakeholders and datasets relevant to the mapping exercise.
@@ -110,9 +110,9 @@ This process is to be completed in collaboration with appropriate national and i
 
 ''Table 1: Potential pressures from oil & gas operations.''
 {| class="wikitable"
-|'''Terrestrial'''
-|'''Coastal'''
-|'''Marine'''
+|**Terrestrial**
+|**Coastal**
+|**Marine**
 |-
 |Oil Spill 
 |Oil Spill
