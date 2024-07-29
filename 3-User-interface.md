@@ -82,7 +82,7 @@ The description contains metadata from the orignially imported line for your ref
 <br><br>
 
 ## Edit atlas
-text
+An atlas in the context of this tool is a set of polygons which will be used to highlight areas within the dataset. To help produce an atlas we are using QGIS. By entering relevant data in the form the user can present specific information about his/her maps. Embeded images could be logos or images which are relevant for the processed area.
 
 <img width="600" align=center src="images/edit_atlas.png">
 <br><br>
