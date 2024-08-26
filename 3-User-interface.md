@@ -34,6 +34,7 @@ Running the MESA geoprocessing requires you to register both asset values and su
 
 When you register values for susceptibility and importance, the MESA tool will calculate the product and the associated sensitivity values. If you enter an invalid value (e.g., a number above 35), the sensitivity value and category will not compute. Occasionally, even if your values are valid, the sensitivity value and code might not update. In this case, place your cursor in the susceptibility cell and press `Tab`. This should refresh the value.
 
+New now is that you can export your setup data to an excel file. It will be called settings.xlsx. NExt time you need your setup data you can load data from the same file. MAke sure you store your data to the geopackage file.
 
 <img width="600" align=middle src="images/setting_up_parameters.png">
 <br><br>
@@ -82,7 +83,7 @@ The description contains metadata from the orignially imported line for your ref
 <br><br>
 
 ## Edit atlas
-text
+An atlas in the context of this tool is a set of polygons which will be used to highlight areas within the dataset. To help produce an atlas we are using QGIS. By entering relevant data in the form the user can present specific information about his/her maps. Embeded images could be logos or images which are relevant for the processed area.
 
 <img width="600" align=center src="images/edit_atlas.png">
 <br><br>
