@@ -42,6 +42,8 @@ New now is that you can export your setup data to an excel file. It will be call
 # Processing
 This is where initiate the processing. Just press the Process-button. The processing is dependent on the size of your asset and geocode data. Yor computers memory and processing capacity is also relevant. The processing could take anything from some seconds to well above 10 minutes.
 
+Remember that if your geocode size is below 1x1km the time it takes to process will increase - a lot! Going from 1x1 km to 100x100 m will increase the time needed for processing by a factor of 100.
+
 <img width="600" align=center src="images/opening_processing.png">
 <br><br>
 
