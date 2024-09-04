@@ -5,7 +5,7 @@ When the program starts, you will see a user interface consisting of buttons and
 <br><br>
 
 # Logging of activities
-Most of the processing is written to the screen in the "Log output". Keep an eye on the information in this window as it will provide you with insights into the current processing. In some cases you may also find information about when processing can be expected to be ready.<br>
+Most of the processing results are written to the screen in the "Log output"-window. Keep an eye on the information in this window as it will provide you with insights to the current processing. In some cases you may also find information about when processing can be expected to be ready.<br>
 
 <img width="400" align=middle src="images/log_example_import.png">
 <br><br>
