@@ -34,13 +34,17 @@ Running the MESA geoprocessing requires you to register both asset values and su
 
 When you register values for susceptibility and importance, the MESA tool will calculate the product and the associated sensitivity values. If you enter an invalid value (e.g., a number above 35), the sensitivity value and category will not compute. Occasionally, even if your values are valid, the sensitivity value and code might not update. In this case, place your cursor in the susceptibility cell and press `Tab`. This should refresh the value.
 
-New now is that you can export your setup data to an excel file. It will be called settings.xlsx. NExt time you need your setup data you can load data from the same file. MAke sure you store your data to the geopackage file.
+New now is that you can export your setup data to an excel file. USe the **Save to Excel**-button. The exported file will be named settings.xlsx. Next time you need your setup data you can load data from the same file using the **Load from Excel*-button. Make sure you store your data to the geopackage file.
+
+You can also edit the excel file using Excel and then save the new values to the file. After this you will have to import the new values using the **Load fro Excel**-button. Make sure you use the **Save to GeoPackage**-button before you exit this page.
 
 <img width="600" align=middle src="images/setting_up_parameters.png">
 <br><br>
 
 # Processing
 This is where initiate the processing. Just press the Process-button. The processing is dependent on the size of your asset and geocode data. Yor computers memory and processing capacity is also relevant. The processing could take anything from some seconds to well above 10 minutes.
+
+Remember that if your geocode size is below 1x1km the time it takes to process will increase - a lot! Going from 1x1 km to 100x100 m will increase the time needed for processing by a factor of 100.
 
 <img width="600" align=center src="images/opening_processing.png">
 <br><br>
