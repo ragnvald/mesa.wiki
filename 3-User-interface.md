@@ -9,6 +9,7 @@ Most of the processing is written to the screen in the "Log output". Keep an eye
 
 <img width="400" align=middle src="images/log_example_import.png">
 <br><br>
+
 # Importing data
 You will need assets and geocodes to run the program. This means the `assets` and `geocodes` folders in the data directory must contain the necessary files.
 
