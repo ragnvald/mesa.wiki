@@ -1,7 +1,7 @@
 # Overview
 When the program starts, you will see a user interface consisting of buttons and a section for statistics and help.
 
-<img width="600" align=middle src="images/log_example_import.png">
+<img width="400" align=middle src="images/log_example_import.png">
 <br><br>
 
 # Logging of activities
