@@ -1,9 +1,13 @@
 # Overview
 When the program starts, you will see a user interface consisting of buttons and a section for statistics and help.
 
-<img width="600" align=middle src="images/mesa_desktop_overview.png">
+<img width="600" align=middle src="images/log_example_import.png">
 <br><br>
 
+# Logging of activities
+Most of the processing is written to the screen in the "Log output". Keep an eye on the information in this window as it will provide you with insights into the current processing. In some cases you may also find information about when processing can be expected to be ready.
+<img width="600" align=middle src="images/mesa_desktop_overview.png">
+<br><br>
 # Importing data
 You will need assets and geocodes to run the program. This means the `assets` and `geocodes` folders in the data directory must contain the necessary files.
 
