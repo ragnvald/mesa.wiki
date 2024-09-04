@@ -3,7 +3,6 @@ When the program starts, you will see a user interface consisting of buttons and
 
 <img width="600" align=middle src="images/mesa_desktop_overview.png">
 <br><br>
-
 # Logging of activities
 Most of the processing is written to the screen in the "Log output". Keep an eye on the information in this window as it will provide you with insights into the current processing. In some cases you may also find information about when processing can be expected to be ready.
 
