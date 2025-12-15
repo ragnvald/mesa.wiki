@@ -14,8 +14,8 @@ Together, the MESA method and tool are valuable resources for improving pollutio
 
 ## Where to start
 
-- New to the tool: [[2 Quickstart]]
-- Desktop workflow buttons and tabs: [[3-User-interface]]
-- Producing maps in QGIS: [[4 QGIS]]
-- Method background: [[1-Method]]
-- Terminology: [[5 Definitions]]
+- New to the tool: [[Quickstart]]
+- Desktop workflow buttons and tabs: [[User-interface]]
+- Producing maps in QGIS: [[QGIS]]
+- Method background: [[Method]]
+- Terminology: [[Definitions]]
