@@ -1,5 +1,5 @@
 > This page describes the legacy MESA 4 packaged workflow.
-> For the current MESA 5 desktop workflow, use [[2 Quickstart]].
+> For the current MESA 5 desktop workflow, use [[Quickstart]].
 
 ## How to get started
 Download the test version following the below link:

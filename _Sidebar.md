@@ -3,19 +3,19 @@
 ### MESA 5
 
 - [[Home]]
-- [[2 Quickstart]]
-- [[3-User-interface]]
-- [[4 QGIS]]
-- [[5 Definitions]]
-- [[6 Advanced]]
+- [[Quickstart]]
+- [[User-interface]]
+- [[QGIS]]
+- [[Definitions]]
+- [[Advanced]]
 
 ### Technical (developers / IT)
 
-- [[7 Technical]]
+- [[Technical]]
 
 ### Background
 
-- [[1-Method]]
+- [[Method]]
 
 ### Legacy
 
