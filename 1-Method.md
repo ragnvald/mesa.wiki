@@ -66,12 +66,25 @@ Technical capacity of those developing the atlas is a key consideration when pla
 
 The capacity to assess sensitivity of assets is likely to be dispersed across a number of institutions and external stakeholders. An assessment of key stakeholders should be conducted to ensure there is no gap in the knowledge required to develop the atlas.
 
-The FME-based tool presented in Section 6 requires only limited GIS capacity in order to produce an atlas given the correct input data. While processing power can be intensive depending on size and resolution of the atlas, this can usually be resolved by providing additional storage as described in Section 6.2. As such, in most cases sufficient GIS capacity should be available to generate an atlas. However, a level of technical capacity will be required to maintain and update both the atlas and its underlying data, in particular if it is shared via an online portal.
+MESA 5.0 is delivered as a packaged Windows desktop tool (with an optional developer mode for running from source). Given prepared inputs, a typical MESA run will:
+
+1. Read assets, geocodes, and configuration from the workspace folders;
+2. Apply the weighting decisions captured through the Processing settings step;
+3. Export canonical GeoParquet tables under `output/geoparquet`;
+4. Produce MBTiles and artifacts for map viewing, QGIS map production, and reporting.
+
+Processing power can still be intensive depending on spatial resolution. Maintaining and updating the atlas primarily involves rerunning processing when new data arrive.
+
+Technical details (executables, scripts, and entry points) are documented separately in [[7 Technical]].
 
 # Technical capacity needed
-The technical capacity and needs of the user should also be considered, in particular in relation to the format in which the atlas is disseminated. The approach outlined in this guidance requires developers to have a basic understanding of GIS, but does not have any such requirements for end-users. If user technical capacity is low, then formats that rely on GIS skills to interpret should be avoided, but if capacity is high, GIS formats could be provided either via download or online portal as user needs dictate.
+The technical capacity and needs of the user should also be considered, in particular in relation to the format in which the atlas is disseminated. Developers still benefit from basic GIS literacy, but the packaged MESA build already outputs:
 
-Consideration for how the user will apply the information within the atlas should be clearly defined. If the user is conducting a spatial analysis over large areas and would benefit from being able to interrogate underlying datasets then GIS formats should be prioritized. If the user will need to review the atlas while on-site, or in emergency situations, simplified PDF maps that can be printed and laminated may be more suitable. In many scenarios there may be a need to provide the atlas in multiple formats. This should be established at the onset of the atlas development.
+* GeoParquet datasets (`tbl_flat.parquet`, `tbl_segment_flat.parquet`) for advanced GIS interrogation;
+* MBTiles layers for the built-in Maps Overview UI and any Leaflet/ArcGIS clients;
+* Layout-ready QGIS projects and optional PDF atlases for printable distribution.
+
+If user technical capacity is low, the desktop Maps Overview (or exported PNG/PDF maps) can be distributed without exposing the GIS back-end. Where capacity is high, provide direct access to the GeoParquet/MBTiles outputs or publish them through an online portal. Consideration for how the user will apply the information should be defined up front so the appropriate combination of viewer, MBTiles, and static products can be prepared in a single processing run.
 
 Considerations associated with different intended uses of a sensitivity atlas:
 
@@ -184,7 +197,15 @@ The identification of assets is to be conducted as part of a multi-stakeholder e
 Asset data need to be spatially referenced, with discrete boundaries, to be included in the environmental sensitivity atlas. These data should follow the data standards outlined in Annex I.
 
 As each asset dataset is dealt with separately during the mapping process, there is no difficulty with multiple assets overlapping, which is likely to occur between different habitats, species and designations (e.g. asset datasets for mangrove habitat and Ramsar Sites could overlap significantly).
-----[1] Both globally Threatened Species within the IUCN Red List of Threatened Species and nationally Threatened Species contained within national red lists should be considered.
+In MESA 5.0, each asset layer is loaded individually (see `input/asset/`), assigned importance/susceptibility weighting through the Processing settings step, and stored centrally in `output/geoparquet/tbl_flat.parquet`. MESA keeps original geometries so overlapping datasets are preserved; downstream aggregation per geocode or line segment is handled automatically. (Technical implementation details: [[7 Technical]].)
+----[1] Both globally Threatened Species within the IU
+ Species and nationally Threatened Species contained within national red lists should be considered.
+
+## Geocoding and segmentation
+Geocode layers define how MESA aggregates results spatially. Drop polygon datasets (Quarter Degree Grid Cells, municipal boundaries, H3 hexagons from https://h3geo.org, or any custom tessellation) into `input/geocode/` and reference them in `config.ini`. During processing, each polygon becomes a category in `tbl_flat.parquet` and receives summary fields such as `importance_max`, `index_importance`, and `index_sensitivity`.
+
+Linear features follow a similar pattern. Place line datasets under `input/lines/`. MESA buffers and optionally segments these features, then stores results in `tbl_segment_flat.parquet` so that sensitivity along pipelines, roads, or coastlines can be analyzed consistently with polygonal geocodes.
+
 
 ## Prioritisation and ranking of assets
 
@@ -286,9 +307,9 @@ Scores for impact severity and the potential for recovery are then combined in a
 Susceptibility matrix combining impact severity and potential to recover. Susceptibility ranges from Low (green) to Very High (red), with assets that experience very severe impacts with limited or no potential to recover being the most susceptible.
 
 # Combining
-Once the importance and susceptibility rankings have been established, they are combined to produce sensitivity rankings for each asset type. This is done multiplicatively and translated into one of five sensitivity rankings using the ranking matrix (see Figure 5). It is this sensitivity ranking that is displayed in the environmental sensitivity atlas.
+Once the importance and susceptibility rankings have been established, they are combined to produce sensitivity rankings for each asset type. This is done multiplicatively and translated into one of five sensitivity rankings using the ranking matrix (see Figure 5). In MESA 5.0 the same inputs also feed continuous `index_importance` and `index_sensitivity` measures (scaled 1–100) that capture finer variation inside each geocode.
 
 Sensitivity ranking matrix combining the importance and susceptibility rankings for each asset.
 
-While this can be conducted manually if desired, in practice the combination is automated as part of the atlas production using the FME-based tool (see Section 6.5).
+While the math can be performed manually, in practice MESA automates it as part of processing: it writes per-feature fields (`importance_max`, `index_importance`, `index_sensitivity`, etc.), exports them to GeoParquet, and renders MBTiles with the matching color ramps. This means analysts and decision-makers always see the latest calculations without rebuilding layouts by hand. (Technical implementation details: [[7 Technical]].)
 
