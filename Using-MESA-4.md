@@ -1,3 +1,6 @@
+> This page describes the legacy MESA 4 packaged workflow.
+> For the current MESA 5 desktop workflow, use [[2 Quickstart]].
+
 ## How to get started
 Download the test version following the below link:
 https://zenodo.org/communities/mesatool

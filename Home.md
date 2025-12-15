@@ -1,7 +1,21 @@
 <img align="right" width="200" src="images/1182px-Waste.png">
-The MESA method primarily **identifies **and evaluates key environmental factors such as ecological significance, biodiversity, species abundance, habitat quality, and the presence of sensitive or protected areas. By integrating these factors, this method facilitates a comprehensive assessment of the potential impacts that pollution incidents may have on the environment.
+The MESA method primarily **identifies** and evaluates key environmental factors such as ecological significance, biodiversity, species abundance, habitat quality, and the presence of sensitive or protected areas. By integrating these factors, this method facilitates a comprehensive assessment of the potential impacts that pollution incidents may have on the environment.
 
-Complementing the MESA method, the MESA tool provides a user-friendly software platform designed for conducting environmental sensitivity assessments and creating sensitivity atlases. This tool leverages geospatial data and mapping functionalities, allowing users to visualize and analyze environmental sensitivity at various scales. It includes data processing capabilities that support the storage, retrieval, and analysis of environmental data critical to the assessment process. As an open-source software, the tool's code is freely available under an open license, promoting transparency and community contributions.
+Complementing the MESA method, the MESA tool provides a Windows desktop workflow (MESA 5.0 beta) for conducting environmental sensitivity assessments and creating sensitivity atlases. It leverages geospatial processing to produce:
+
+- GeoParquet tables under `output/geoparquet/` (canonical analysis store)
+- MBTiles under `output/mbtiles/` (fast map viewing)
+- A ready-to-open QGIS project under `qgis/` (map production)
+
+If you use the packaged distribution, start with `mesa.exe`. If you are running from source, start with `python mesa.py`.
 
 
 Together, the MESA method and tool are valuable resources for improving pollution preparedness, response, and cooperative efforts in the petroleum industry. <img align="left" width="200" src="images/Conflicting_interests.png"> By systematically assessing and mapping environmental sensitivities, stakeholders can make well-informed decisions, implement proactive measures, and devise effective strategies to reduce and manage the environmental impacts of pollution incidents. The MESA approach also supports sustainable environmental management by prioritizing the protection and preservation of critical environmental assets and promoting responsible practices within the industry.
+
+## Where to start
+
+- New to the tool: [[2 Quickstart]]
+- Desktop workflow buttons and tabs: [[3-User-interface]]
+- Producing maps in QGIS: [[4 QGIS]]
+- Method background: [[1-Method]]
+- Terminology: [[5 Definitions]]

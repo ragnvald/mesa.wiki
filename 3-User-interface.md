@@ -1,108 +1,105 @@
-# Overview
-When the program starts, you will see a user interface consisting of buttons and a section for statistics and help.
+# MESA 5 desktop overview
+Version 5 introduces a reorganised desktop that opens directly to **Workflows** and keeps the monitoring tools in the **Status** tab. Registration has been retired, the hardware guidance has been tightened, and most helper windows now share the same ttkbootstrap theme to feel consistent.
 
-<img width="600" align=middle src="images/mesa_desktop_overview.png">
-<br><br>
+> **Screenshot placeholder** – `images/placeholder_desktop_overview.png`
+> _Add a capture of the full MESA 5 desktop showing the highlighted header, Workflows tab, and two-column group layout._
+
+## Layout at a glance
+- **Header band** – explains the recommended flow (“Run jobs → check Status”) and now hosts the Exit button for quicker access.
+- **Notebook tabs** – Workflows, Status, Settings, About (Register tab removed; UUID handling is automatic).
+- **Responsive canvas** – the window keeps a 5:3 aspect ratio, but the Workflows grid can drop to a single column on smaller monitors.
+
+# Workflows tab
+Workflows is now the default tab. Buttons are grouped by phase and each card contains short guidance. Two of the groups (“Prepare data” and “Review & publish”) display their actions in two columns so the entire pipeline fits above the fold.
+
+> **Screenshot placeholder** – `images/placeholder_workflows.png`
+> _Show the Workflows tab with grouped cards and responsive two-column sections._
+
+### Prepare data
+1. **Import data** – loads all assets (`input/asset`).
+2. **Build geocode grids** – rebuilds H3/hex/qdgc layers (`input/geocode`).
+3. **Define map tiles** – prepares atlas tiles for the QGIS project.
+
+### Configure analysis
+1. **Processing settings** – adjust weights, thresholds, and sensitivity categories. Supports Excel import/export (`settings.xlsx`).
+2. **Define study areas** – open the area analysis setup UI to create study groups before processing.
+
+### Run processing
+1. **Run area processing** – refreshes GeoParquet, MBTiles, and Status counters. Runs noticeably slower for grids finer than 1×1 km.
+2. **Run line processing** – buffers and segments line assets (coastlines, pipelines, roads) before calculating sensitivity.
+
+### Review & publish
+1. **Asset map studio** – open the AI-styled asset viewer for rapid styling tweaks.
+2. **Analysis map studio** – launch the interactive map viewer for background layers and processed assets.
+3. **Compare study areas** – inspect the dashboard that summarises study groups.
+4. **Export reports** – build ready-to-share PDF reports using the latest data.
+
+# Status tab
+The Status tab replaces the old “Statistics and help” screen. It now only shows live counters, timestamps, and quick links. Every workflow action updates the counters automatically.
+
+> **Screenshot placeholder** – `images/placeholder_status.png`
+> _Capture the refreshed Status tab with updated labels (“Status and help”)._
+
+- **Traffic-light counters** – show import status per data type.
+- **Last run timestamps** – reflect processing events written to `config.ini`.
+- **Helper links** – the circled `i` icons still send you to the relevant wiki page (this document, Quickstart, etc.).
+
+# Settings tab
+Use Settings whenever titles, descriptions, or segment parameters need a human touch after bulk imports.
+
+> **Screenshot placeholder** – `images/placeholder_settings.png`
+> _Show the Settings tab with the blue primary buttons in the new layout._
+
+| Action | Purpose |
+| --- | --- |
+| **Edit config** | Launches `config.ini` editor (global switches, default theme, logging). |
+| **Edit assets** | Update friendly titles and descriptions for merged asset layers. |
+| **Edit geocodes** | Rename grid layers, add documentation text per area set. |
+| **Edit lines** | Control segmentation distance/length per imported line set before processing. |
+| **Edit map tiles** | Maintain atlas polygons that QGIS will consume for layouting. |
+
+# About tab
+Contains the current release notes, contributors, and links to the wiki. It automatically increments the `mesa_stat_startup` counter every time MESA launches.
+
+> **Screenshot placeholder** – `images/placeholder_about.png`
+> _Add a crop of the About dialog to show the text-only presentation._
 
 # Logging of activities
-Most of the processing results are written to the screen in the "Log output"-window. Keep an eye on the information in this window as it will provide you with insights to the current processing. In some cases you may also find information about when processing can be expected to be ready.<br>
+The background console (“Log output”) remains the main place to follow progress. It highlights the helper tool being launched and writes de-duplicated messages into `log.txt`.
 
-<img width="400" align=middle src="images/log_example_import.png">
-<br><br>
+> **Screenshot placeholder** – `images/placeholder_log_output.png`
+> _Replace the old log example with a capture from MESA 5 running a workflow._
 
-# Importing data
-You will need assets and geocodes to run the program. This means the `assets` and `geocodes` folders in the data directory must contain the necessary files.
+Tips:
+- Read the console when a workflow appears idle; imports and processing will stream status lines there before Status tab updates.
+- Errors and progress messages are written to `log.txt` in the workspace folder.
 
-<img width="400" align=middle src="images/opening_import.png">
-<br><br>
+# Parameter setup (Processing settings)
+The parameters UI received only minor styling changes, but Excel round-tripping is now standard.
 
-## Assets
-import_folder_assets
-<img width="300" align=right src="images/import_folder_geocodes.png">
-The import assets button will import all shapefiles and geopackage files in the input/asset-folder. A more in depth background about assets is available [here](https://github.com/ragnvald/mesa/wiki/5-Definitions#assets).
+> **Screenshot placeholder** – `images/placeholder_parameters.png`
+> _Include Save/Load Excel buttons and the sensitivity grid._
 
-## Geocodes
-
-The Import geocodes-button will import all shapefiles and geopackage files in the input/geocodes-folder. More information about geocodes [here](https://github.com/ragnvald/mesa/wiki/5-Definitions#geocodes).
-
-## Lines
-
-The Import lines-button will import all shapefiles and geopackage files in the input/lines-folder. More information about the lines [here](https://github.com/ragnvald/mesa/wiki/5-Definitions#lines).
-
-# Statistics and help
-Once you have imported data and closed the interface, you will notice that the statistics and help section is updated with traffic signs and other indicators of your progress towards processing the sensitivity of an area. The circeled `i` icons will direct you to further information about the related steps. In fact, they will bring you to this page.
-
-<img width="600" align=middle src="images/updated_desktop_after_imports.png">
-<br><br>
-
-# Setting up parameters
-Running the MESA geoprocessing requires you to register both asset values and susceptibility values.
-
-When you register values for susceptibility and importance, the MESA tool will calculate the product and the associated sensitivity values. If you enter an invalid value (e.g., a number above 35), the sensitivity value and category will not compute. Occasionally, even if your values are valid, the sensitivity value and code might not update. In this case, place your cursor in the susceptibility cell and press `Tab`. This should refresh the value.
-
-New now is that you can export your setup data to an excel file. USe the **Save to Excel**-button. The exported file will be named settings.xlsx. Next time you need your setup data you can load data from the same file using the **Load from Excel*-button. Make sure you store your data to the geopackage file.
-
-You can also edit the excel file using Excel and then save the new values to the file. After this you will have to import the new values using the **Load fro Excel**-button. Make sure you use the **Save to GeoPackage**-button before you exit this page.
-
-<img width="600" align=middle src="images/setting_up_parameters.png">
-<br><br>
+- **Save all to Excel** exports the current tables to an `.xlsx` workbook.
+- **Load all from Excel** imports updated values from an `.xlsx` workbook.
+- After loading from Excel, use the Save action in the window to persist the updated values back to the shared GeoParquet store under `output/geoparquet/`.
 
 # Processing
-This is where initiate the processing. Just press the Process-button. The processing is dependent on the size of your asset and geocode data. Yor computers memory and processing capacity is also relevant. The processing could take anything from some seconds to well above 10 minutes.
+Processing remains a single click inside the Workflows tab. Runtime depends on:
+- Geometry count (assets, grids, line segments).
+- Machine specs (CPU, available RAM ≥11 GB recommended).
+- Grid resolution (100×100 m is 100× heavier than 1×1 km).
 
-Remember that if your geocode size is below 1x1km the time it takes to process will increase - a lot! Going from 1x1 km to 100x100 m will increase the time needed for processing by a factor of 100.
+> **Screenshot placeholder** – `images/placeholder_processing.png`
+> _Show the Process dialog or console output from a recent run._
 
-<img width="600" align=center src="images/opening_processing.png">
-<br><br>
+# Line segmentation workflow
+The `Run line processing` action buffers imported lines and splits them into analysis-ready segments. Buffers and segment lengths are configured in **Edit lines** before running the workflow. The resulting polygons are combined with assets to compute sensitivity per segment (useful for coastlines, pipelines, and transport corridors).
 
-# Lines and segments
+> **Screenshot placeholder** – `images/placeholder_line_segments.png`
+> _Add a depiction of segmented lines from the current UI or resulting map._
 
-Line segmentation based on length and width definitions is crucial for developing detailed coastal sensitivity atlases and analyzing the impact of roads on the environment. In creating these atlases, coaslines, lines representing roads or pipelines are first buffered, converting them into polygons that can be analyzed similarly to geocoded areas. This transformation allows for a detailed linear analysis of environmental sensitivity, which is essential in understanding and mitigating potential impacts.
-
-The process begins with segmenting lines by length and width, defining the buffer zone around each segment.  By overlaying these buffered segments with assets, such as habitat maps and socio-economic data, the analysis results in a sensitivity value for each segment, where each segment's importance and susceptibility to various pressures are ranked.
-
-# Other settings
-
-Although you can get by with the default settings your results might be more aligned with your requirements if you take time to set up some of your processing parameters.
-
-<img width="600" align=center src="images/other_settings.png">
-<br><br>
-
-## Edit assets
-The Assets you have imported will be adjusted to conform with the data model being used by MESA. This means all asset data is placed in one table. We will still try to keep some of your metadata.
-
-In this user interface you can adjust the layer filename used when you imported your data and a title. We suggest the title is a less technical one. 
-
-<img width="600" align=center src="images/edit_assets.png">
-<br><br>
-
-## Edit geocodes
-The geocodes are polygons where your data will be aggregating. HEre you can adjust import file name, title and also add a descriptive text for future reference.
-
-<img width="600" align=center src="images/edit_geocodes.png">
-<br><br>
-
-## Edit lines
-The lines you have imported will default to a title aligning with the internam name, usually line_01, line_02 etc. Feel free to replace the title with a more meaningfull name like "Main coastline", "Green island coastline", "Northern pipeline" etc.
-
-The lines are subject to segmentation. They will be bufferend and the buffered line will be split into chunks. HEre you can set the buffer distancce from the line and the desired length of the line segments.
-
-The description contains metadata from the orignially imported line for your reference. We suggest you replace this information wth a detailed account of your line.
-
-<img width="600" align=center src="images/edit_lines.png">
-<br><br>
-
-## Edit atlas
-An atlas in the context of this tool is a set of polygons which will be used to highlight areas within the dataset. To help produce an atlas we are using QGIS. By entering relevant data in the form the user can present specific information about his/her maps. Embeded images could be logos or images which are relevant for the processed area.
-
-<img width="600" align=center src="images/edit_atlas.png">
-<br><br>
-
-# Registration
-We have set up a reporting system for the use of MESA. We can collect two types of data. Both are optional:
-* Installation ID: All installs of the MESA tool are given a unique ID. Together with information about which user interfaces are used the unique ID will give us an idea bout what parts of the ystem are used and which parts are used less.
-* Name and email: IF you opt to enter your name and email this infomration will be connected to the unique installation ID. This means we will both be able to see whic user intefaces you are using. We will also use this information to contact you about updates and bugfixes
-
-The registration is voluntary. Just keep the boxes unchecked and no information will be collected.
-
-<img width="600" align=center src="images/registration.png">
+# Deprecated / removed screens
+- **Register tab** – removed in MESA 5. UUIDs are still created automatically in `config.ini` for anonymous usage statistics, but no name/email entry is collected.
+- **Legacy import wizards** – replaced by the grouped Workflows buttons that launch the same steps directly.
+- **Old screenshots** – all earlier captures referenced in this page are placeholders now; replace them with fresh captures from the production desktop app once the visuals stabilise.

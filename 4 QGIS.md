@@ -1,34 +1,48 @@
 # Preparing to use QGIS
 
-The MESA tool creates a database based on your input data and the subsequent processing. This databae contains information which can be used to visualise the results. To facilitate this we have set up a QGIS template. The template is named mesa.qgz and is available in the qgis-folder. When QGIS is installed on your computer it is just a matter of double-clicking the qgz-file and QGIS will open.
+MESA ships with a QGIS project template (`qgis/mesa.qgz`). The project is configured to load:
 
-This is what you need to do:
+- GeoParquet tables from `output/geoparquet/` (analysis outputs)
+- MBTiles from `output/mbtiles/` (fast rendering layers)
 
-* Start with downloading QGIS version 3.36 or greater from www.qgis.org
-* Double-click on the mesa.qgz-file in the qgis-folder.
+The paths are relative to the `qgis/` folder, so keep the standard MESA folder structure.
+
+Prerequisites:
+
+- Run MESA processing at least once so the `output/` folders exist and contain data.
+- Install QGIS 3.36 or newer (the project is authored with QGIS 3.44).
+
+Open QGIS by double-clicking `qgis/mesa.qgz`.
 
 # QGIS opened
 
-Once QGIS opens up it should pan and zoom to your data. This functionality is reliant on macros being enabled in QGIS. If the macros has not been enabled you should have a link in the upper right part of your QGIS user interface explaining what to do.
-text
+When QGIS opens, the project can optionally pan/zoom to your data. This behavior depends on QGIS macros:
+
+- If you see a prompt about macros in the top-right corner, enable them to allow the project to run its startup logic.
+- If you prefer not to enable macros, you can still use the project; just zoom to your layers manually.
+
+If layers appear broken or empty, confirm that `output/geoparquet/` and `output/mbtiles/` were created by a successful MESA run.
 
 <img width="600" align=center src="images/qgis_default.png">
 <br><br>
 
 # Segments
-text
+
+The **Segments** group visualizes results for processed line assets (roads, rivers, coastlines, pipelines, etc.). These layers are backed by GeoParquet tables under `output/geoparquet/`.
 
 <img width="600" align=center src="images/qgis_segments.png">
 <br><br>
 
 # Importance
-text
+
+The **Importance** layers show the calculated importance index and/or categorical outputs. They are typically driven by `tbl_flat.parquet` (polygons) and related tables.
 
 <img width="600" align=center src="images/qgis_importance.png">
 <br><br>
 
 # Assets
-text
+
+The **Assets** group shows imported assets (often with multiple geometry types) loaded from the GeoParquet store. Use these layers to QA imports and to understand which datasets contribute to hotspots.
 
 <img width="600" align=center src="images/qgis_assets.png">
 <br><br>
