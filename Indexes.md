@@ -1,0 +1,132 @@
+# Indexes
+
+## What is an index?
+
+In scientific and policy-oriented analysis, an *index* is a function that maps one or more measured or derived variables to a single summary value, with the intent of making comparison, ranking, and communication easier. Formally, an index can be understood as a mapping
+
+$$
+I: \mathcal{X} \to \mathbb{R},
+$$
+
+where $\mathcal{X}$ is a space of observations or feature vectors (often multi-dimensional), and $I$ returns a scalar score. Index construction typically involves (i) selecting variables, (ii) transforming them into a common scale (normalisation), (iii) applying weights (explicitly or implicitly), and (iv) aggregating them into a single value. Indices are widely used because they reduce complexity, but they also introduce modelling choices: weighting, scaling, and aggregation rules can substantially affect interpretation and ranking.[^oecd]
+
+A practical distinction is important in geospatial systems: *index* can also mean a *database index* (a data structure for accelerating queries). This page uses the term *index* exclusively in the *summary-score* sense (a derived indicator), not the database sense.
+
+## Indexes in MESA
+
+MESA (Mapping Environmentally Sensitive Assets) produces a set of indices that summarise the intensity and composition of overlapping assets within each spatial reporting unit (a *geocode* polygon, and in some workflows also along buffered/segmented lines). The indices exist to support:
+
+- Visual exploration in the desktop map viewer (as dedicated map overlays)
+- Screening and prioritisation (e.g., where to focus detailed review)
+- Consistent reporting across geocode groups and runs
+
+In the processing pipeline, MESA first computes raw overlap summaries per spatial unit (counts of overlapping assets, and raw weighted scores). It then normalises these raw scores onto a common $0$–$100$ scale **within each geocode group**, so that the largest value in a group maps to $100$ and absence maps to $0$. This makes indices legible for mapping, while keeping the underlying raw metrics available in exported tables.
+
+### The three MESA indices
+
+MESA exposes three indices as primary overlays and report fields:
+
+1. **Importance index** (`index_importance`)
+2. **Sensitivity index** (`index_sensitivity`)
+3. **OWA index** (`owa_index`) — “precautionary addition”
+
+The indices are stored in the canonical outputs (notably `output/geoparquet/tbl_flat.parquet`) and rendered into MBTiles for the viewer.
+
+<center><img width="720" src="images/index_pipeline.svg"></center>
+
+## Importance index (index_importance)
+
+### Conceptual meaning
+
+The importance index is an aggregate indicator of how “important” the overlapping assets are within a spatial unit, according to the importance classes and weighting choices specified in the MESA configuration. Conceptually, it answers:
+
+> *If we ignore susceptibility and focus only on asset importance, how strongly does this location concentrate important assets compared to other locations in the same geocode group?*
+
+### How it is computed in MESA
+
+1. Each overlapping asset contributes an *importance class* (typically an integer in $\{1,2,3,4,5\}$).
+2. For each spatial unit, MESA counts overlaps per importance class.
+3. These counts are converted into a **raw importance score** by applying a user-configurable weight per importance class (configured via `index_importance_weights` in `config.ini`).
+4. The raw score is normalised to $0$–$100$ within each geocode group.
+
+The normalisation used is effectively:
+
+$$
+\texttt{index\_importance}(u)=\begin{cases}
+0, & s(u)=0 \\
+\max\bigl(1, \mathrm{round}(100\cdot s(u)/\max_{v\in G}s(v))\bigr), & s(u)>0
+\end{cases}
+$$
+
+where $u$ is a spatial unit, $s(u)$ is its raw score, and $G$ is the set of units within the same geocode group.
+
+### Interpretation notes
+
+- The scale is **relative to the selected geocode group**: a value of 80 in one geocode group is not guaranteed to represent the same absolute overlap intensity as 80 in another group, because each group is normalised against its own maximum.
+- The index is **not a probability** and should not be interpreted as a linear “twice as important” scale.
+- It is designed for ranking and screening, and should be complemented with the underlying fields (e.g., maxima and descriptive fields) during expert review.
+
+## Sensitivity index (index_sensitivity)
+
+### Conceptual meaning
+
+The sensitivity index summarises the degree to which overlapping assets in a spatial unit are sensitive to a specified pressure, taking both importance and susceptibility into account. In the MESA method, sensitivity is typically conceptualised as the product of importance and susceptibility scores.
+
+As an index, it answers:
+
+> *Relative to other units in the same geocode group, how strongly does this unit concentrate sensitive assets (given the configured weighting of sensitivity levels)?*
+
+### How it is computed in MESA
+
+1. Each overlap contributes a sensitivity value (commonly an importance–susceptibility product).
+2. MESA groups the observed sensitivity values into the allowed product set (e.g., $\{1,2,3,4,5,6,8,9,10,12,15,16,20,25\}$).
+3. Each product value is mapped to a user-configurable weight (configured via `index_sensitivity_weights` in `config.ini`).
+4. For each spatial unit, a **raw sensitivity score** is computed as the weighted sum of counts across sensitivity product values.
+5. The raw score is normalised to $0$–$100$ within the geocode group, using the same max-based scaling scheme as for the importance index.
+
+### Interpretation notes
+
+- Like the importance index, this is a **relative** within-group indicator.
+- Because the raw score depends on the configured weights, the index is best viewed as a transparent expression of stakeholder choices rather than an objective “ground truth” measure.[^oecd]
+- Sensitivity index is often complementary to “max sensitivity” overlays: max highlights *the single highest class present*, while the index highlights *accumulated* weighted overlap.
+
+## OWA index (owa_index)
+
+### Conceptual meaning
+
+OWA in MESA is used as a precautionary ranking device: locations that contain any *very high* sensitivity overlaps are prioritised ahead of locations that merely contain many moderate overlaps.
+
+This corresponds to a lexicographic (dictionary-order) comparison of the *count-vector* of sensitivity classes, examined from highest to lowest class. This is closely related to Ordered Weighted Averaging (OWA) ideas in multi-criteria aggregation, where ordering and weighting can be used to encode decision attitudes (e.g., optimistic vs precautionary).[^yager]
+
+### How it is computed in MESA
+
+For each spatial unit, MESA constructs a vector of overlap counts:
+
+$$
+\mathbf{n}(u) = (n_{25}(u), n_{24}(u), \ldots, n_{1}(u)),
+$$
+
+where $n_k(u)$ is the number of overlaps whose (rounded and clipped) sensitivity equals $k$.
+
+Within each geocode group, MESA then:
+
+1. Orders units by lexicographic comparison of $\mathbf{n}(u)$ (from $25$ down to $1$).
+2. Assigns a dense rank to that ordering.
+3. Scales the rank to an integer $1$–$100$ range (with $0$ reserved for the all-zero case).
+
+<center><img width="720" src="images/owa_lexicographic.svg"></center>
+
+### Interpretation notes
+
+- OWA index is intentionally **non-compensatory**: a small number of high-sensitivity overlaps can dominate the ranking.
+- The index is therefore well suited for precautionary screening, but it should be paired with contextual reporting (which assets drive the high sensitivity) before taking management decisions.
+
+## Where to find the indices in outputs
+
+- The primary geocode table is `output/geoparquet/tbl_flat.parquet`, which includes `index_importance`, `index_sensitivity`, and `owa_index` along with descriptive maxima/minima fields and counts.
+- The desktop viewer also renders these indices as overlays (Importance index, Sensitivity index, and OWA index).
+
+---
+[^oecd]: OECD (2008). *Handbook on Constructing Composite Indicators: Methodology and User Guide*. https://www.oecd.org/sdd/42495745.pdf
+
+[^yager]: Yager, R. R. (1988). “On ordered weighted averaging aggregation operators in multicriteria decisionmaking.” *IEEE Transactions on Systems, Man, and Cybernetics*, 18(1), 183–190. https://doi.org/10.1109/21.87068
