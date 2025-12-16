@@ -7,6 +7,7 @@
 - [[User-interface]]
 - [[QGIS]]
 - [[Definitions]]
+- [[Indexes]]
 - [[Advanced]]
 
 ### Technical (developers / IT)

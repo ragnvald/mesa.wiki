@@ -59,7 +59,7 @@ Use Settings whenever titles, descriptions, or segment parameters need a human t
 | **Edit map tiles** | Maintain atlas polygons that QGIS will consume for layouting. |
 
 # About tab
-Contains the current release notes, contributors, and links to the wiki. It automatically increments the `mesa_stat_startup` counter every time MESA launches.
+Contains the current release notes, contributors, and links to the wiki.
 
 > **Screenshot placeholder** – `images/placeholder_about.png`
 > _Add a crop of the About dialog to show the text-only presentation._

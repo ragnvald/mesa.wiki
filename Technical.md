@@ -3,6 +3,82 @@
 > This page is intended for technical users (developers, GIS administrators, and IT support).
 > If you only want to run MESA and produce results, use [[Quickstart]] and [[User-interface]] instead.
 
+## System overview (Mermaid)
+
+```mermaid
+flowchart TB
+	%% MESA system overview (high level)
+
+	subgraph UI[Desktop application]
+		Mesa[Mesa desktop\n(Tkinter + ttkbootstrap)]
+		Import[Import]
+		Setup[Set up]
+		Process[Process]
+		Segments[Segments]
+		Atlas[Atlas]
+		Maps[Maps overview\n(Leaflet + pywebview)]
+		AnalysisSetup[Analysis setup]
+		AnalysisPresentation[Analysis presentation]
+		Report[Report engine]
+	end
+
+	subgraph Stores[Project stores]
+		GeoP[GeoParquet store\noutput/geoparquet\ntbl_*.parquet]
+		MB[MBTiles store (SQLite)\noutput/mbtiles\n<group>_{kind}.mbtiles]
+	end
+
+	subgraph External[External services]
+		Basemaps[External basemaps\nOSM / OpenTopo / Esri / Bing]
+	end
+
+	subgraph Cache[Cache]
+		TileCache[Basemap tile cache\noutput/tile_cache]
+	end
+
+	subgraph Ops[Config + observability]
+		Config[Project configuration & logs\nconfig.ini / secrets/ / log.txt]
+	end
+
+	subgraph Outputs[Deliverables]
+		Deliver[Deliverables / outputs\noutput/reports\noutput/area_stats.json\nMBTiles + atlas artifacts]
+	end
+
+	%% Core flows
+	Mesa --> Import
+	Mesa --> Setup
+	Mesa --> Process
+	Mesa --> Segments
+	Mesa --> Atlas
+	Mesa --> Maps
+	Mesa --> AnalysisSetup
+	Mesa --> AnalysisPresentation
+	Mesa --> Report
+
+	Import --> GeoP
+	Process --> GeoP
+	Segments --> GeoP
+
+	%% Tile generation
+	GeoP --> Raster[Raster tile builder\ncreate_raster_tiles.py/.exe]
+	Raster --> MB
+
+	%% Viewing
+	MB --> Maps
+	Maps --> Basemaps
+
+	%% Basemap caching for tile-building
+	Basemaps --> TileCache
+	TileCache --> Raster
+
+	%% Outputs
+	Report --> Deliver
+	GeoP --> Deliver
+	MB --> Deliver
+
+	%% Shared config/logs
+	Config --> Mesa
+```
+
 ## Packaged distribution (.exe)
 
 The packaged build is the normal delivery for analysts:
