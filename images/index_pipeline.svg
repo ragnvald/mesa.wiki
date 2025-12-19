@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="220" viewBox="0 0 980 220" role="img" aria-label="Conceptual pipeline from overlaps to indices">
+  <defs>
+    <style>
+      .box { fill: #f6f6f6; stroke: #222; stroke-width: 2; }
+      .arrow { stroke: #222; stroke-width: 2.5; fill: none; marker-end: url(#m); }
+      .t { font-family: Arial, Helvetica, sans-serif; font-size: 18px; fill: #111; }
+      .s { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #333; }
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#222" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="20" y="45" rx="10" ry="10" width="220" height="130"/>
+  <text class="t" x="130" y="85" text-anchor="middle">Asset overlaps</text>
+  <text class="s" x="130" y="115" text-anchor="middle">Per geocode polygon</text>
+  <text class="s" x="130" y="140" text-anchor="middle">(and optionally segments)</text>
+
+  <path class="arrow" d="M250 110 L330 110" />
+
+  <rect class="box" x="330" y="45" rx="10" ry="10" width="260" height="130"/>
+  <text class="t" x="460" y="78" text-anchor="middle">Raw summaries</text>
+  <text class="s" x="460" y="110" text-anchor="middle">Counts and weighted raw scores</text>
+  <text class="s" x="460" y="135" text-anchor="middle">(importance, sensitivity, OWA counts)</text>
+
+  <path class="arrow" d="M600 110 L680 110" />
+
+  <rect class="box" x="680" y="45" rx="10" ry="10" width="280" height="130"/>
+  <text class="t" x="820" y="78" text-anchor="middle">Normalised indices</text>
+  <text class="s" x="820" y="110" text-anchor="middle">0–100 scale within each</text>
+  <text class="s" x="820" y="135" text-anchor="middle">geocode group (0 = no overlap)</text>
+
+  <text class="s" x="490" y="205" text-anchor="middle">Indices support mapping, ranking, and reporting while keeping raw fields available for interpretation.</text>
+</svg>

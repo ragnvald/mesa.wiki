@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300" role="img" aria-label="Lexicographic ranking used by OWA index">
+  <defs>
+    <style>
+      .box { fill: #f6f6f6; stroke: #222; stroke-width: 2; }
+      .arrow { stroke: #222; stroke-width: 2.5; fill: none; marker-end: url(#m); }
+      .t { font-family: Arial, Helvetica, sans-serif; font-size: 18px; fill: #111; }
+      .s { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #333; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 14px; fill: #111; }
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#222" />
+    </marker>
+  </defs>
+
+  <text class="t" x="490" y="32" text-anchor="middle">OWA index: lexicographic (precautionary) comparison of sensitivity-count vectors</text>
+
+  <rect class="box" x="30" y="60" rx="10" ry="10" width="430" height="200"/>
+  <text class="t" x="245" y="92" text-anchor="middle">Count vector per spatial unit</text>
+  <text class="s" x="245" y="120" text-anchor="middle">Construct counts from highest to lowest sensitivity</text>
+  <text class="mono" x="245" y="155" text-anchor="middle">n(u) = (n25, n24, …, n1)</text>
+  <text class="s" x="245" y="185" text-anchor="middle">Example A: (1, 0, …)</text>
+  <text class="s" x="245" y="210" text-anchor="middle">Example B: (0, 5, …)</text>
+
+  <path class="arrow" d="M470 160 L560 160" />
+
+  <rect class="box" x="560" y="60" rx="10" ry="10" width="390" height="200"/>
+  <text class="t" x="755" y="92" text-anchor="middle">Lexicographic ordering</text>
+  <text class="s" x="755" y="120" text-anchor="middle">Compare A vs B at the first position where they differ</text>
+  <text class="mono" x="755" y="155" text-anchor="middle">If A.n25 &gt; B.n25 then A ranks higher</text>
+  <text class="mono" x="755" y="180" text-anchor="middle">else compare n24, then n23, …</text>
+  <text class="s" x="755" y="215" text-anchor="middle">Thus any very-high sensitivity overlap</text>
+  <text class="s" x="755" y="238" text-anchor="middle">can dominate many lower-sensitivity overlaps</text>
+
+  <text class="s" x="490" y="288" text-anchor="middle">After ordering, MESA assigns a dense rank and scales it to 1–100 (0 reserved for all-zero vectors).</text>
+</svg>
