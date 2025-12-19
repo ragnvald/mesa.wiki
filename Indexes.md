@@ -52,7 +52,7 @@ The importance index is an aggregate indicator of how “important” the overla
 The normalisation used is effectively:
 
 $$
-\texttt{index\_importance}(u)=\begin{cases}
+\operatorname{index\_importance}(u)=\begin{cases}
 0, & s(u)=0 \\
 \max\bigl(1, \mathrm{round}(100\cdot s(u)/\max_{v\in G}s(v))\bigr), & s(u)>0
 \end{cases}
