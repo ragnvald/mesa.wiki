@@ -28,7 +28,7 @@ MESA exposes three indices as primary overlays and report fields:
 
 1. **Importance index** (`index_importance`)
 2. **Sensitivity index** (`index_sensitivity`)
-3. **OWA index** (`owa_index`) — “precautionary addition”
+3. **OWA index** (`index_owa`) — “precautionary addition”
 
 The indices are stored in the canonical outputs (notably `output/geoparquet/tbl_flat.parquet`) and rendered into MBTiles for the viewer.
 
@@ -90,7 +90,7 @@ As an index, it answers:
 - Because the raw score depends on the configured weights, the index is best viewed as a transparent expression of stakeholder choices rather than an objective “ground truth” measure.[^oecd]
 - Sensitivity index is often complementary to “max sensitivity” overlays: max highlights *the single highest class present*, while the index highlights *accumulated* weighted overlap.
 
-## OWA index (owa_index)
+## OWA index (index_owa)
 
 ### Conceptual meaning
 
@@ -123,7 +123,7 @@ Within each geocode group, MESA then:
 
 ## Where to find the indices in outputs
 
-- The primary geocode table is `output/geoparquet/tbl_flat.parquet`, which includes `index_importance`, `index_sensitivity`, and `owa_index` along with descriptive maxima/minima fields and counts.
+- The primary geocode table is `output/geoparquet/tbl_flat.parquet`, which includes `index_importance`, `index_sensitivity`, and `index_owa` along with descriptive maxima/minima fields and counts.
 - The desktop viewer also renders these indices as overlays (Importance index, Sensitivity index, and OWA index).
 
 ---
