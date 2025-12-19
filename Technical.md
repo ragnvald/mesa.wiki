@@ -11,7 +11,9 @@ flowchart TB
 
   subgraph UI[Desktop application]
     Mesa[Mesa desktop - Tkinter, ttkbootstrap]
-    Import[Import]
+    Data[Data]
+    Geocodes[Geocodes]
+    Lines[Lines]
     Setup[Set up]
     Process[Process]
     Segments[Segments]
@@ -44,7 +46,9 @@ flowchart TB
   end
 
   %% Core flows
-  Mesa --> Import
+  Mesa --> Data
+  Mesa --> Geocodes
+  Mesa --> Lines
   Mesa --> Setup
   Mesa --> Process
   Mesa --> Segments
@@ -54,7 +58,9 @@ flowchart TB
   Mesa --> AnalysisPresentation
   Mesa --> Report
 
-  Import --> GeoP
+  Data --> GeoP
+  Geocodes --> GeoP
+  Lines --> GeoP
   Process --> GeoP
   Segments --> GeoP
 
@@ -124,7 +130,9 @@ The launcher starts helpers either as `.exe` (packaged) or as `.py` scripts (sou
 Common helpers (names may appear in logs):
 
 - `parametres_setup` – processing settings (importance/susceptibility setup)
-- `data_import` – import of assets/geocodes/lines
+- `data_import` – import of assets (geocodes/lines are handled in dedicated tools)
+- `geocodes_create` – import geocodes and/or generate geocode grids
+- `lines_admin` – import and edit lines (used by line processing)
 - `data_process` – area processing pipeline
 - `lines_process` – line buffering/segmentation processing
 - `create_raster_tiles` – MBTiles generation

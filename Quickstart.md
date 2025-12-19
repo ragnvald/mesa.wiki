@@ -33,7 +33,11 @@ From the launcher you can import data, configure parameters, run processing, ope
 3. Place line datasets (pipelines, roads, coastlines) under `input/lines/` when you need segment-level sensitivity.
 4. Review `config.ini` (in the workspace root) if you need to adjust projections, tile zoom levels, buffers, or performance knobs.
 
-If you need to generate/refresh a geocode grid, use **Workflows → Prepare data (step 1) → Build geocode grids**.
+Then, use the **Workflows → Prepare data (step 1)** actions:
+
+- **Data** imports asset datasets from `input/asset/` into the shared GeoParquet store.
+- **Geocodes** imports geocode layers from `input/geocode/` (and can also generate/refresh grids).
+- **Lines** imports line datasets from `input/lines/` and opens the line editor for parameter tweaks.
 
 ## Setting up the processing
 

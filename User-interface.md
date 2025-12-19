@@ -16,9 +16,10 @@ Workflows is now the default tab. Buttons are grouped by phase and each card con
 > _Show the Workflows tab with grouped cards and responsive two-column sections._
 
 ### Prepare data
-1. **Import data** – loads all assets (`input/asset`).
-2. **Build geocode grids** – rebuilds H3/hex/qdgc layers (`input/geocode`).
-3. **Define map tiles** – prepares atlas tiles for the QGIS project.
+1. **Data** – imports asset datasets from `input/asset/` into the shared GeoParquet store.
+2. **Geocodes** – imports geocode layers from `input/geocode/` (and can also generate/refresh grids).
+3. **Lines** – imports line datasets from `input/lines/` and opens the line editor for adjusting segment/buffer parameters.
+4. **Atlas** – prepares atlas tiles for the QGIS project.
 
 ### Configure analysis
 1. **Processing settings** – adjust weights, thresholds, and sensitivity categories. Supports Excel import/export (`settings.xlsx`).
@@ -55,7 +56,6 @@ Use Settings whenever titles, descriptions, or segment parameters need a human t
 | **Edit config** | Launches `config.ini` editor (global switches, default theme, logging). |
 | **Edit assets** | Update friendly titles and descriptions for merged asset layers. |
 | **Edit geocodes** | Rename grid layers, add documentation text per area set. |
-| **Edit lines** | Control segmentation distance/length per imported line set before processing. |
 | **Edit map tiles** | Maintain atlas polygons that QGIS will consume for layouting. |
 
 # About tab
@@ -94,7 +94,7 @@ Processing remains a single click inside the Workflows tab. Runtime depends on:
 > _Show the Process dialog or console output from a recent run._
 
 # Line segmentation workflow
-The `Run line processing` action buffers imported lines and splits them into analysis-ready segments. Buffers and segment lengths are configured in **Edit lines** before running the workflow. The resulting polygons are combined with assets to compute sensitivity per segment (useful for coastlines, pipelines, and transport corridors).
+The `Run line processing` action buffers imported lines and splits them into analysis-ready segments. Buffers and segment lengths are configured in **Workflows → Prepare data → Lines** before running the workflow. The resulting polygons are combined with assets to compute sensitivity per segment (useful for coastlines, pipelines, and transport corridors).
 
 > **Screenshot placeholder** – `images/placeholder_line_segments.png`
 > _Add a depiction of segmented lines from the current UI or resulting map._
