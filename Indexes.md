@@ -22,6 +22,8 @@ MESA (Mapping Environmentally Sensitive Assets) produces a set of indices that s
 
 In the processing pipeline, MESA first computes raw overlap summaries per spatial unit (counts of overlapping assets, and raw weighted scores). It then normalises these raw scores onto a common $0$–$100$ scale **within each geocode group**, so that the largest value in a group maps to $100$ and absence maps to $0$. This makes indices legible for mapping, while keeping the underlying raw metrics available in exported tables.
 
+For map presentation, it is important to note that an index value of **0** indicates the absence of relevant overlaps (i.e., no contributing score). Such units are **not symbolised** in the index overlays and therefore **remain blank** in map outputs.
+
 ### The three MESA indices
 
 MESA exposes three indices as primary overlays and report fields:
@@ -63,6 +65,7 @@ where $u$ is a spatial unit, $s(u)$ is its raw score, and $G$ is the set of unit
 ### Interpretation notes
 
 - The scale is **relative to the selected geocode group**: a value of 80 in one geocode group is not guaranteed to represent the same absolute overlap intensity as 80 in another group, because each group is normalised against its own maximum.
+- An index value of **0** indicates absence and is not rendered in the map overlays (shown as blank).
 - The index is **not a probability** and should not be interpreted as a linear “twice as important” scale.
 - It is designed for ranking and screening, and should be complemented with the underlying fields (e.g., maxima and descriptive fields) during expert review.
 
@@ -87,6 +90,7 @@ As an index, it answers:
 ### Interpretation notes
 
 - Like the importance index, this is a **relative** within-group indicator.
+- An index value of **0** indicates absence and is not rendered in the map overlays (shown as blank).
 - Because the raw score depends on the configured weights, the index is best viewed as a transparent expression of stakeholder choices rather than an objective “ground truth” measure.[^oecd]
 - Sensitivity index is often complementary to “max sensitivity” overlays: max highlights *the single highest class present*, while the index highlights *accumulated* weighted overlap.
 
@@ -119,6 +123,7 @@ Within each geocode group, MESA then:
 ### Interpretation notes
 
 - OWA index is intentionally **non-compensatory**: a small number of high-sensitivity overlaps can dominate the ranking.
+- An index value of **0** indicates the all-zero case and is not rendered in the map overlays (shown as blank).
 - The index is therefore well suited for precautionary screening, but it should be paired with contextual reporting (which assets drive the high sensitivity) before taking management decisions.
 
 ## Where to find the indices in outputs
