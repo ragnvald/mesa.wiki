@@ -14,7 +14,7 @@ Use this page to capture conversation-level guidance or temporary rules for work
 
 ## Per-session notes
 
-Use this section to park temporary instructions provided in chat (e.g., "emphasize atlas export steps" or "add screenshots for version 5.1"). Remove them once they are no longer needed.
+Use this section to park temporary instructions provided in chat (e.g., "emphasize atlas export steps" or "add screenshots for version 5.0"). Remove them once they are no longer needed.
 
 - 
 - 
