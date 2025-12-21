@@ -1,7 +1,11 @@
 This page provides definitions and explanations for core MESA terms.
 
 ## Sensitivity mapping
-Sensitivity mapping is a structured, anticipatory method for integrating environmental, social, and cultural considerations into spatial decision-making. At its core, the method identifies assets that society values—such as habitats, species, ecosystem functions, cultural heritage, or livelihoods—and evaluates their sensitivity to specific pressures or interventions. By systematically compiling, ranking, and combining these sensitivities in a spatial framework, the method provides an overview of where activities are likely to create high conflict, where impacts can be managed, and where development or intervention is more robust to uncertainty. Sensitivity mapping is explicitly designed for early-stage planning and screening: it does not replace detailed impact assessments, but instead supports strategic choices by making trade-offs visible, highlighting cumulative pressures, and clarifying where precaution or avoidance is warranted. As such, it functions as a decision-support approach rather than a purely technical analysis, and has proven useful across sectors ranging from energy planning to oil and gas, biodiversity conservation, and integrated land-sea management.
+Sensitivity mapping is a structured, anticipatory method for integrating environmental, social, and cultural considerations into spatial decision-making. At its core, the method identifies assets that society values—such as habitats, species, ecosystem functions, cultural heritage, or livelihoods—and evaluates their sensitivity to specific pressures or interventions. By systematically compiling, ranking, and combining these sensitivities in a spatial framework, the method provides an overview of where activities are likely to create high conflict, where impacts can be managed, and where development or intervention is more robust to uncertainty.
+
+Sensitivity mapping is explicitly designed for early-stage planning and screening: it does not replace detailed impact assessments, but instead supports strategic choices by making trade-offs visible, highlighting cumulative pressures, and clarifying where precaution or avoidance is warranted.
+
+In practice, “sensitivity” is conditional. It depends on how you define the activity and its most relevant pressures (and when/how those pressures occur). Many sensitivity atlases have historically focused on coastal emergency response and acute pollution (e.g. oil spill preparedness), but the same logic can be applied more broadly to understanding a prospective area of interest by relating it to assets through an explicit framing of **activity → pressure → pathway → asset**. In some projects, sensitivity is a useful summary metric; in others, it should be interpreted alongside (or supported by) separate views of importance, susceptibility, exposure, seasonality, or operational scenarios.
 
 
 ## Assets
@@ -38,7 +42,7 @@ In practice, you place the chosen polygon layers in `input/geocode/`, and MESA a
 Your feedback is valuable! Please visit our GitHub repository to share your thoughts or contribute.
 
 ## Lines
-Lines in MESA are used to analyze sensitivity along linear features (rivers, roads, coastlines, power lines, pipelines, etc.). To represent their footprint or risk area, MESA buffers the input lines before analysis. Buffer width is configurable in `config.ini`. Lines can also be split into segments so results vary along the feature; MESA stores per-segment metrics in `output/geoparquet/tbl_segment_flat.parquet`.
+Lines in MESA are used to analyze sensitivity along linear features (rivers, roads, coastlines, power lines, pipelines, etc.). To represent their footprint or risk area, MESA buffers the input lines before analysis. Buffer width is configurable in `config.ini`. Lines can also be split into segments so results vary along the feature; MESA stores per-segment metrics in `output/geoparquet/tbl_segment_flat.parquet`. For hydrology-related pressures, this is often a practical way to represent river reaches affected by changed water levels or flow regimes, and to compare scenarios (e.g. high-water vs low-water periods).
 
 <center><img width="400" src="images/segments.png"></center>
 <br><br>
@@ -56,6 +60,7 @@ By integrating the QGIS atlas functionality with MESA, users can efficiently pro
 
 * Environmental Sensitivity Atlas: a collection of maps and supporting narrative text presenting spatial data on the sensitivity of ecological and/or socio-economic assets to a specific pressure.*
 * Environmental Sensitivity: a combination of susceptibility and importance of affected asset that signifies the potential impact of a given pressure.
+* Pressure (stressor): the source of potential impact from an activity (e.g. habitat loss, disturbance, pollution, altered water levels). Pressures should be defined explicitly because sensitivity scores are only meaningful with respect to a specified pressure and scenario.
 * Environmental asset: a collective term for ecological and socio-economic assets.
 * Ecological Asset: naturally occurring entities that provide ecological “functions” or services….including those which have no economic values, but bring indirect uses benefits, options and bequest benefits or simply existence benefits which cannot be translated into a present day monetary value[1].
 * Socio-Economic Asset: natural or anthropogenic entities that provide social, cultural, economic or political value which may or may not have a quantifiable monetary value.*

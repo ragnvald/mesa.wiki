@@ -5,7 +5,16 @@ MESA (Mapping Environmentally Sensitive Assets) is a method intended for a broad
 It can be applied for a variety of intended uses (e.g. strategic planning, project management and emergency response). It includes context-specific considerations to be made during the mapping process. Its key purpose is to support environmental management of the oil & gas sector, which is referred throughout, but it is equally applicable to other sectors.
 
 ## Introduction
-Environmental Sensitivity Atlases are tools that display relative sensitivity of areas to any given pressure. There have been a range of approaches developed for different geographies and sectors, capturing aspects of the importance of a predicted impact upon environmental assets. Atlases are used to screen areas for development, support the Environmental Impact Assessment (EIA) process or to plan response to pollution incidents. The goal is to help decision-makers understand where vulnerable assets are located and where to plan industrial operations or responses in order to minimize the environmental and social risk.
+Environmental Sensitivity Atlases display the relative sensitivity of places to one (or more) clearly defined pressures. Historically, many sensitivity atlases were developed for coastal emergency response and acute pollution scenarios (for example oil spill planning). In MESA, the same underlying idea is used more broadly for early-stage screening of an area of interest (a prospective project area, corridor, or zone of influence) by relating it to mapped assets.
+
+In this broader planning context, it is important to be explicit about the chain from **activity → pressure → pathway → asset**. “Sensitivity” is not an inherent property of a location: it is conditional on what pressure is being considered, how and when it is expressed, and which assets are valued. This is why the same area can be “high sensitivity” for one pressure and “low sensitivity” for another, and why seasonal or operational scenarios can matter.
+
+Sensitivity mapping is therefore best treated as a structured decision-support approach rather than a single, universal score. Depending on the question being asked, sensitivity may be the right summary layer, but it may not be the only relevant measure. For example:
+
+* For a mining project, the most decision-relevant pressure may not be physical footprint alone, but also produced-water discharge, sedimentation, dust, or tailings-related contamination.
+* For hydropower, the key pressure may be altered flow regime and water levels downstream. In such cases, line-based analysis along rivers can be useful, and different operating conditions (e.g. high-water vs low-water periods) may need to be represented as separate scenarios.
+
+Atlases are used to screen areas for development, support the Environmental Impact Assessment (EIA) process, and plan response to incidents. The goal is to help decision-makers understand where vulnerable assets are located, which pressures drive that vulnerability, and which parts of an area of interest are more or less robust to the proposed activity and its plausible scenarios.
 
 
 <center><img width="450" align=center src="images/process_overview.png"></center>
