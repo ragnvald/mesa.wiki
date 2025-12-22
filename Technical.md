@@ -29,8 +29,8 @@ flowchart TB
   end
 
   subgraph Stores[Project stores]
-    GeoP[GeoParquet store - output/geoparquet - tbl_*.parquet]
-    MB[MBTiles store (SQLite) - output/mbtiles - group_kind.mbtiles]
+    GeoP["GeoParquet store - output/geoparquet - tbl_*.parquet"]
+    MB["MBTiles store (SQLite) - output/mbtiles - group_kind.mbtiles"]
   end
 
   subgraph External[External services]
