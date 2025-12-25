@@ -1,25 +1,17 @@
 # MESA 5 desktop overview
 Version 5 introduces a reorganised desktop that opens directly to **Workflows** and keeps the monitoring tools in the **Status** tab. Registration has been retired, the hardware guidance has been tightened, and most helper windows now share the same ttkbootstrap theme to feel consistent.
 
-![MESA 5 desktop overview](images/desktop_overview.png)
+<img width="650" src="images/desktop_overview.png">
 
 The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom:
 
 1) **Prepare data** – import/refresh source datasets
 
-![Prepare data](images/overview_prepare_data.png)
-
 2) **Configure analysis** – review processing parameters and define study areas
-
-![Configure analysis](images/overview_configure_analysis.png)
 
 3) **Run processing** – run area and/or line processing to generate outputs
 
-![Run processing](images/overview_run_processing.png)
-
 4) **Review & publish** – inspect results and export the report
-
-![Review & publish](images/overview_review_and_report.png)
 
 ## Layout at a glance
 - **Header band** – explains the recommended flow (“Run jobs → check Status”) and now hosts the Exit button for quicker access.
@@ -31,6 +23,8 @@ Workflows is now the default tab. Buttons are grouped by phase and each card con
 
 ### Prepare data
 Use these actions when you have new or updated source data in the `input/` folders.
+
+<img width="520" src="images/overview_prepare_data.png">
 
 - **Area data** – imports asset datasets from `input/asset/` into the shared GeoParquet store.
   - Use when: you add/replace files in `input/asset/`.
@@ -55,6 +49,8 @@ Use these actions when you have new or updated source data in the `input/` folde
 ### Configure analysis
 These tools define *how* processing is performed and *what* gets analysed.
 
+<img width="520" src="images/overview_configure_analysis.png">
+
 - **Set up processing** – adjust weights, thresholds, and sensitivity categories.
   - Use when: you want to change classification rules or tune sensitivity behaviour.
   - What it does: edits processing parameters (with Excel import/export support via `settings.xlsx`).
@@ -67,6 +63,8 @@ These tools define *how* processing is performed and *what* gets analysed.
 
 ### Run processing
 These actions perform the “heavy lifting” and produce fresh outputs.
+
+<img width="520" src="images/overview_run_processing.png">
 
 - **Process area** – runs the main area pipeline.
   - What it does: refreshes derived GeoParquet outputs and map tiles (MBTiles) based on the current inputs and settings.
@@ -83,6 +81,8 @@ These actions perform the “heavy lifting” and produce fresh outputs.
 
 ### Review & publish
 Use these tools after processing to inspect results and export deliverables.
+
+<img width="520" src="images/overview_review_and_report.png">
 
 - **Asset map** – opens the interactive asset layer viewer.
   - Use when: you want to inspect layers and quickly iterate on styling.
