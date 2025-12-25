@@ -1,8 +1,25 @@
 # MESA 5 desktop overview
 Version 5 introduces a reorganised desktop that opens directly to **Workflows** and keeps the monitoring tools in the **Status** tab. Registration has been retired, the hardware guidance has been tightened, and most helper windows now share the same ttkbootstrap theme to feel consistent.
 
-> **Screenshot placeholder** – `images/placeholder_desktop_overview.png`
-> _Add a capture of the full MESA 5 desktop showing the highlighted header, Workflows tab, and two-column group layout._
+![MESA 5 desktop overview](images/desktop_overview.png)
+
+The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom:
+
+1) **Prepare data** – import/refresh source datasets
+
+![Prepare data](images/overview_prepare_data.png)
+
+2) **Configure analysis** – review processing parameters and define study areas
+
+![Configure analysis](images/overview_configure_analysis.png)
+
+3) **Run processing** – run area and/or line processing to generate outputs
+
+![Run processing](images/overview_run_processing.png)
+
+4) **Review & publish** – inspect results and export the report
+
+![Review & publish](images/overview_review_and_report.png)
 
 ## Layout at a glance
 - **Header band** – explains the recommended flow (“Run jobs → check Status”) and now hosts the Exit button for quicker access.
@@ -12,28 +29,74 @@ Version 5 introduces a reorganised desktop that opens directly to **Workflows** 
 # Workflows tab
 Workflows is now the default tab. Buttons are grouped by phase and each card contains short guidance. Two of the groups (“Prepare data” and “Review & publish”) display their actions in two columns so the entire pipeline fits above the fold.
 
-> **Screenshot placeholder** – `images/placeholder_workflows.png`
-> _Show the Workflows tab with grouped cards and responsive two-column sections._
-
 ### Prepare data
-1. **Data** – imports asset datasets from `input/asset/` into the shared GeoParquet store.
-2. **Geocodes** – imports geocode layers from `input/geocode/` (and can also generate/refresh grids).
-3. **Lines** – imports line datasets from `input/lines/` and opens the line editor for adjusting segment/buffer parameters.
-4. **Atlas** – prepares atlas tiles for the QGIS project.
+Use these actions when you have new or updated source data in the `input/` folders.
+
+- **Area data** – imports asset datasets from `input/asset/` into the shared GeoParquet store.
+  - Use when: you add/replace files in `input/asset/`.
+  - What it does: reads the configured asset sources and writes merged/cleaned tables under `output/geoparquet/`.
+  - After running: check **Status** for updated counters, then proceed to **Process area**.
+
+- **Geocodes** – creates or refreshes the grids used by analysis and reporting.
+  - Use when: you change geocode inputs in `input/geocode/`, or you need to regenerate the configured grids.
+  - What it does: generates/updates geocode layers (for example hexagon/tile grids) so processing can attach results to consistent cells.
+  - After running: you typically re-run **Process area**.
+
+- **Lines data** – imports and prepares line assets used for segmentation.
+  - Use when: you add/replace files in `input/lines/`, or need to tweak segmentation parameters.
+  - What it does: opens the lines admin tool where you can adjust buffer width, segment length, and other line-specific settings.
+  - After running: proceed to **Process line** to build segmented outputs.
+
+- **Atlas** – generates atlas polygons used in the QGIS atlas and by the report tool.
+  - Use when: you maintain atlas tiles or want per-tile outputs in the report.
+  - What it does: builds/updates the atlas table (used later for atlas map pages).
+  - After running: optional; atlas is only needed if you use QGIS atlas layouts or include atlas pages in reports.
 
 ### Configure analysis
-1. **Processing settings** – adjust weights, thresholds, and sensitivity categories. Supports Excel import/export (`settings.xlsx`).
-2. **Define study areas** – open the area analysis setup UI to create study groups before processing.
+These tools define *how* processing is performed and *what* gets analysed.
+
+- **Set up processing** – adjust weights, thresholds, and sensitivity categories.
+  - Use when: you want to change classification rules or tune sensitivity behaviour.
+  - What it does: edits processing parameters (with Excel import/export support via `settings.xlsx`).
+  - After running: re-run **Process area** (and **Process line** if line scoring depends on updated rules).
+
+- **Set up analysis** – define study areas and analysis groups.
+  - Use when: you need named study polygons/groups (for dashboards and analysis outputs).
+  - What it does: lets you create/edit analysis groups and the polygons that define them.
+  - After running: run **Process analysis** to generate analysis GeoParquet tables.
 
 ### Run processing
-1. **Run area processing** – refreshes GeoParquet, MBTiles, and Status counters. Runs noticeably slower for grids finer than 1×1 km.
-2. **Run line processing** – buffers and segments line assets (coastlines, pipelines, roads) before calculating sensitivity.
+These actions perform the “heavy lifting” and produce fresh outputs.
+
+- **Process area** – runs the main area pipeline.
+  - What it does: refreshes derived GeoParquet outputs and map tiles (MBTiles) based on the current inputs and settings.
+  - Outputs: updated content under `output/geoparquet/` and `output/mbtiles/`.
+  - Notes: runtime scales with geometry count and grid resolution.
+
+- **Process line** – processes line assets into analysis-ready segments.
+  - What it does: buffers and segments line datasets (transport, rivers, utilities) using the parameters configured via **Lines data**.
+  - Outputs: updated line/segment tables used in maps and reports.
+
+- **Process analysis** – processes the configured study areas.
+  - What it does: computes analysis outputs for each study group and writes analysis GeoParquet tables.
+  - Outputs: analysis tables under `output/geoparquet/` used by the compare dashboard and reporting.
 
 ### Review & publish
-1. **Asset map studio** – open the AI-styled asset viewer for rapid styling tweaks.
-2. **Analysis map studio** – launch the interactive map viewer for background layers and processed assets.
-3. **Compare study areas** – inspect the dashboard that summarises study groups.
-4. **Export reports** – build a ready-to-share Word report (`.docx`) using the latest data. The report can also include optional atlas pages if atlas tiles exist.
+Use these tools after processing to inspect results and export deliverables.
+
+- **Asset map** – opens the interactive asset layer viewer.
+  - Use when: you want to inspect layers and quickly iterate on styling.
+
+- **Analysis map** – opens the maps overview.
+  - Use when: you want to review basemaps/background layers together with processed outputs.
+
+- **Compare study areas** – opens the study-group dashboard.
+  - Use when: you want a side-by-side view of analysis groups and their summary metrics.
+  - Requires: **Set up analysis** + **Process analysis**.
+
+- **Reports** – opens the report tool.
+  - Use when: you want a shareable document based on the latest processed outputs.
+  - What it does: lets you select report sections and exports a Word report (`.docx`) into `output/reports/`.
 
 # Status tab
 The Status tab replaces the old “Statistics and help” screen. It now only shows live counters, timestamps, and quick links. Every workflow action updates the counters automatically.
