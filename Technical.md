@@ -159,4 +159,5 @@ When set, MESA reads `config.ini` and writes `output/` under that folder.
 - `log.txt` (workspace root) – primary runtime log for the launcher and helpers
 - `output/geoparquet/` – check for the presence of key tables after processing
 - `output/mbtiles/` – check for MBTiles after area processing
+- `output/reports/` – generated Word reports (`MESA-report_*.docx`) created by the report engine
 - `qgis/mesa.qgz` – QGIS project expects relative paths to `../output/...`

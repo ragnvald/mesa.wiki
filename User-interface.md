@@ -33,7 +33,7 @@ Workflows is now the default tab. Buttons are grouped by phase and each card con
 1. **Asset map studio** – open the AI-styled asset viewer for rapid styling tweaks.
 2. **Analysis map studio** – launch the interactive map viewer for background layers and processed assets.
 3. **Compare study areas** – inspect the dashboard that summarises study groups.
-4. **Export reports** – build ready-to-share PDF reports using the latest data.
+4. **Export reports** – build a ready-to-share Word report (`.docx`) using the latest data. The report can also include optional atlas pages if atlas tiles exist.
 
 # Status tab
 The Status tab replaces the old “Statistics and help” screen. It now only shows live counters, timestamps, and quick links. Every workflow action updates the counters automatically.

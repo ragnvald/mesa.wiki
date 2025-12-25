@@ -6,6 +6,7 @@ Complementing the MESA method, the MESA tool provides a Windows desktop workflow
 - GeoParquet tables under `output/geoparquet/` (canonical analysis store)
 - MBTiles under `output/mbtiles/` (fast map viewing)
 - A ready-to-open QGIS project under `qgis/` (map production)
+- Word reports under `output/reports/` (summary report, line overview + line details, optional atlas pages)
 
 If you use the packaged distribution, start with `mesa.exe`. If you are running from source, start with `python mesa.py`.
 

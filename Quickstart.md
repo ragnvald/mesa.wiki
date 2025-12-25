@@ -62,6 +62,20 @@ You now have multiple ways to explore the results:
 * **QGIS project** – open `qgis/mesa.qgz` to inspect the preconfigured map layouts and Atlas templates.
 * **GeoParquet data** – load the tables from `output/geoparquet/` into pandas, GeoPandas, or cloud warehouses for deeper analysis.
 
+## Exporting reports (Word)
+
+Use **Workflows → Review & publish → Export reports** to generate a ready-to-share Word report.
+
+- Output location: `output/reports/` (for example `MESA-report_YYYY-MM-DD_HHMM.docx`)
+- The report is built from the most recent processing results in `output/geoparquet/` and `output/mbtiles/`.
+
+Report structure (high level):
+
+- Other maps (basic_mosaic) and index statistics (if selected)
+- Line overview (summary across all lines)
+- Lines & segments (per-line context + segments maps, distributions, and ribbons)
+- Atlas maps (optional; only included when atlas tiles exist and atlas export is selected)
+
 ## Sample outputs
 
 * Generate printable maps via the QGIS project and atlas layers.
