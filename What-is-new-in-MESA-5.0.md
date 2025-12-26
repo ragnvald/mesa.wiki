@@ -19,7 +19,7 @@ This replaces older layouts where important tools were split across Settings or 
 
 ### Report engine: Word-first and simpler
 
-The report engine now focuses on exporting a Word report (`.docx`) under `output/reports/`.
+The  report engine now focuses on exporting a Word report (`.docx`) under `output/reports/`.
 
 - PDF export from the report engine has been removed.
 - Reporting is aligned around a single geocode basis (`basic_mosaic`) to reduce configuration complexity.
