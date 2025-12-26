@@ -15,7 +15,7 @@ Together, the MESA method and tool are valuable resources for improving pollutio
 
 ## Where to start
 
-- What’s new in this version: [[What-is-new-in-MESA-5.0|What’s new in MESA 5.0]]
+- What’s new in this version: [What’s new in MESA 5.0](What-is-new-in-MESA-5.0)
 - New to the tool: [[Quickstart]]
 - Desktop workflow buttons and tabs: [[User-interface]]
 - Producing maps in QGIS: [[QGIS]]

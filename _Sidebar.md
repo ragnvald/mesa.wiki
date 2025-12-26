@@ -3,7 +3,7 @@
 ### MESA 5
 
 - [[Home]]
-- [[What-is-new-in-MESA-5.0|What’s new in MESA 5.0]]
+- [What’s new in MESA 5.0](What-is-new-in-MESA-5.0)
 - [[Quickstart]]
 - [[User-interface]]
 - [[QGIS]]
