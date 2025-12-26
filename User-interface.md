@@ -7,7 +7,7 @@ The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom
 
 1) **Prepare data** – import/refresh source datasets
 
-2) **Configure analysis** – review processing parameters and define study areas
+2) **Configure processing** – review processing parameters and project metadata
 
 3) **Run processing** – run area and/or line processing to generate outputs
 
@@ -16,17 +16,17 @@ The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom
 ## Layout at a glance
 - **Header band** – explains the recommended flow (“Run jobs → check Status”) and now hosts the Exit button for quicker access.
 - **Notebook tabs** – Workflows, Status, Settings, About (Register tab removed; UUID handling is automatic).
-- **Responsive canvas** – the window keeps a 5:3 aspect ratio, but the Workflows grid can drop to a single column on smaller monitors.
+- **Responsive canvas** – the window keeps a 5:3 aspect ratio.
 
 # Workflows tab
-Workflows is now the default tab. Buttons are grouped by phase and each card contains short guidance. Two of the groups (“Prepare data” and “Review & publish”) display their actions in two columns so the entire pipeline fits above the fold.
+Workflows is now the default tab. Buttons are grouped by phase and each card contains short guidance.
 
 ### Prepare data
 Use these actions when you have new or updated source data in the `input/` folders.
 
 <img width="520" src="images/overview_prepare_data.png">
 
-- **Area data** – imports asset datasets from `input/asset/` into the shared GeoParquet store.
+- **Area assets** – imports asset datasets from `input/asset/` into the shared GeoParquet store.
   - Use when: you add/replace files in `input/asset/`.
   - What it does: reads the configured asset sources and writes merged/cleaned tables under `output/geoparquet/`.
   - After running: check **Status** for updated counters, then proceed to **Process area**.
@@ -36,7 +36,7 @@ Use these actions when you have new or updated source data in the `input/` folde
   - What it does: generates/updates geocode layers (for example hexagon/tile grids) so processing can attach results to consistent cells.
   - After running: you typically re-run **Process area**.
 
-- **Lines data** – imports and prepares line assets used for segmentation.
+- **Line assets** – imports and prepares line assets used for segmentation.
   - Use when: you add/replace files in `input/lines/`, or need to tweak segmentation parameters.
   - What it does: opens the lines admin tool where you can adjust buffer width, segment length, and other line-specific settings.
   - After running: proceed to **Process line** to build segmented outputs.
@@ -46,20 +46,20 @@ Use these actions when you have new or updated source data in the `input/` folde
   - What it does: builds/updates the atlas table (used later for atlas map pages).
   - After running: optional; atlas is only needed if you use QGIS atlas layouts or include atlas pages in reports.
 
-### Configure analysis
+### Configure processing
 These tools define *how* processing is performed and *what* gets analysed.
 
 <img width="520" src="images/overview_configure_analysis.png">
 
-- **Set up processing** – adjust weights, thresholds, and sensitivity categories.
+- **Area processing parameters** – adjust weights, thresholds, and sensitivity categories.
   - Use when: you want to change classification rules or tune sensitivity behaviour.
   - What it does: edits processing parameters (with Excel import/export support via `settings.xlsx`).
   - After running: re-run **Process area** (and **Process line** if line scoring depends on updated rules).
 
-- **Set up analysis** – define study areas and analysis groups.
+- **Analysis design** – define study areas and analysis groups.
   - Use when: you need named study polygons/groups (for dashboards and analysis outputs).
   - What it does: lets you create/edit analysis groups and the polygons that define them.
-  - After running: run **Process analysis** to generate analysis GeoParquet tables.
+  - After running: run **Process area analysis** to generate analysis GeoParquet tables.
 
 ### Run processing
 These actions perform the “heavy lifting” and produce fresh outputs.
@@ -72,10 +72,10 @@ These actions perform the “heavy lifting” and produce fresh outputs.
   - Notes: runtime scales with geometry count and grid resolution.
 
 - **Process line** – processes line assets into analysis-ready segments.
-  - What it does: buffers and segments line datasets (transport, rivers, utilities) using the parameters configured via **Lines data**.
+  - What it does: buffers and segments line datasets (transport, rivers, utilities) using the parameters configured via **Line assets**.
   - Outputs: updated line/segment tables used in maps and reports.
 
-- **Process analysis** – processes the configured study areas.
+- **Process area analysis** – processes the configured study areas.
   - What it does: computes analysis outputs for each study group and writes analysis GeoParquet tables.
   - Outputs: analysis tables under `output/geoparquet/` used by the compare dashboard and reporting.
 
@@ -92,9 +92,9 @@ Use these tools after processing to inspect results and export deliverables.
 
 - **Compare study areas** – opens the study-group dashboard.
   - Use when: you want a side-by-side view of analysis groups and their summary metrics.
-  - Requires: **Set up analysis** + **Process analysis**.
+  - Requires: **Analysis design** + **Process area analysis**.
 
-- **Reports** – opens the report tool.
+- **Report engine** – opens the report tool.
   - Use when: you want a shareable document based on the latest processed outputs.
   - What it does: lets you select report sections and exports a Word report (`.docx`) into `output/reports/`.
 
@@ -117,9 +117,10 @@ Use Settings whenever titles, descriptions, or segment parameters need a human t
 | Action | Purpose |
 | --- | --- |
 | **Edit config** | Launches `config.ini` editor (global switches, default theme, logging). |
-| **Edit assets** | Update friendly titles and descriptions for merged asset layers. |
+| **Backup / restore** | Create a ZIP backup of `input/`, `output/`, and `config.ini`, or restore from a previous backup. |
 | **Edit geocodes** | Rename grid layers, add documentation text per area set. |
-| **Edit map tiles** | Maintain atlas polygons that QGIS will consume for layouting. |
+
+Asset and atlas metadata editing lives under **Workflows → Configure processing (step 2)** (**Edit assets** / **Edit atlas**).
 
 # About tab
 Contains the current release notes, contributors, and links to the wiki.
@@ -163,6 +164,6 @@ The `Run line processing` action buffers imported lines and splits them into ana
 > _Add a depiction of segmented lines from the current UI or resulting map._
 
 # Deprecated / removed screens
-- **Register tab** – removed in MESA 5. UUIDs are still created automatically in `config.ini` for anonymous usage statistics, but no name/email entry is collected.
+- **Register tab** – removed in MESA 5.
 - **Legacy import wizards** – replaced by the grouped Workflows buttons that launch the same steps directly.
 - **Old screenshots** – all earlier captures referenced in this page are placeholders now; replace them with fresh captures from the production desktop app once the visuals stabilise.

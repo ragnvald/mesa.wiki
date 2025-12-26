@@ -140,7 +140,7 @@ Common helpers (names may appear in logs):
 - `data_process` – area processing pipeline
 - `lines_process` – line buffering/segmentation processing
 - `create_raster_tiles` – MBTiles generation
-- `maps_overview` – the map viewer used by “Analysis map studio”
+- `maps_overview` – the map viewer used by **Analysis map**
 - `data_report` – report generation
 - `atlas_create` / `atlas_edit` – atlas tile creation/editing
 

@@ -35,22 +35,24 @@ From the launcher you can import data, configure parameters, run processing, ope
 
 Then, use the **Workflows → Prepare data (step 1)** actions:
 
-- **Data** imports asset datasets from `input/asset/` into the shared GeoParquet store.
+- **Area assets** imports asset datasets from `input/asset/` into the shared GeoParquet store.
 - **Geocodes** imports geocode layers from `input/geocode/` (and can also generate/refresh grids).
-- **Lines** imports line datasets from `input/lines/` and opens the line editor for parameter tweaks.
+- **Line assets** opens the line admin/editor tool for importing line datasets from `input/lines/` and tweaking segmentation parameters.
 
 ## Setting up the processing
 
-1. In the launcher, open **Workflows → Configure analysis (step 2) → Processing settings**.
+1. In the launcher, open **Workflows → Configure processing (step 2) → Area processing parameters**.
 2. For each asset group, enter the agreed importance (1–5) and susceptibility (1–5).
 3. Save to persist the settings back to the shared GeoParquet store in `output/geoparquet/`.
 
 ## Processing steps
 
-1. In the launcher, open **Workflows → Run processing (step 3) → Run area processing**.
+1. In the launcher, open **Workflows → Run processing (step 3) → Process area**.
 2. Wait for the run to finish writing `output/geoparquet/tbl_flat.parquet` and supporting tables.
 3. MBTiles are generated automatically at the end of area processing.
-4. Open **Workflows → Review & publish (step 4) → Analysis map studio** to inspect the results.
+4. Open **Workflows → Review & publish (step 4) → Analysis map** to inspect the results.
+
+Optional: use **Workflows → Run processing (step 3) → Raster tiles** to generate raster MBTiles for fast map viewing.
 
 Processing time depends on asset count, geocode resolution, and machine resources.
 
@@ -58,13 +60,13 @@ Processing time depends on asset count, geocode resolution, and machine resource
 
 You now have multiple ways to explore the results:
 
-* **Analysis map studio** – launch from the desktop to explore MBTiles and processed layers.
+* **Analysis map** – launch from the desktop to explore MBTiles and processed layers.
 * **QGIS project** – open `qgis/mesa.qgz` to inspect the preconfigured map layouts and Atlas templates.
 * **GeoParquet data** – load the tables from `output/geoparquet/` into pandas, GeoPandas, or cloud warehouses for deeper analysis.
 
 ## Exporting reports (Word)
 
-Use **Workflows → Review & publish → Export reports** to generate a ready-to-share Word report.
+Use **Workflows → Review & publish → Report engine** to generate a ready-to-share Word report.
 
 - Output location: `output/reports/` (for example `MESA-report_YYYY-MM-DD_HHMM.docx`)
 - The report is built from the most recent processing results in `output/geoparquet/` and `output/mbtiles/`.
@@ -79,10 +81,14 @@ Report structure (high level):
 ## Sample outputs
 
 * Generate printable maps via the QGIS project and atlas layers.
-* Use Analysis map studio screenshots (e.g., Importance index layer) in presentations—capture new screenshots whenever the UI or color ramps change.
+* Use Analysis map screenshots (e.g., Importance index layer) in presentations—capture new screenshots whenever the UI or color ramps change.
 * Share MBTiles or GeoJSON with partners who want to host the layers in their own viewers.
 
 ## Troubleshooting (quick checks)
 
-- If you don’t see any layers in viewers/QGIS, run **Run area processing** at least once so `output/geoparquet/` and `output/mbtiles/` are populated.
+- If you don’t see any layers in viewers/QGIS, run **Process area** at least once so `output/geoparquet/` and `output/mbtiles/` are populated.
 - If your data lives outside the MESA folder, set `MESA_BASE_DIR` before starting MESA (see [[Advanced]]).
+
+## Backup and restore
+
+Use **Settings → Backup / restore** to create a ZIP backup of `input/`, `output/`, and `config.ini`, or to restore a previous backup. Restoring is destructive (it replaces current data), so ensure no MESA tools are actively using the project folder.
