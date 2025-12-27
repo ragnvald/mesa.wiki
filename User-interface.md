@@ -101,8 +101,7 @@ Use these tools after processing to inspect results and export deliverables.
 # Status tab
 The Status tab replaces the old “Statistics and help” screen. It now only shows live counters, timestamps, and quick links. Every workflow action updates the counters automatically.
 
-> **Screenshot placeholder** – `images/placeholder_status.png`
-> _Capture the refreshed Status tab with updated labels (“Status and help”)._
+<img width="650" src="images/Status_statistics.png">
 
 - **Traffic-light counters** – show import status per data type.
 - **Last run timestamps** – reflect processing events written to `config.ini`.
@@ -111,14 +110,15 @@ The Status tab replaces the old “Statistics and help” screen. It now only sh
 # Settings tab
 Use Settings whenever titles, descriptions, or segment parameters need a human touch after bulk imports.
 
-> **Screenshot placeholder** – `images/placeholder_settings.png`
-> _Show the Settings tab with the blue primary buttons in the new layout._
+<img width="650" src="images/settings.png">
 
 | Action | Purpose |
 | --- | --- |
 | **Edit config** | Launches `config.ini` editor (global switches, default theme, logging). |
 | **Backup / restore** | Create a ZIP backup of `input/`, `output/`, and `config.ini`, or restore from a previous backup. |
 | **Edit geocodes** | Rename grid layers, add documentation text per area set. |
+
+<img width="650" src="images/backup_restore.png">
 
 Asset and atlas metadata editing lives under **Workflows → Configure processing (step 2)** (**Edit assets** / **Edit atlas**).
 
