@@ -1,7 +1,7 @@
 # MESA 5 desktop overview
 Version 5 introduces a reorganised desktop that opens directly to **Workflows** and keeps the monitoring tools in the **Status** tab. Registration has been retired, the hardware guidance has been tightened, and most helper windows now share the same ttkbootstrap theme to feel consistent.
 
-<img width="650" src="images/desktop_overview.png">
+<a href="images/desktop_overview.png"><img src="images/desktop_overview.png" style="max-height:340px; width:auto;"></a>
 
 The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom:
 
@@ -24,7 +24,7 @@ Workflows is now the default tab. Buttons are grouped by phase and each card con
 ### Prepare data
 Use these actions when you have new or updated source data in the `input/` folders.
 
-<img width="520" src="images/overview_prepare_data.png">
+<a href="images/overview_prepare_data.png"><img src="images/overview_prepare_data.png" style="max-height:340px; width:auto;"></a>
 
 - **Area assets** – imports asset datasets from `input/asset/` into the shared GeoParquet store.
   - Use when: you add/replace files in `input/asset/`.
@@ -49,7 +49,7 @@ Use these actions when you have new or updated source data in the `input/` folde
 ### Configure processing
 These tools define *how* processing is performed and *what* gets analysed.
 
-<img width="520" src="images/overview_configure_analysis.png">
+<a href="images/overview_configure_analysis.png"><img src="images/overview_configure_analysis.png" style="max-height:340px; width:auto;"></a>
 
 - **Area processing parameters** – adjust weights, thresholds, and sensitivity categories.
   - Use when: you want to change classification rules or tune sensitivity behaviour.
@@ -64,7 +64,7 @@ These tools define *how* processing is performed and *what* gets analysed.
 ### Run processing
 These actions perform the “heavy lifting” and produce fresh outputs.
 
-<img width="520" src="images/overview_run_processing.png">
+<a href="images/overview_run_processing.png"><img src="images/overview_run_processing.png" style="max-height:340px; width:auto;"></a>
 
 - **Process area** – runs the main area pipeline.
   - What it does: refreshes derived GeoParquet outputs and map tiles (MBTiles) based on the current inputs and settings.
@@ -82,7 +82,7 @@ These actions perform the “heavy lifting” and produce fresh outputs.
 ### Review & publish
 Use these tools after processing to inspect results and export deliverables.
 
-<img width="520" src="images/overview_review_and_report.png">
+<a href="images/overview_review_and_report.png"><img src="images/overview_review_and_report.png" style="max-height:340px; width:auto;"></a>
 
 - **Asset map** – opens the interactive asset layer viewer.
   - Use when: you want to inspect layers and quickly iterate on styling.
@@ -101,7 +101,7 @@ Use these tools after processing to inspect results and export deliverables.
 # Status tab
 The Status tab replaces the old “Statistics and help” screen. It now only shows live counters, timestamps, and quick links. Every workflow action updates the counters automatically.
 
-<img width="650" src="images/Status_statistics.png">
+<a href="images/Status_statistics.png"><img src="images/Status_statistics.png" style="max-height:340px; width:auto;"></a>
 
 - **Traffic-light counters** – show import status per data type.
 - **Last run timestamps** – reflect processing events written to `config.ini`.
@@ -110,7 +110,7 @@ The Status tab replaces the old “Statistics and help” screen. It now only sh
 # Settings tab
 Use Settings whenever titles, descriptions, or segment parameters need a human touch after bulk imports.
 
-<img width="650" src="images/settings.png">
+<a href="images/settings.png"><img src="images/settings.png" style="max-height:340px; width:auto;"></a>
 
 | Action | Purpose |
 | --- | --- |
@@ -118,7 +118,7 @@ Use Settings whenever titles, descriptions, or segment parameters need a human t
 | **Backup / restore** | Create a ZIP backup of `input/`, `output/`, and `config.ini`, or restore from a previous backup. |
 | **Edit geocodes** | Rename grid layers, add documentation text per area set. |
 
-<img width="650" src="images/backup_restore.png">
+<a href="images/backup_restore.png"><img src="images/backup_restore.png" style="max-height:340px; width:auto;"></a>
 
 Asset and atlas metadata editing lives under **Workflows → Configure processing (step 2)** (**Edit assets** / **Edit atlas**).
 
