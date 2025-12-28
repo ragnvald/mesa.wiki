@@ -27,17 +27,24 @@ Because MESA processes each asset dataset separately, overlapping geometries are
 Technical details about scripts/executables are documented in [[Technical]].
 
 ## Geocodes
-Geocoding involves converting physical addresses or descriptions into geographic coordinates or polygon objects. This is essential for managing and analyzing spatial data in GIS. Geocodes allow for the aggregation of information, facilitating sophisticated spatial analysis and visualization.
+In MESA, **geocodes** are polygon layers used as the common reference units for aggregating results (indices, counts, summaries). A good geocode makes outputs comparable across runs and easier to communicate in maps, dashboards, and reports.
 
-Several geocoding systems are possible to use in MESA, each offering unique benefits:
+### The built-in geocode: `basic_mosaic`
+`basic_mosaic` is itself a geocode produced from the asset geometry: it is a non-overlapping polygon mosaic created from the combined footprint of all imported asset objects. Each polygon represents an area where one or more assets are present (including overlaps), so areas with no assets are not part of the mosaic. Because it is always available and reflects where assets actually occur, it is the default basis used by the report engine and for quick QA.
 
-* Quarter Degree Grid Cells (QDGC): Popular in African biodiversity studies, QDGC divides regions into quarter-degree grid cells, enabling standardized geographic references. It is especially useful for sharing generalized location data while protecting sensitive information. You may download country specific sets of QDGC here: https://zenodo.org/communities/qdgc/
-* Universal Transverse Mercator (UTM) Grids: UTM divides the world into longitudinal zones, providing precise location data ideal for local and small-scale mapping.
-* Municipal Boundaries: Geocoding based on municipal boundaries is useful for urban planning and resource management, referencing locations according to predefined administrative areas.
-* H3 Hexagons: The open-source, hierarchical grid developed by Uber (see https://h3geo.org) offers hexagonal cells at multiple resolutions. H3 is well suited for tiling coastal or offshore areas; drop the exported polygon set into `input/geocode/` and MESA treats each hex as a standard geocode.
-* Other geocodes could be really any sets of polygons which preferably are not overlapping.
+Because `basic_mosaic` is derived directly from the asset footprint, it is the most logical (and, for exact asset-covered area totals, effectively the only strictly “true”) geocode for calculating areas. Other geocodes (administrative units, QDGC, H3, etc.) are still useful for reporting and communication, but they inevitably introduce aggregation choices.
 
-In practice, you place the chosen polygon layers in `input/geocode/`, and MESA automatically detects them when running the desktop workflow. The processed results land in `output/geoparquet` and are rendered as per-group MBTiles automatically during processing. Geocoding in MESA enhances data management by organizing and retrieving spatial data accurately, improves analysis by identifying patterns and trends, and facilitates data sharing across platforms. Utilizing systems like QDGC, UTM, and municipal boundaries allows MESA users to handle spatial data efficiently for various applications in conservation and urban planning.
+### Other geocodes you can use
+You can add your own geocode layers as polygons in `input/geocode/`, and MESA will detect and use them in processing.
+
+Common examples include:
+
+* **Quarter Degree Grid Cells (QDGC)**: Popular in African biodiversity studies, QDGC divides regions into quarter-degree grid cells. It is especially useful for sharing generalized location data while protecting sensitive information. You may download country specific sets here: https://zenodo.org/communities/qdgc/
+* **Administrative boundaries** (municipal, district, province): Useful when results need to align with governance and planning units.
+* **H3 hexagons**: The open-source, hierarchical grid (https://h3geo.org) offers hexagonal cells at multiple resolutions. H3 is well suited for tiling coastal or offshore areas; export polygons and drop them into `input/geocode/`.
+* **Custom project polygons**: Any polygon set can be used, as long as it is intended as a set of analysis zones (ideally non-overlapping).
+
+UTM-based grids can also be used, but they are not a focus in the current workflow compared with `basic_mosaic`, administrative units, and H3/QDGC-style tiling.
 
 Your feedback is valuable! Please visit our GitHub repository to share your thoughts or contribute.
 
