@@ -1,4 +1,4 @@
-<img width="180" src="images/mesa_logo.png">
+<a href="images/mesa_logo.png"><img src="images/mesa_logo.png" style="max-height:340px; width:auto;"></a>
 
 ### MESA 5
 

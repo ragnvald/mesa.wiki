@@ -1,4 +1,4 @@
-<img align="right" width="200" src="images/1182px-Waste.png">
+<a href="images/1182px-Waste.png"><img src="images/1182px-Waste.png" align="right" style="max-height:340px; width:auto;"></a>
 The MESA method primarily **identifies** and evaluates key environmental factors such as ecological significance, biodiversity, species abundance, habitat quality, and the presence of sensitive or protected areas. By integrating these factors, this method facilitates a comprehensive assessment of the potential impacts that pollution incidents may have on the environment.
 
 Complementing the MESA method, the MESA tool provides a Windows desktop workflow (MESA 5.0 beta) for conducting environmental sensitivity assessments and creating sensitivity atlases. It leverages geospatial processing to produce:
@@ -11,7 +11,7 @@ Complementing the MESA method, the MESA tool provides a Windows desktop workflow
 If you use the packaged distribution, start with `mesa.exe`. If you are running from source, start with `python mesa.py`.
 
 
-Together, the MESA method and tool are valuable resources for improving pollution preparedness, response, and cooperative efforts in the petroleum industry. <img align="left" width="200" src="images/Conflicting_interests.png"> By systematically assessing and mapping environmental sensitivities, stakeholders can make well-informed decisions, implement proactive measures, and devise effective strategies to reduce and manage the environmental impacts of pollution incidents. The MESA approach also supports sustainable environmental management by prioritizing the protection and preservation of critical environmental assets and promoting responsible practices within the industry.
+Together, the MESA method and tool are valuable resources for improving pollution preparedness, response, and cooperative efforts in the petroleum industry. <a href="images/Conflicting_interests.png"><img src="images/Conflicting_interests.png" align="left" style="max-height:340px; width:auto;"></a> By systematically assessing and mapping environmental sensitivities, stakeholders can make well-informed decisions, implement proactive measures, and devise effective strategies to reduce and manage the environmental impacts of pollution incidents. The MESA approach also supports sustainable environmental management by prioritizing the protection and preservation of critical environmental assets and promoting responsible practices within the industry.
 
 ## Where to start
 

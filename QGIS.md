@@ -23,26 +23,26 @@ When QGIS opens, the project can optionally pan/zoom to your data. This behavior
 
 If layers appear broken or empty, confirm that `output/geoparquet/` and `output/mbtiles/` were created by a successful MESA run.
 
-<img width="600" align=center src="images/qgis_default.png">
+<a href="images/qgis_default.png"><img src="images/qgis_default.png" style="max-height:340px; width:auto;"></a>
 <br><br>
 
 # Segments
 
 The **Segments** group visualizes results for processed line assets (roads, rivers, coastlines, pipelines, etc.). These layers are backed by GeoParquet tables under `output/geoparquet/`.
 
-<img width="600" align=center src="images/qgis_segments.png">
+<a href="images/qgis_segments.png"><img src="images/qgis_segments.png" style="max-height:340px; width:auto;"></a>
 <br><br>
 
 # Importance
 
 The **Importance** layers show the calculated importance index and/or categorical outputs. They are typically driven by `tbl_flat.parquet` (polygons) and related tables.
 
-<img width="600" align=center src="images/qgis_importance.png">
+<a href="images/qgis_importance.png"><img src="images/qgis_importance.png" style="max-height:340px; width:auto;"></a>
 <br><br>
 
 # Assets
 
 The **Assets** group shows imported assets (often with multiple geometry types) loaded from the GeoParquet store. Use these layers to QA imports and to understand which datasets contribute to hotspots.
 
-<img width="600" align=center src="images/qgis_assets.png">
+<a href="images/qgis_assets.png"><img src="images/qgis_assets.png" style="max-height:340px; width:auto;"></a>
 <br><br>

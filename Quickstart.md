@@ -11,7 +11,7 @@ MESA (Mapping Environmentally Sensitive Assets) is operated from the desktop lau
 
 From the launcher you can import data, configure parameters, run processing, open interactive map viewers, and export reports.
 
-<img width="900" src="images/process_overview.png">
+<a href="images/process_overview.png"><img src="images/process_overview.png" style="max-height:340px; width:auto;"></a>
 <br><br>
 
 ## Getting ready

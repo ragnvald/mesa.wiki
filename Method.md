@@ -1,5 +1,5 @@
 
-<img width="300" align=right src="images/sensitivity_table.png">
+<a href="images/sensitivity_table.png"><img src="images/sensitivity_table.png" align="right" style="max-height:340px; width:auto;"></a>
 MESA (Mapping Environmentally Sensitive Assets) is a method intended for a broad audience of individuals working on the development and use of environmental sensitivity maps in various contexts. The method provides a step-by-step protocol for developing an environmental sensitivity atlas based on a standardized methodology that was developed following a review of several existing methods.
 
 It can be applied for a variety of intended uses (e.g. strategic planning, project management and emergency response). It includes context-specific considerations to be made during the mapping process. Its key purpose is to support environmental management of the oil & gas sector, which is referred throughout, but it is equally applicable to other sectors.
@@ -17,7 +17,7 @@ Sensitivity mapping is therefore best treated as a structured decision-support a
 Atlases are used to screen areas for development, support the Environmental Impact Assessment (EIA) process, and plan response to incidents. The goal is to help decision-makers understand where vulnerable assets are located, which pressures drive that vulnerability, and which parts of an area of interest are more or less robust to the proposed activity and its plausible scenarios.
 
 
-<center><img width="450" align=center src="images/process_overview.png"></center>
+<center><a href="images/process_overview.png"><img src="images/process_overview.png" style="max-height:340px; width:auto;"></a></center>
 
 
 In general, the development of an environmental sensitivity atlas should follow the procedure outlined in Figure 1, however each step can be adapted to the local context based on the intended use of the atlas, stakeholders’ values, drivers of change, data availability and the technical capacity of the users. This document provides step-by-step guidance for the process outlined in Figthe next figure.
@@ -26,7 +26,7 @@ This document addresses the environmental sensitivity mapping process in relatio
 
 The MESA methodology combines the ecological and socioeconomic importance of an asset with the susceptibility of that asset to a defined pressure, to determine the overall Sensitivity of a given area. Whilst MESA was developed initially for pressures related to oil and gas, it can be applied to a variety of pressures (e.g., habitat loss, flooding). The sensitivity of an area is the product of asset importance and asset susceptibility.
 
-<img width="320" align=right src="images/calculation_mesa.png">
+<a href="images/calculation_mesa.png"><img src="images/calculation_mesa.png" align="right" style="max-height:340px; width:auto;"></a>
 To learn more about the process of determining Importance, Susceptibility, and Sensitivity, please see the MESA guidance document. The short version:
 
 * **Asset importance:** An asset’s value is based on its rarity, significance, functional and intrinsic value. The importance is quantified with a value from 1 to 5.
@@ -91,9 +91,9 @@ The technical capacity and needs of the user should also be considered, in parti
 
 * GeoParquet datasets (`tbl_flat.parquet`, `tbl_segment_flat.parquet`) for advanced GIS interrogation;
 * MBTiles layers for the built-in Maps Overview UI and any Leaflet/ArcGIS clients;
-* Layout-ready QGIS projects and optional PDF atlases for printable distribution.
+* Layout-ready QGIS projects and optional PDF atlases (exported from QGIS) for printable distribution.
 
-If user technical capacity is low, the desktop Maps Overview (or exported PNG/PDF maps) can be distributed without exposing the GIS back-end. Where capacity is high, provide direct access to the GeoParquet/MBTiles outputs or publish them through an online portal. Consideration for how the user will apply the information should be defined up front so the appropriate combination of viewer, MBTiles, and static products can be prepared in a single processing run.
+If user technical capacity is low, the desktop Maps Overview (or exported PNG/PDF maps from QGIS) can be distributed without exposing the GIS back-end. Where capacity is high, provide direct access to the GeoParquet/MBTiles outputs or publish them through an online portal. Consideration for how the user will apply the information should be defined up front so the appropriate combination of viewer, MBTiles, and static products can be prepared in a single processing run.
 
 Considerations associated with different intended uses of a sensitivity atlas:
 
@@ -127,7 +127,7 @@ Atlas 2
 
 **Key audience:** Atlas should be shared with emergency responders, which may include environmental management authorities, coastguards, military or police departments, and companies.
 
-**Format:** Both GIS and PDF formats should be provided. This would provide emergency response coordinates full access to sensitivity information, while providing on-the-ground response teams quick and easy access to key information. Detailed information about assets within each grid cell will give a broader background for situation specific responses.
+**Format:** Provide the atlas in both (1) a GIS-interrogable format (GeoParquet/MBTiles/QGIS project) for analysts and coordinators, and (2) printable/static map products (typically PDF or PNG exported from QGIS) for field teams. This gives coordinators full access to sensitivity detail while keeping on-the-ground reference material lightweight and easy to distribute.
 
 # Pressures
 The pressures considered will determine which assets will be most sensitive. Sources of impact are to be clearly identified by users prior to carrying out mapping exercises, as this will determine the selection of experts, stakeholders and datasets relevant to the mapping exercise.

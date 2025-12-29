@@ -51,7 +51,7 @@ Your feedback is valuable! Please visit our GitHub repository to share your thou
 ## Lines
 Lines in MESA are used to analyze sensitivity along linear features (rivers, roads, coastlines, power lines, pipelines, etc.). To represent their footprint or risk area, MESA buffers the input lines before analysis. Buffer width is configurable in `config.ini`. Lines can also be split into segments so results vary along the feature; MESA stores per-segment metrics in `output/geoparquet/tbl_segment_flat.parquet`. For hydrology-related pressures, this is often a practical way to represent river reaches affected by changed water levels or flow regimes, and to compare scenarios (e.g. high-water vs low-water periods).
 
-<center><img width="400" src="images/segments.png"></center>
+<center><a href="images/segments.png"><img src="images/segments.png" style="max-height:340px; width:auto;"></a></center>
 <br><br>
 
 ## Atlas

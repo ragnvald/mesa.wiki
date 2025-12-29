@@ -34,7 +34,7 @@ MESA exposes three indices as primary overlays and report fields:
 
 The indices are stored in the canonical outputs (notably `output/geoparquet/tbl_flat.parquet`) and rendered into MBTiles for the viewer.
 
-<center><img width="720" src="images/index_pipeline.svg"></center>
+<center><a href="images/index_pipeline.svg"><img src="images/index_pipeline.svg" style="max-height:340px; width:auto;"></a></center>
 
 ## Importance index (index_importance)
 
@@ -118,7 +118,7 @@ Within each geocode group, MESA then:
 2. Assigns a dense rank to that ordering.
 3. Scales the rank to an integer $1$–$100$ range (with $0$ reserved for the all-zero case).
 
-<center><img width="720" src="images/owa_lexicographic.svg"></center>
+<center><a href="images/owa_lexicographic.svg"><img src="images/owa_lexicographic.svg" style="max-height:340px; width:auto;"></a></center>
 
 ### Interpretation notes
 
