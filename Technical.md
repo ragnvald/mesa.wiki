@@ -162,6 +162,146 @@ If you want the application code in one location and the workspace data elsewher
 
 When set, MESA reads `config.ini` and writes `output/` under that folder.
 
+## Configuration tuning (config.ini “knobs”)
+
+MESA is designed to run with default settings, and most users should not need to edit `config.ini`.
+However, some projects can benefit from “knobs” that control parallelism, chunking, memory pressure, and how often long-running operations report progress.
+
+This section focuses on the performance-related settings under:
+
+- **Performance knobs** (global)
+- **Basic mosaic (basic_mosaic) performance knobs** (Create geocodes → mosaic)
+- **Processing (data_process) performance knobs** (Process → area pipeline)
+
+### General principles
+
+The knobs mostly trade off:
+
+- **Speed vs memory:** more parallel workers and larger chunks tend to run faster but use more RAM.
+- **Responsiveness vs throughput:** more frequent progress/log updates make the UI feel “alive” but can add overhead.
+- **Load balance:** smaller chunks (or better ordering) reduce “long tail” stalls near the end of parallel work.
+
+If you only change one thing, change it **one knob at a time** and keep notes.
+
+### Processing knobs (tools\data_process.exe)
+
+These settings affect the main area-processing pipeline (intersections, chunking, flattening, and related heavy steps).
+
+Common knobs:
+
+- `max_workers`:
+  - `0` means “auto”. MESA will choose a worker count based on CPU and a RAM budget.
+  - If you set a number, you override auto-sizing.
+- `approx_gb_per_worker` and `mem_target_frac`:
+  - Used by the auto-sizing logic when `max_workers = 0`.
+  - Lower `mem_target_frac` or higher `approx_gb_per_worker` ⇒ fewer workers ⇒ lower peak RAM.
+- `chunk_size`:
+  - Base per-chunk feature count.
+  - Smaller chunks lower peak RAM but increase overhead.
+- `cell_size`:
+  - Spatial partition grid size.
+  - Smaller can reduce peak RAM (more partitions), but may increase total runtime.
+- `geocode_soft_limit` / `asset_soft_limit`:
+  - Soft caps that trigger extra splitting when a chunk becomes “too dense”.
+  - Lowering them reduces peak RAM and avoids out-of-memory errors, at the cost of more sub-tasks.
+- `heartbeat_secs`:
+  - How often long-running steps print “still working” messages.
+  - Lower values increase log activity and can help diagnose whether the process is alive.
+- `tiles_progress_every`:
+  - How often tile generation updates progress.
+  - Lower values make progress smoother but can slow tiling slightly.
+
+Performance-related but not in the “knobs” section:
+
+- `tiles_minzoom` / `tiles_maxzoom`: Higher max zoom can dramatically increase MBTiles build time and output size.
+
+### Mosaic knobs (Create geocodes → mosaic)
+
+The mosaic build has its own parallel boundary extraction stage that can show a “long tail” (most chunks finish fast, a few heavy ones take much longer).
+
+Key knobs:
+
+- `mosaic_workers`:
+  - `0` means “auto”.
+  - Set `1..N` to force a specific worker count.
+- `mosaic_force_serial`:
+  - Forces single-process execution (lower RAM; slower; sometimes useful for debugging stability issues).
+- `mosaic_extract_chunk_size`:
+  - Smaller ⇒ better load balancing (less long-tail), but more overhead.
+- `mosaic_task_order`:
+  - `heavy_first` reduces the chance of “stuck at the end” feelings.
+  - `interleave` can keep progress steadier.
+- `mosaic_extract_pool_chunksize`:
+  - Pool dispatch chunk size; `1` is typically best for load balancing.
+- `mosaic_extract_maxtasksperchild`:
+  - Worker recycle interval. Lower values can prevent gradual memory growth on Windows.
+
+### Recommended scenarios and advised settings
+
+These are starting points. Real optimum depends on: AOI size/complexity, number of assets, geometry complexity, and how much RAM is available.
+
+#### Scenario 1: “My laptop has limited RAM (8–16 GB) and processing crashes”
+
+Goal: reduce peak memory, accept slower runtimes.
+
+- `max_workers = 0` (keep auto) or set a low fixed value like `max_workers = 1` or `2`
+- `mem_target_frac = 0.75` to `0.85`
+- `approx_gb_per_worker = 6.0` to `10.0` (fewer workers chosen)
+- `chunk_size = 10000` (or smaller if still unstable)
+- `geocode_soft_limit = 200` to `300`
+- `asset_soft_limit = 20000` to `40000`
+
+For mosaic-specific crashes:
+
+- `mosaic_workers = 1` (or `mosaic_force_serial = true`)
+- `mosaic_extract_maxtasksperchild = 10` to `20`
+
+#### Scenario 2: “Workstation, plenty of CPU/RAM (32–64+ GB), want faster processing”
+
+Goal: maximize throughput while staying stable.
+
+- Keep `max_workers = 0` (auto) and leave `mem_target_frac` near default
+- If CPU is underutilized: consider setting `max_workers` explicitly (e.g., `max_workers = 8` or `12`)
+- If memory is plentiful, you can raise `chunk_size` moderately (e.g., `chunk_size = 30000`)
+
+For tiling speed:
+
+- Increase `tiles_progress_every` (e.g., `2000`–`5000`) to reduce progress-update overhead
+
+#### Scenario 3: “Mosaic looks stuck near the end (CPU low at ~90–99%)”
+
+This is often a load-balancing issue (“straggler tail”) rather than a hang.
+
+Try, in order:
+
+- `mosaic_task_order = heavy_first` (usually the best first knob)
+- `mosaic_extract_chunk_size = 500` (or `250` if still tail-heavy)
+- Keep `mosaic_extract_pool_chunksize = 1`
+
+If it still looks inactive, lower `heartbeat_secs` temporarily (e.g., `30`) to get more liveness logging.
+
+#### Scenario 4: “I need better observability while diagnosing a slow step”
+
+Goal: more frequent logs/progress so you can tell it’s alive.
+
+- `heartbeat_secs = 30` (temporarily)
+- `tiles_progress_every = 250`–`500`
+
+After diagnosis, you can revert to larger values to reduce overhead.
+
+#### Scenario 5: “MBTiles generation is too slow / output is too large”
+
+Most of the time this is dominated by zoom range.
+
+- Reduce `tiles_maxzoom` (for example, `12 → 11` can be a large win)
+- Consider raising `tiles_minzoom` if you do not need overview tiles
+
+If you want help tuning, capture:
+
+- Total RAM, CPU core count
+- AOI size, number of geocodes, number of assets
+- The section of `log.txt` from the slowest step
+
 ## Where to look when troubleshooting
 
 - `log.txt` (workspace root) – primary runtime log for the launcher and helpers
