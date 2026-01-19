@@ -43,7 +43,7 @@ Use these actions when you have new or updated source data in the `input/` folde
 
 - **Atlas** – generates atlas polygons used in the QGIS atlas and by the report tool.
   - Use when: you maintain atlas tiles or want per-tile outputs in the report.
-  - What it does: builds/updates the atlas table (used later for atlas map pages).
+  - What it does: imports atlas polygons from `input/atlas/` (Shapefile/GeoPackage/GeoParquet) and/or generates a tile grid from the current data extent, then writes `output/geoparquet/tbl_atlas.parquet` (used later for atlas map pages).
   - After running: optional; atlas is only needed if you use QGIS atlas layouts or include atlas pages in reports.
 
 ### Configure processing
@@ -125,28 +125,42 @@ Asset and atlas metadata editing lives under **Workflows → Configure processin
 # About tab
 Contains the current release notes, contributors, and links to the wiki.
 
-> **Screenshot placeholder** – `images/placeholder_about.png`
-> _Add a crop of the About dialog to show the text-only presentation._
+<a href="images/placeholder_about.png"><img src="images/placeholder_about.png" style="max-height:340px; width:auto;"></a>
 
 # Logging of activities
 The background console (“Log output”) remains the main place to follow progress. It highlights the helper tool being launched and writes de-duplicated messages into `log.txt`.
 
-> **Screenshot placeholder** – `images/placeholder_log_output.png`
-> _Replace the old log example with a capture from MESA 5 running a workflow._
+<a href="images/placeholder_log_output.png"><img src="images/placeholder_log_output.png" style="max-height:340px; width:auto;"></a>
 
 Tips:
 - Read the console when a workflow appears idle; imports and processing will stream status lines there before Status tab updates.
 - Errors and progress messages are written to `log.txt` in the workspace folder.
 
-# Parameter setup (Processing settings)
-The parameters UI received only minor styling changes, but Excel round-tripping is now standard.
+# Parameter setup (Sensitivity & Index)
+The parameters UI now groups both sensitivity and index design in one place, with Excel round-tripping standard for all tables.
 
-> **Screenshot placeholder** – `images/placeholder_parameters.png`
-> _Include Save/Load Excel buttons and the sensitivity grid._
+### Sensitivity parameters
+Use the sensitivity grid to control how assets contribute to per-cell and per-segment sensitivity.
 
-- **Save all to Excel** exports the current tables to an `.xlsx` workbook.
+<a href="images/sensitivity_table.png"><img src="images/sensitivity_table.png" style="max-height:340px; width:auto;"></a>
+
+- **Categories**: define named sensitivity classes (e.g., Low/Medium/High) and thresholds.
+- **Weights**: adjust per-asset weights to tune influence on the aggregated sensitivity.
+- **Visibility**: enable/disable assets for sensitivity calculations without removing data.
+
+### Index parameters
+Index design controls how the composite index is assembled from component metrics.
+
+<a href="images/index_pipeline.svg"><img src="images/index_pipeline.svg" style="max-height:340px; width:auto;"></a>
+
+- **Components**: list and document index inputs (e.g., exposure, value, condition).
+- **Normalisation**: choose scaling method (min–max, z-score) before weighting.
+- **Weights**: set per-component weights; the UI shows the resulting contribution.
+
+### Excel round-tripping
+- **Save all to Excel** exports sensitivity and index tables to an `.xlsx` workbook.
 - **Load all from Excel** imports updated values from an `.xlsx` workbook.
-- After loading from Excel, use the Save action in the window to persist the updated values back to the shared GeoParquet store under `output/geoparquet/`.
+- After loading from Excel, use Save in the window to persist values to the shared GeoParquet store under `output/geoparquet/`.
 
 # Processing
 Processing remains a single click inside the Workflows tab. Runtime depends on:
@@ -154,14 +168,12 @@ Processing remains a single click inside the Workflows tab. Runtime depends on:
 - Machine specs (CPU, available RAM ≥11 GB recommended).
 - Grid resolution (100×100 m is 100× heavier than 1×1 km).
 
-> **Screenshot placeholder** – `images/placeholder_processing.png`
-> _Show the Process dialog or console output from a recent run._
+<a href="images/process.png"><img src="images/process.png" style="max-height:340px; width:auto;"></a>
 
 # Line segmentation workflow
 The `Run line processing` action buffers imported lines and splits them into analysis-ready segments. Buffers and segment lengths are configured in **Workflows → Prepare data → Lines** before running the workflow. The resulting polygons are combined with assets to compute sensitivity per segment (useful for coastlines, pipelines, and transport corridors).
 
-> **Screenshot placeholder** – `images/placeholder_line_segments.png`
-> _Add a depiction of segmented lines from the current UI or resulting map._
+<a href="images/segments.png"><img src="images/segments.png" style="max-height:340px; width:auto;"></a>
 
 # Deprecated / removed screens
 - **Register tab** – removed in MESA 5.
