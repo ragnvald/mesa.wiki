@@ -142,7 +142,7 @@ The parameters UI now groups both sensitivity and index design in one place, wit
 ### Sensitivity parameters
 Use the sensitivity grid to control how assets contribute to per-cell and per-segment sensitivity.
 
-<a href="images/sensitivity_table.png"><img src="images/sensitivity_table.png" style="max-height:340px; width:auto;"></a>
+<a href="images/placeholder_parameters_sensitivity.png"><img src="images/placeholder_parameters_sensitivity.png" style="max-height:340px; width:auto;"></a>
 
 - **Categories**: define named sensitivity classes (e.g., Low/Medium/High) and thresholds.
 - **Weights**: adjust per-asset weights to tune influence on the aggregated sensitivity.
@@ -151,7 +151,7 @@ Use the sensitivity grid to control how assets contribute to per-cell and per-se
 ### Index parameters
 Index design controls how the composite index is assembled from component metrics.
 
-<a href="images/index_pipeline.svg"><img src="images/index_pipeline.svg" style="max-height:340px; width:auto;"></a>
+<a href="images/placeholder_parameters_index.png"><img src="images/placeholder_parameters_index.png" style="max-height:340px; width:auto;"></a>
 
 - **Components**: list and document index inputs (e.g., exposure, value, condition).
 - **Normalisation**: choose scaling method (min–max, z-score) before weighting.
