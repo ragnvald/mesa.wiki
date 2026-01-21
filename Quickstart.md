@@ -88,6 +88,7 @@ Report structure (high level):
 
 - If you don’t see any layers in viewers/QGIS, run **Process area** at least once so `output/geoparquet/` and `output/mbtiles/` are populated.
 - If your data lives outside the MESA folder, set `MESA_BASE_DIR` before starting MESA (see [[Advanced]]).
+- For map viewer issues and performance notes, see [[Troubleshooting]].
 
 ## Backup and restore
 

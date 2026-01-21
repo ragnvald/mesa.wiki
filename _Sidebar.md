@@ -6,6 +6,7 @@
 - [What’s new in MESA 5.0](What-is-new-in-MESA-5.0)
 - [[Quickstart]]
 - [[User-interface]]
+- [[Troubleshooting]]
 - [[QGIS]]
 - [[Definitions]]
 - [[Indexes]]
