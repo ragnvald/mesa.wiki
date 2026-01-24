@@ -51,7 +51,7 @@ If this folder is empty, the map can open but will have nothing to display.
 
 **Fix:**
 
-- Run **Workflows → Run processing (step 3) → Process area**.
+- Run **Workflows → Run processing (step 3) → Process** with **Area** enabled.
 - Verify MBTiles exist (files ending in `.mbtiles` in `output/mbtiles/`).
 
 ### Firewall / security software

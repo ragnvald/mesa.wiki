@@ -141,8 +141,7 @@ Common helpers (names may appear in logs):
 - `data_import` – import of assets (geocodes/lines are handled in dedicated tools)
 - `geocodes_create` – import geocodes and/or generate geocode grids
 - `lines_admin` – import and edit lines (used by line processing)
-- `data_process` – area processing pipeline
-- `lines_process` – line buffering/segmentation processing
+- `process_all` – unified processing tool (area, line segmentation, and analysis)
 - `create_raster_tiles` – MBTiles generation
 - `maps_overview` – the map viewer used by **Analysis map**
 - `map_assets` – the viewer used by **Asset map**
@@ -171,7 +170,7 @@ This section focuses on the performance-related settings under:
 
 - **Performance knobs** (global)
 - **Basic mosaic (basic_mosaic) performance knobs** (Create geocodes → mosaic)
-- **Processing (data_process) performance knobs** (Process → area pipeline)
+- **Processing (process_all) performance knobs** (Process → area pipeline)
 
 ### General principles
 
@@ -183,9 +182,9 @@ The knobs mostly trade off:
 
 If you only change one thing, change it **one knob at a time** and keep notes.
 
-### Processing knobs (tools\data_process.exe)
+### Processing knobs (area step)
 
-These settings affect the main area-processing pipeline (intersections, chunking, flattening, and related heavy steps).
+These settings affect the main area-processing pipeline (intersections, chunking, flattening, and related heavy steps). The pipeline is launched via `process_all`.
 
 Common knobs:
 

@@ -9,7 +9,7 @@ The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom
 
 2) **Configure processing** – review processing parameters and project metadata
 
-3) **Run processing** – run area and/or line processing to generate outputs
+3) **Run processing** – run the unified processing tool to generate outputs (area, lines, analysis)
 
 4) **Review & publish** – inspect results and export the report
 
@@ -29,17 +29,17 @@ Use these actions when you have new or updated source data in the `input/` folde
 - **Area assets** – imports asset datasets from `input/asset/` into the shared GeoParquet store.
   - Use when: you add/replace files in `input/asset/`.
   - What it does: reads the configured asset sources and writes merged/cleaned tables under `output/geoparquet/`.
-  - After running: check **Status** for updated counters, then proceed to **Process area**.
+  - After running: check **Status** for updated counters, then proceed to **Process** (leave **Area** enabled).
 
 - **Geocodes** – creates or refreshes the grids used by analysis and reporting.
   - Use when: you change geocode inputs in `input/geocode/`, or you need to regenerate the configured grids.
   - What it does: generates/updates geocode layers (for example hexagon/tile grids) so processing can attach results to consistent cells.
-  - After running: you typically re-run **Process area**.
+  - After running: you typically re-run **Process** (leave **Area** enabled).
 
 - **Line assets** – imports and prepares line assets used for segmentation.
   - Use when: you add/replace files in `input/lines/`, or need to tweak segmentation parameters.
   - What it does: opens the lines admin tool where you can adjust buffer width, segment length, and other line-specific settings.
-  - After running: proceed to **Process line** to build segmented outputs.
+  - After running: proceed to **Process** and enable **Lines** to build segmented outputs.
 
 - **Atlas** – generates atlas polygons used in the QGIS atlas and by the report tool.
   - Use when: you maintain atlas tiles or want per-tile outputs in the report.
@@ -54,30 +54,29 @@ These tools define *how* processing is performed and *what* gets analysed.
 - **Area processing parameters** – adjust weights, thresholds, and sensitivity categories.
   - Use when: you want to change classification rules or tune sensitivity behaviour.
   - What it does: edits processing parameters (with Excel import/export support via `settings.xlsx`).
-  - After running: re-run **Process area** (and **Process line** if line scoring depends on updated rules).
+  - After running: re-run **Process** (enable **Area**, and enable **Lines** if line scoring depends on updated rules).
 
 - **Analysis design** – define study areas and analysis groups.
   - Use when: you need named study polygons/groups (for dashboards and analysis outputs).
   - What it does: lets you create/edit analysis groups and the polygons that define them.
-  - After running: run **Process area analysis** to generate analysis GeoParquet tables.
+  - After running: run **Process** and enable **Analysis** to generate analysis GeoParquet tables.
 
 ### Run processing
 These actions perform the “heavy lifting” and produce fresh outputs.
 
 <a href="images/overview_run_processing.png"><img src="images/overview_run_processing.png" style="max-height:340px; width:auto;"></a>
 
-- **Process area** – runs the main area pipeline.
-  - What it does: refreshes derived GeoParquet outputs and map tiles (MBTiles) based on the current inputs and settings.
-  - Outputs: updated content under `output/geoparquet/` and `output/mbtiles/`.
-  - Notes: runtime scales with geometry count and grid resolution.
-
-- **Process line** – processes line assets into analysis-ready segments.
-  - What it does: buffers and segments line datasets (transport, rivers, utilities) using the parameters configured via **Line assets**.
-  - Outputs: updated line/segment tables used in maps and reports.
-
-- **Process area analysis** – processes the configured study areas.
-  - What it does: computes analysis outputs for each study group and writes analysis GeoParquet tables.
-  - Outputs: analysis tables under `output/geoparquet/` used by the compare dashboard and reporting.
+- **Process** – opens the unified processing tool (`process_all`).
+  - What it does: lets you run **Area**, **Lines**, and **Analysis** processing from one window.
+  - How it works:
+    - Each step is a checkbox (auto-disabled when required inputs are missing).
+    - Steps that can run are pre-selected by default.
+    - You can run just one step by unchecking the others.
+  - Outputs:
+    - **Area**: refreshes GeoParquet outputs (for example `tbl_flat.parquet`) and generates MBTiles under `output/mbtiles/`.
+    - **Lines**: buffers and segments line assets into analysis-ready tables used in maps and reports.
+    - **Analysis**: computes study-area/group tables used by the dashboard and reporting.
+  - Notes: runtime scales with geometry count, grid resolution, and machine resources.
 
 ### Review & publish
 Use these tools after processing to inspect results and export deliverables.
@@ -92,7 +91,7 @@ Use these tools after processing to inspect results and export deliverables.
 
 - **Compare study areas** – opens the study-group dashboard.
   - Use when: you want a side-by-side view of analysis groups and their summary metrics.
-  - Requires: **Analysis design** + **Process area analysis**.
+  - Requires: **Analysis design** + **Process** (with **Analysis** enabled).
 
 - **Report engine** – opens the report tool.
   - Use when: you want a shareable document based on the latest processed outputs.
@@ -171,7 +170,7 @@ Processing remains a single click inside the Workflows tab. Runtime depends on:
 <a href="images/process.png"><img src="images/process.png" style="max-height:340px; width:auto;"></a>
 
 # Line segmentation workflow
-The `Run line processing` action buffers imported lines and splits them into analysis-ready segments. Buffers and segment lengths are configured in **Workflows → Prepare data → Lines** before running the workflow. The resulting polygons are combined with assets to compute sensitivity per segment (useful for coastlines, pipelines, and transport corridors).
+The line workflow buffers imported lines and splits them into analysis-ready segments. Buffers and segment lengths are configured in **Workflows → Prepare data → Line assets** before running **Workflows → Run processing → Process** with **Lines** enabled. The resulting polygons are combined with assets to compute sensitivity per segment (useful for coastlines, pipelines, and transport corridors).
 
 <a href="images/segments.png"><img src="images/segments.png" style="max-height:340px; width:auto;"></a>
 

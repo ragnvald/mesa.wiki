@@ -47,12 +47,11 @@ Then, use the **Workflows → Prepare data (step 1)** actions:
 
 ## Processing steps
 
-1. In the launcher, open **Workflows → Run processing (step 3) → Process area**.
-2. Wait for the run to finish writing `output/geoparquet/tbl_flat.parquet` and supporting tables.
-3. MBTiles are generated automatically at the end of area processing.
-4. Open **Workflows → Review & publish (step 4) → Analysis map** to inspect the results.
-
-Optional: use **Workflows → Run processing (step 3) → Raster tiles** to generate raster MBTiles for fast map viewing.
+1. In the launcher, open **Workflows → Run processing (step 3) → Process**.
+2. In the processing window, leave **Area** enabled (and enable **Lines** / **Analysis** when needed).
+3. Wait for the run to finish writing `output/geoparquet/tbl_flat.parquet` and supporting tables.
+4. MBTiles are generated automatically at the end of the **Area** step.
+5. Open **Workflows → Review & publish (step 4) → Analysis map** to inspect the results.
 
 Processing time depends on asset count, geocode resolution, and machine resources.
 
@@ -86,7 +85,7 @@ Report structure (high level):
 
 ## Troubleshooting (quick checks)
 
-- If you don’t see any layers in viewers/QGIS, run **Process area** at least once so `output/geoparquet/` and `output/mbtiles/` are populated.
+- If you don’t see any layers in viewers/QGIS, run **Process** with **Area** enabled at least once so `output/geoparquet/` and `output/mbtiles/` are populated.
 - If your data lives outside the MESA folder, set `MESA_BASE_DIR` before starting MESA (see [[Advanced]]).
 - For map viewer issues and performance notes, see [[Troubleshooting]].
 
