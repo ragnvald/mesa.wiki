@@ -1,6 +1,6 @@
 
 <a href="images/sensitivity_table.png"><img src="images/sensitivity_table.png" align="right" style="max-height:340px; width:auto;"></a>
-MESA (Mapping Environmentally Sensitive Assets) is a method intended for a broad audience of individuals working on the development and use of environmental sensitivity maps in various contexts. The method provides a step-by-step protocol for developing an environmental sensitivity atlas based on a standardized methodology that was developed following a review of several existing methods.
+MESA (Mapping Environmentally Sensitive Assets) is a method intended for a broad audience of individuals working on the development and use of environmental sensitivity maps in various contexts.  The method provides a step-by-step protocol for developing an environmental  sensitivity atlas based on a standardized methodology that was developed following a review of several existing methods.
 
 It can be applied for a variety of intended uses (e.g. strategic planning, project management and emergency response). It includes context-specific considerations to be made during the mapping process. Its key purpose is to support environmental management of the oil & gas sector, which is referred throughout, but it is equally applicable to other sectors.
 
