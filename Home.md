@@ -1,4 +1,4 @@
-<a href="images/1182px-Waste.png"><img src="images/1182px-Waste.png" align="right" style="max-height:340px; width:auto;"></a>
+<a href="images/top_intro.png"><img src="top_intro.png" align="right" style="max-height:300px; width:auto;"></a>
 The MESA method primarily **identifies** and evaluates key environmental factors such as ecological significance, biodiversity, species abundance, habitat quality, and the presence of sensitive or protected areas. By integrating these factors, this method facilitates a comprehensive assessment of the potential impacts that pollution incidents may have on the environment.
 
 Complementing the MESA method, the MESA tool provides a Windows desktop workflow (MESA 5.0 beta) for conducting environmental sensitivity assessments and creating sensitivity atlases. It leverages geospatial processing to produce:
