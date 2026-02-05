@@ -1,7 +1,7 @@
 This page provides definitions and explanations for core MESA terms.
 
 ## Sensitivity mapping
-Sensitivity mapping is a structured, anticipatory method for integrating environmental, social, and cultural considerations into spatial decision-making. At its core, the method identifies assets that society values—such as habitats, species, ecosystem functions, cultural heritage, or livelihoods—and evaluates their sensitivity to specific pressures or interventions. By systematically compiling, ranking, and combining these sensitivities in a spatial framework, the method provides an overview of where activities are likely to create high conflict, where impacts can be managed, and where development or intervention is more robust to uncertainty.
+Sensitivity mapping is a structured, anticipatory method for integrating environmental, social, and cultural considerations into spatial decision-making. At its core, the method identifies assets that society values—such as habitats, species, ecosystem  functions, cultural heritage, or livelihoods—and evaluates their sensitivity to specific pressures or interventions. By systematically compiling, ranking, and combining these sensitivities in a spatial framework, the method provides an overview of where activities are likely to create high conflict, where impacts can be managed, and where development or intervention is more robust to uncertainty.
 
 Sensitivity mapping is explicitly designed for early-stage planning and screening: it does not replace detailed impact assessments, but instead supports strategic choices by making trade-offs visible, highlighting cumulative pressures, and clarifying where precaution or avoidance is warranted.
 
