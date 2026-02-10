@@ -3,6 +3,14 @@
 > This page is intended for technical users (developers, GIS administrators, and IT support).
 > If you only want to run MESA and produce results, use [[Quickstart]] and [[User-interface]] instead.
 
+MESA 5.0 is beta software. The method is still evolving, and continued method development will guide future tool development.
+
+## System requirements (minimum)
+
+- Windows 11
+- 16 GB RAM
+- 8 CPU cores
+
 ## System overview (Mermaid)
 
 If the Mermaid block below does not render in your GitHub view, use this rendered diagram instead:

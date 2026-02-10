@@ -16,7 +16,7 @@ From the launcher you can import data, configure parameters, run processing, ope
 
 ## Getting ready
 
-1. **System** – Windows 11, 16 GB RAM (recommended), and optional QGIS for atlas authoring. (Developers can clone the GitHub repo to run the Python sources, but this is not required for the packaged distribution.)
+1. **System** – Windows 11, minimum 16 GB RAM, minimum 8 CPU cores, and optional QGIS for atlas authoring. (Developers can clone the GitHub repo to run the Python sources, but this is not required for the packaged distribution.)
 2. **Workspace** – unzip the latest MESA release (packaged) or clone the repository (source). Keep the folder structure intact.
 3. **Disk space** – plan for several GB free space to hold GeoParquet, MBTiles, logs, and report outputs.
 
