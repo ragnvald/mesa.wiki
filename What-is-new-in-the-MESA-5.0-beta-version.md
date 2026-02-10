@@ -17,6 +17,14 @@ The desktop launcher now organises tasks into four phases on the **Workflows** t
 
 This replaces older layouts where important tools were split across Settings or duplicated across multiple entry points.
 
+### Unified processing with tiles + progress map
+
+The **Process** tool now includes a dedicated **Tiles** step and a built-in **Progress map**:
+
+- **Tiles processing (MBTiles)** can run on an existing `tbl_flat.parquet`, so you can regenerate MBTiles without re-running full area processing.
+- **Progress map** opens a minimap that updates during long runs, giving a quick sense of live progress.
+- An optional **Split MultiPolygons in tbl_flat** setting lets you explode MultiPolygon rows into individual polygons before downstream analysis.
+
 ### Better maps for review (integral maps)
 
 MESA 5.0 improves the built-in map tools used for day-to-day review and QA:
@@ -68,6 +76,10 @@ Build/packaging logic has been tightened so that sensitive material is not shipp
 ### Status and monitoring
 
 The **Status** tab is designed for lightweight monitoring (counters, timestamps, links) and avoids heavy IO during startup. It refreshes when selected so opening the app stays fast.
+
+### About tab now shows system profile
+
+The **About** tab includes a system profile pane showing key hardware and environment details (CPU, RAM, GPU, disk, Python). The profile is generated automatically and helps when diagnosing performance or compatibility issues.
 
 ### Faster and more robust day-to-day runs
 

@@ -16,7 +16,7 @@ The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom
 ## Layout at a glance
 - **Header band** – explains the recommended flow (“Run jobs → check Status”) and now hosts the Exit button for quicker access.
 - **Notebook tabs** – Workflows, Status, Settings, About (Register tab removed; UUID handling is automatic).
-- **Responsive canvas** – the window keeps a 5:3 aspect ratio.
+- **Responsive canvas** – the window defaults to a 5:3 layout but resizes freely, with text wrapping adjusted to fit.
 
 # Workflows tab
 Workflows is now the default tab. Buttons are grouped by phase and each card contains short guidance.
@@ -41,10 +41,10 @@ Use these actions when you have new or updated source data in the `input/` folde
   - What it does: opens the lines admin tool where you can adjust buffer width, segment length, and other line-specific settings.
   - After running: proceed to **Process** and enable **Lines** to build segmented outputs.
 
-- **Atlas** – generates atlas polygons used in the QGIS atlas and by the report tool.
-  - Use when: you maintain atlas tiles or want per-tile outputs in the report.
-  - What it does: imports atlas polygons from `input/atlas/` (Shapefile/GeoPackage/GeoParquet) and/or generates a tile grid from the current data extent, then writes `output/geoparquet/tbl_atlas.parquet` (used later for atlas map pages).
-  - After running: optional; atlas is only needed if you use QGIS atlas layouts or include atlas pages in reports.
+- **Analysis design** – define study areas and analysis groups.
+  - Use when: you need named study polygons/groups (for dashboards and analysis outputs).
+  - What it does: lets you create/edit analysis groups and the polygons that define them.
+  - After running: run **Process** and enable **Analysis** to generate analysis GeoParquet tables.
 
 ### Configure processing
 These tools define *how* processing is performed and *what* gets analysed.
@@ -56,10 +56,18 @@ These tools define *how* processing is performed and *what* gets analysed.
   - What it does: edits processing parameters (with Excel import/export support via `settings.xlsx`).
   - After running: re-run **Process** (enable **Area**, and enable **Lines** if line scoring depends on updated rules).
 
-- **Analysis design** – define study areas and analysis groups.
-  - Use when: you need named study polygons/groups (for dashboards and analysis outputs).
-  - What it does: lets you create/edit analysis groups and the polygons that define them.
-  - After running: run **Process** and enable **Analysis** to generate analysis GeoParquet tables.
+- **Atlas** – generates atlas polygons used in the QGIS atlas and by the report tool.
+  - Use when: you maintain atlas tiles or want per-tile outputs in the report.
+  - What it does: imports atlas polygons from `input/atlas/` (Shapefile/GeoPackage/GeoParquet) and/or generates a tile grid from the current data extent, then writes `output/geoparquet/tbl_atlas.parquet` (used later for atlas map pages).
+  - After running: optional; atlas is only needed if you use QGIS atlas layouts or include atlas pages in reports.
+
+- **Edit assets** – add titles and short descriptions to imported area assets.
+  - Use when: you want clearer labels in maps and reports.
+  - What it does: edits metadata stored alongside the GeoParquet assets.
+
+- **Edit atlas** – update atlas tile titles/metadata after importing or creating atlas tiles.
+  - Use when: you want to adjust atlas labels used in map pages or reports.
+  - What it does: edits atlas metadata in `output/geoparquet/tbl_atlas.parquet`.
 
 ### Run processing
 These actions perform the “heavy lifting” and produce fresh outputs.
@@ -67,16 +75,21 @@ These actions perform the “heavy lifting” and produce fresh outputs.
 <a href="images/overview_run_processing.png"><img src="images/overview_run_processing.png" style="max-height:340px; width:auto;"></a>
 
 - **Process** – opens the unified processing tool (`process_all`).
-  - What it does: lets you run **Area**, **Lines**, and **Analysis** processing from one window.
+  - What it does: lets you run **Area**, **Tiles**, **Lines**, and **Analysis** processing from one window.
   - How it works:
     - Each step is a checkbox (auto-disabled when required inputs are missing).
     - Steps that can run are pre-selected by default.
     - You can run just one step by unchecking the others.
+    - The optional **Split MultiPolygons in tbl_flat** setting explodes MultiPolygons into single polygons before downstream processing.
   - Outputs:
-    - **Area**: refreshes GeoParquet outputs (for example `tbl_flat.parquet`) and generates MBTiles under `output/mbtiles/`.
+    - **Area**: refreshes GeoParquet outputs (for example `tbl_flat.parquet`).
+    - **Tiles**: builds MBTiles under `output/mbtiles/` (can run on existing `tbl_flat.parquet`).
     - **Lines**: buffers and segments line assets into analysis-ready tables used in maps and reports.
     - **Analysis**: computes study-area/group tables used by the dashboard and reporting.
   - Notes: runtime scales with geometry count, grid resolution, and machine resources.
+
+- **Progress map** – opens a live minimap to preview processing status.
+  - Requires: WebView2 Runtime (see Troubleshooting if the map does not open).
 
 ### Review & publish
 Use these tools after processing to inspect results and export deliverables.
@@ -86,7 +99,7 @@ Use these tools after processing to inspect results and export deliverables.
 - **Asset map** – opens the interactive asset layer viewer.
   - Use when: you want to inspect layers and quickly iterate on styling.
 
-- **Analysis map** – opens the maps overview.
+- **Results map** – opens the maps overview.
   - Use when: you want to review basemaps/background layers together with processed outputs.
 
 - **Compare study areas** – opens the study-group dashboard.
@@ -122,7 +135,7 @@ Use Settings whenever titles, descriptions, or segment parameters need a human t
 Asset and atlas metadata editing lives under **Workflows → Configure processing (step 2)** (**Edit assets** / **Edit atlas**).
 
 # About tab
-Contains the current release notes, contributors, and links to the wiki.
+The About tab is split into **About MESA** and **About your system**. The system pane shows a hardware/profile snapshot pulled from `output/geoparquet/tbl_system_capabilities.parquet` (created automatically on first run).
 
 <a href="images/placeholder_about.png"><img src="images/placeholder_about.png" style="max-height:340px; width:auto;"></a>
 
@@ -162,9 +175,9 @@ Index design controls how the composite index is assembled from component metric
 - After loading from Excel, use Save in the window to persist values to the shared GeoParquet store under `output/geoparquet/`.
 
 # Processing
-Processing remains a single click inside the Workflows tab. Runtime depends on:
+Processing runs from the unified **Process** tool inside Workflows. Runtime depends on:
 - Geometry count (assets, grids, line segments).
-- Machine specs (CPU, available RAM ≥11 GB recommended).
+- Machine specs (CPU, available RAM ≥16 GB recommended).
 - Grid resolution (100×100 m is 100× heavier than 1×1 km).
 
 <a href="images/process.png"><img src="images/process.png" style="max-height:340px; width:auto;"></a>

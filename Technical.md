@@ -149,7 +149,7 @@ Common helpers (names may appear in logs):
 - `data_import` – import of assets (geocodes/lines are handled in dedicated tools)
 - `geocodes_create` – import geocodes and/or generate geocode grids
 - `lines_admin` – import and edit lines (used by line processing)
-- `process_all` – unified processing tool (area, line segmentation, and analysis)
+- `process_all` – unified processing tool (area, tiles, line segmentation, and analysis; includes the progress map/minimap)
 - `create_raster_tiles` – MBTiles generation
 - `maps_overview` – the map viewer used by **Analysis map**
 - `map_assets` – the viewer used by **Asset map**
@@ -158,6 +158,14 @@ Common helpers (names may appear in logs):
 - `assetgroup_edit` – edit imported asset metadata (titles/descriptions)
 - `geocodegroup_edit` – edit geocode metadata (names/descriptions)
 - `backup_restore` – ZIP backup/restore tool for `input/`, `output/`, and `config.ini`
+
+## System profile snapshot
+
+On first run, MESA writes a lightweight system capability snapshot to:
+
+- `output/geoparquet/tbl_system_capabilities.parquet`
+
+The About tab reads the most recent row and displays it in the **About your system** pane. This is useful when troubleshooting performance or environment issues.
 
 ## Base directory override (MESA_BASE_DIR)
 
