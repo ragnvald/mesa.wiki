@@ -162,7 +162,7 @@ Common helpers (names may appear in logs):
 - `maps_overview` – the map viewer used by **Analysis map**
 - `map_assets` – the viewer used by **Asset map**
 - `data_report` – report generation
-- `atlas_create` / `atlas_edit` – atlas tile creation/editing
+- `atlas_manage` – atlas tile creation/import and metadata editing (unified helper)
 - `assetgroup_edit` – edit imported asset metadata (titles/descriptions)
 - `geocodegroup_edit` – edit geocode metadata (names/descriptions)
 - `backup_restore` – ZIP backup/restore tool for `input/`, `output/`, and `config.ini`
