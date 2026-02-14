@@ -24,6 +24,7 @@ Together, the MESA method and tool are valuable resources for improving pollutio
 ## Where to start
 
 - What’s new in this version: [[What-is-new-in-the-MESA-5.0-beta-version]]
+- Refreshed UI screenshot gallery (mesa desktop + helper windows): [[User-interface#screenshot-gallery-desktop--helpers]]
 - New to the tool: [[Quickstart]]
 - Desktop workflow buttons and tabs: [[User-interface]]
 - Producing maps in QGIS: [[QGIS]]
