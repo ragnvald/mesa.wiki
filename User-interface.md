@@ -13,6 +13,27 @@ The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom
 
 4) **Review & publish** – inspect results and export the report
 
+## Screenshot gallery (desktop + helpers)
+The screenshots below were refreshed on 2026-02-14 from the current Python launchers (`mesa.py` and helper scripts in `code/`).
+
+| Tool window | Screenshot |
+| --- | --- |
+| Main desktop (`mesa.py`) | <a href="images/ui_mesa_desktop.png"><img src="images/ui_mesa_desktop.png" style="max-height:220px; width:auto;"></a> |
+| Geocodes (`geocode_create.py`) | <a href="images/ui_geocode_create.png"><img src="images/ui_geocode_create.png" style="max-height:220px; width:auto;"></a> |
+| Asset manager (`asset_manage.py`) | <a href="images/ui_asset_manage.png"><img src="images/ui_asset_manage.png" style="max-height:220px; width:auto;"></a> |
+| Processing setup (`processing_setup.py`) | <a href="images/ui_processing_setup.png"><img src="images/ui_processing_setup.png" style="max-height:220px; width:auto;"></a> |
+| Processing run (`processing_pipeline_run.py`) | <a href="images/ui_processing_pipeline_run.png"><img src="images/ui_processing_pipeline_run.png" style="max-height:220px; width:auto;"></a> |
+| Atlas manager (`atlas_manage.py`) | <a href="images/ui_atlas_manage.png"><img src="images/ui_atlas_manage.png" style="max-height:220px; width:auto;"></a> |
+| Results map (`map_overview.py`) | <a href="images/ui_map_overview.png"><img src="images/ui_map_overview.png" style="max-height:220px; width:auto;"></a> |
+| Asset map (`asset_map_view.py`) | <a href="images/ui_asset_map_view.png"><img src="images/ui_asset_map_view.png" style="max-height:220px; width:auto;"></a> |
+| Report engine (`report_generate.py`) | <a href="images/ui_report_generate.png"><img src="images/ui_report_generate.png" style="max-height:220px; width:auto;"></a> |
+| Analysis design (`analysis_setup.py`) | <a href="images/ui_analysis_setup.png"><img src="images/ui_analysis_setup.png" style="max-height:220px; width:auto;"></a> |
+| Compare study areas (`analysis_present.py`) | <a href="images/ui_analysis_present.png"><img src="images/ui_analysis_present.png" style="max-height:220px; width:auto;"></a> |
+| Edit geocodes (`geocode_group_edit.py`) | <a href="images/ui_geocode_group_edit.png"><img src="images/ui_geocode_group_edit.png" style="max-height:220px; width:auto;"></a> |
+| Line assets (`line_manage.py`) | <a href="images/ui_line_manage.png"><img src="images/ui_line_manage.png" style="max-height:220px; width:auto;"></a> |
+| Edit config (`config_edit.py`) | <a href="images/ui_config_edit.png"><img src="images/ui_config_edit.png" style="max-height:220px; width:auto;"></a> |
+| Backup / restore (`backup_restore.py`) | <a href="images/ui_backup_restore.png"><img src="images/ui_backup_restore.png" style="max-height:220px; width:auto;"></a> |
+
 ## Layout at a glance
 - **Header band** – explains the recommended flow (“Run jobs → check Status”) and now hosts the Exit button for quicker access.
 - **Notebook tabs** – Workflows, Status, Settings, About (Register tab removed; UUID handling is automatic).
@@ -190,4 +211,4 @@ The line workflow buffers imported lines and splits them into analysis-ready seg
 # Deprecated / removed screens
 - **Register tab** – removed in MESA 5.
 - **Legacy import wizards** – replaced by the grouped Workflows buttons that launch the same steps directly.
-- **Old screenshots** – all earlier captures referenced in this page are placeholders now; replace them with fresh captures from the production desktop app once the visuals stabilise.
+- **Old screenshots** – retained where still accurate; helper gallery above contains fresh captures from 2026-02-14.
