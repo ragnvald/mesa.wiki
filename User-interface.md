@@ -1,7 +1,7 @@
 # MESA 5 desktop overview
 Version 5 introduces a reorganised desktop that opens directly to **Workflows** and keeps the monitoring tools in the **Status** tab. Registration has been retired, the hardware guidance has been tightened, and most helper windows now share the same ttkbootstrap theme to feel consistent.
 
-<a href="images/desktop_overview.png"><img src="images/desktop_overview.png" style="max-height:340px; width:auto;"></a>
+<a href="images/ui_mesa_desktop.png"><img src="images/ui_mesa_desktop.png" style="max-height:380px; width:auto;"></a>
 
 The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom:
 
@@ -14,25 +14,7 @@ The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom
 4) **Review & publish** – inspect results and export the report
 
 ## Screenshot gallery (desktop + helpers)
-The screenshots below were refreshed on 2026-02-14 from the current Python launchers (`mesa.py` and helper scripts in `code/`).
-
-| Tool window | Screenshot |
-| --- | --- |
-| Main desktop (`mesa.py`) | <a href="images/ui_mesa_desktop.png"><img src="images/ui_mesa_desktop.png" style="max-height:220px; width:auto;"></a> |
-| Geocodes (`geocode_create.py`) | <a href="images/ui_geocode_create.png"><img src="images/ui_geocode_create.png" style="max-height:220px; width:auto;"></a> |
-| Asset manager (`asset_manage.py`) | <a href="images/ui_asset_manage.png"><img src="images/ui_asset_manage.png" style="max-height:220px; width:auto;"></a> |
-| Processing setup (`processing_setup.py`) | <a href="images/ui_processing_setup.png"><img src="images/ui_processing_setup.png" style="max-height:220px; width:auto;"></a> |
-| Processing run (`processing_pipeline_run.py`) | <a href="images/ui_processing_pipeline_run.png"><img src="images/ui_processing_pipeline_run.png" style="max-height:220px; width:auto;"></a> |
-| Atlas manager (`atlas_manage.py`) | <a href="images/ui_atlas_manage.png"><img src="images/ui_atlas_manage.png" style="max-height:220px; width:auto;"></a> |
-| Results map (`map_overview.py`) | <a href="images/ui_map_overview.png"><img src="images/ui_map_overview.png" style="max-height:220px; width:auto;"></a> |
-| Asset map (`asset_map_view.py`) | <a href="images/ui_asset_map_view.png"><img src="images/ui_asset_map_view.png" style="max-height:220px; width:auto;"></a> |
-| Report engine (`report_generate.py`) | <a href="images/ui_report_generate.png"><img src="images/ui_report_generate.png" style="max-height:220px; width:auto;"></a> |
-| Analysis design (`analysis_setup.py`) | <a href="images/ui_analysis_setup.png"><img src="images/ui_analysis_setup.png" style="max-height:220px; width:auto;"></a> |
-| Compare study areas (`analysis_present.py`) | <a href="images/ui_analysis_present.png"><img src="images/ui_analysis_present.png" style="max-height:220px; width:auto;"></a> |
-| Edit geocodes (`geocode_group_edit.py`) | <a href="images/ui_geocode_group_edit.png"><img src="images/ui_geocode_group_edit.png" style="max-height:220px; width:auto;"></a> |
-| Line assets (`line_manage.py`) | <a href="images/ui_line_manage.png"><img src="images/ui_line_manage.png" style="max-height:220px; width:auto;"></a> |
-| Edit config (`config_edit.py`) | <a href="images/ui_config_edit.png"><img src="images/ui_config_edit.png" style="max-height:220px; width:auto;"></a> |
-| Backup / restore (`backup_restore.py`) | <a href="images/ui_backup_restore.png"><img src="images/ui_backup_restore.png" style="max-height:220px; width:auto;"></a> |
+> Screenshots in this page were refreshed on 2026-02-14 and are shown in context below.
 
 ## Layout at a glance
 - **Header band** – explains the recommended flow (“Run jobs → check Status”) and now hosts the Exit button for quicker access.
@@ -52,20 +34,28 @@ Use these actions when you have new or updated source data in the `input/` folde
   - What it does: reads the configured asset sources and writes merged/cleaned tables under `output/geoparquet/`.
   - After running: check **Status** for updated counters, then proceed to **Process** (leave **Area** enabled).
 
+<a href="images/ui_asset_manage.png"><img src="images/ui_asset_manage.png" style="max-height:320px; width:auto;"></a>
+
 - **Geocodes** – creates or refreshes the grids used by analysis and reporting.
   - Use when: you change geocode inputs in `input/geocode/`, or you need to regenerate the configured grids.
   - What it does: generates/updates geocode layers (for example hexagon/tile grids) so processing can attach results to consistent cells.
   - After running: you typically re-run **Process** (leave **Area** enabled).
+
+<a href="images/ui_geocode_create.png"><img src="images/ui_geocode_create.png" style="max-height:320px; width:auto;"></a>
 
 - **Line assets** – imports and prepares line assets used for segmentation.
   - Use when: you add/replace files in `input/lines/`, or need to tweak segmentation parameters.
   - What it does: opens the lines admin tool where you can adjust buffer width, segment length, and other line-specific settings.
   - After running: proceed to **Process** and enable **Lines** to build segmented outputs.
 
+<a href="images/ui_line_manage.png"><img src="images/ui_line_manage.png" style="max-height:320px; width:auto;"></a>
+
 - **Analysis design** – define study areas and analysis groups.
   - Use when: you need named study polygons/groups (for dashboards and analysis outputs).
   - What it does: lets you create/edit analysis groups and the polygons that define them.
   - After running: run **Process** and enable **Analysis** to generate analysis GeoParquet tables.
+
+<a href="images/ui_analysis_setup.png"><img src="images/ui_analysis_setup.png" style="max-height:320px; width:auto;"></a>
 
 ### Configure processing
 These tools define *how* processing is performed and *what* gets analysed.
@@ -77,10 +67,14 @@ These tools define *how* processing is performed and *what* gets analysed.
   - What it does: edits processing parameters (with Excel import/export support via `settings.xlsx`).
   - After running: re-run **Process** (enable **Area**, and enable **Lines** if line scoring depends on updated rules).
 
+<a href="images/ui_processing_setup.png"><img src="images/ui_processing_setup.png" style="max-height:320px; width:auto;"></a>
+
 - **Atlas** – generates atlas polygons used in the QGIS atlas and by the report tool.
   - Use when: you maintain atlas tiles or want per-tile outputs in the report.
   - What it does: imports atlas polygons from `input/atlas/` (Shapefile/GeoPackage/GeoParquet) and/or generates a tile grid from the current data extent, then writes `output/geoparquet/tbl_atlas.parquet` (used later for atlas map pages).
   - After running: optional; atlas is only needed if you use QGIS atlas layouts or include atlas pages in reports.
+
+<a href="images/ui_atlas_manage.png"><img src="images/ui_atlas_manage.png" style="max-height:320px; width:auto;"></a>
 
 - **Edit assets** – add titles and short descriptions to imported area assets.
   - Use when: you want clearer labels in maps and reports.
@@ -109,6 +103,8 @@ These actions perform the “heavy lifting” and produce fresh outputs.
     - **Analysis**: computes study-area/group tables used by the dashboard and reporting.
   - Notes: runtime scales with geometry count, grid resolution, and machine resources.
 
+<a href="images/ui_processing_pipeline_run.png"><img src="images/ui_processing_pipeline_run.png" style="max-height:320px; width:auto;"></a>
+
 - **Progress map** – opens a live minimap to preview processing status.
   - Requires: WebView2 Runtime (see Troubleshooting if the map does not open).
 
@@ -120,16 +116,24 @@ Use these tools after processing to inspect results and export deliverables.
 - **Asset map** – opens the interactive asset layer viewer.
   - Use when: you want to inspect layers and quickly iterate on styling.
 
+<a href="images/ui_asset_map_view.png"><img src="images/ui_asset_map_view.png" style="max-height:320px; width:auto;"></a>
+
 - **Results map** – opens the maps overview.
   - Use when: you want to review basemaps/background layers together with processed outputs.
+
+<a href="images/ui_map_overview.png"><img src="images/ui_map_overview.png" style="max-height:320px; width:auto;"></a>
 
 - **Compare study areas** – opens the study-group dashboard.
   - Use when: you want a side-by-side view of analysis groups and their summary metrics.
   - Requires: **Analysis design** + **Process** (with **Analysis** enabled).
 
+<a href="images/ui_analysis_present.png"><img src="images/ui_analysis_present.png" style="max-height:320px; width:auto;"></a>
+
 - **Report engine** – opens the report tool.
   - Use when: you want a shareable document based on the latest processed outputs.
   - What it does: lets you select report sections and exports a Word report (`.docx`) into `output/reports/`.
+
+<a href="images/ui_report_generate.png"><img src="images/ui_report_generate.png" style="max-height:320px; width:auto;"></a>
 
 # Status tab
 The Status tab replaces the old “Statistics and help” screen. It now only shows live counters, timestamps, and quick links. Every workflow action updates the counters automatically.
@@ -150,6 +154,12 @@ Use Settings whenever titles, descriptions, or segment parameters need a human t
 | **Edit config** | Launches `config.ini` editor (global switches, default theme, logging). |
 | **Backup / restore** | Create a ZIP backup of `input/`, `output/`, and `config.ini`, or restore from a previous backup. |
 | **Edit geocodes** | Rename grid layers, add documentation text per area set. |
+
+<a href="images/ui_config_edit.png"><img src="images/ui_config_edit.png" style="max-height:320px; width:auto;"></a>
+
+<a href="images/ui_backup_restore.png"><img src="images/ui_backup_restore.png" style="max-height:320px; width:auto;"></a>
+
+<a href="images/ui_geocode_group_edit.png"><img src="images/ui_geocode_group_edit.png" style="max-height:320px; width:auto;"></a>
 
 <a href="images/backup_restore.png"><img src="images/backup_restore.png" style="max-height:340px; width:auto;"></a>
 
