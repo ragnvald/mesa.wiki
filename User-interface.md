@@ -3,6 +3,12 @@ Version 5 introduces a reorganised desktop that opens directly to **Workflows** 
 
 <a href="images/ui_mesa_desktop.png"><img src="images/ui_mesa_desktop.png" style="max-height:380px; width:auto;"></a>
 
+<a href="images/ui_mesa_desktop_tab2.png"><img src="images/ui_mesa_desktop_tab2.png" style="max-height:320px; width:auto;"></a>
+
+<a href="images/ui_mesa_desktop_tab3.png"><img src="images/ui_mesa_desktop_tab3.png" style="max-height:320px; width:auto;"></a>
+
+<a href="images/ui_mesa_desktop_tab4.png"><img src="images/ui_mesa_desktop_tab4.png" style="max-height:320px; width:auto;"></a>
+
 The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom:
 
 1) **Prepare data** – import/refresh source datasets
@@ -69,6 +75,12 @@ These tools define *how* processing is performed and *what* gets analysed.
 
 <a href="images/ui_processing_setup.png"><img src="images/ui_processing_setup.png" style="max-height:320px; width:auto;"></a>
 
+<a href="images/ui_processing_setup_tab2.png"><img src="images/ui_processing_setup_tab2.png" style="max-height:320px; width:auto;"></a>
+
+<a href="images/ui_processing_setup_tab3.png"><img src="images/ui_processing_setup_tab3.png" style="max-height:320px; width:auto;"></a>
+
+<a href="images/ui_processing_setup_tab4.png"><img src="images/ui_processing_setup_tab4.png" style="max-height:320px; width:auto;"></a>
+
 - **Atlas** – generates atlas polygons used in the QGIS atlas and by the report tool.
   - Use when: you maintain atlas tiles or want per-tile outputs in the report.
   - What it does: imports atlas polygons from `input/atlas/` (Shapefile/GeoPackage/GeoParquet) and/or generates a tile grid from the current data extent, then writes `output/geoparquet/tbl_atlas.parquet` (used later for atlas map pages).
@@ -129,11 +141,21 @@ Use these tools after processing to inspect results and export deliverables.
 
 <a href="images/ui_analysis_present.png"><img src="images/ui_analysis_present.png" style="max-height:320px; width:auto;"></a>
 
+<a href="images/ui_analysis_present_tab2.png"><img src="images/ui_analysis_present_tab2.png" style="max-height:320px; width:auto;"></a>
+
+<a href="images/ui_analysis_present_tab3.png"><img src="images/ui_analysis_present_tab3.png" style="max-height:320px; width:auto;"></a>
+
+<a href="images/ui_analysis_present_tab4.png"><img src="images/ui_analysis_present_tab4.png" style="max-height:320px; width:auto;"></a>
+
 - **Report engine** – opens the report tool.
   - Use when: you want a shareable document based on the latest processed outputs.
   - What it does: lets you select report sections and exports a Word report (`.docx`) into `output/reports/`.
 
 <a href="images/ui_report_generate.png"><img src="images/ui_report_generate.png" style="max-height:320px; width:auto;"></a>
+
+<a href="images/ui_report_generate_tab2.png"><img src="images/ui_report_generate_tab2.png" style="max-height:320px; width:auto;"></a>
+
+<a href="images/ui_report_generate_tab3.png"><img src="images/ui_report_generate_tab3.png" style="max-height:320px; width:auto;"></a>
 
 # Status tab
 The Status tab replaces the old “Statistics and help” screen. It now only shows live counters, timestamps, and quick links. Every workflow action updates the counters automatically.
