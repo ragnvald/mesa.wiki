@@ -77,6 +77,16 @@ Build/packaging logic has been tightened so that sensitive material is not shipp
 
 The **Status** tab is designed for lightweight monitoring (counters, timestamps, links) and avoids heavy IO during startup. It refreshes when selected so opening the app stays fast.
 
+### Safer processing tuning workflow
+
+The **Tune processing** tool in **Settings** now follows an evaluate-before-commit pattern:
+
+- **Evaluate** shows a side-by-side comparison of current versus advised values.
+- Suggested changes are highlighted so users can see exactly what would change.
+- **Commit changes** is a separate button and only becomes available after evaluation finds at least one change.
+
+This reduces accidental config edits and makes tuning decisions easier to review.
+
 ### About tab now shows system profile
 
 The **About** tab includes a system profile pane showing key hardware and environment details (CPU, RAM, GPU, disk, Python). The profile is generated automatically and helps when diagnosing performance or compatibility issues.

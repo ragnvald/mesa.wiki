@@ -188,12 +188,24 @@ Use Settings whenever titles, descriptions, or segment parameters need a human t
 | Action | Purpose |
 | --- | --- |
 | **Edit config** | Launches `config.ini` editor (global switches, default theme, logging). |
+| **Tune processing** | Evaluates current processing keys against hardware-based advice and lets you commit suggested changes. |
 | **Backup / restore** | Create a ZIP backup of `input/`, `output/`, and `config.ini`, or restore from a previous backup. |
 | **Edit geocodes** | Rename grid layers, add documentation text per area set. |
 
 <a href="images/ui_config_edit.png"><img src="images/ui_config_edit.png" style="max-height:320px; width:auto;"></a>
 
 This screenshot shows the config editor for adjusting global project and runtime settings.
+
+### Tune processing (evaluate first, then commit)
+
+Use **Tune processing** in the Settings tab when you want safer, guided tuning of processing parameters.
+
+- Press **Evaluate** to compare values only (no file write yet).
+- The comparison shows **Current settings** on the left and **Advised settings** on the right.
+- Rows with suggested changes are highlighted and marked as suggested.
+- Press **Commit changes** to write advised values to `config.ini`.
+- **Commit changes** stays disabled until evaluation is complete and at least one change is suggested.
+- Use **Restore previous tuning** to roll back to the values saved in the latest tuning backup.
 
 <a href="images/ui_backup_restore.png"><img src="images/ui_backup_restore.png" style="max-height:320px; width:auto;"></a>
 
