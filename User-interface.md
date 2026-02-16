@@ -11,9 +11,17 @@ This screenshot shows the **Status** tab with project status indicators and rece
 
 <a href="images/ui_mesa_desktop_tab3.png"><img src="images/ui_mesa_desktop_tab3.png" style="max-height:320px; width:auto;"></a>
 
-This screenshot shows the **Settings** tab, which provides quick access to configuration and backup tools.
+This screenshot shows the **Config** tab, where `config.ini` is edited directly.
 
 <a href="images/ui_mesa_desktop_tab4.png"><img src="images/ui_mesa_desktop_tab4.png" style="max-height:320px; width:auto;"></a>
+
+This screenshot shows the **Tune processing** tab with current-versus-advised comparison and commit controls.
+
+<a href="images/ui_mesa_desktop_tab5.png"><img src="images/ui_mesa_desktop_tab5.png" style="max-height:320px; width:auto;"></a>
+
+This screenshot shows the **Manage MESA data** tab for backup/restore and output cleanup.
+
+<a href="images/ui_mesa_desktop_tab6.png"><img src="images/ui_mesa_desktop_tab6.png" style="max-height:320px; width:auto;"></a>
 
 This screenshot shows the **About** tab with application context and system capability details.
 
@@ -28,11 +36,11 @@ The desktop opens on the **Workflows** tab. Use the workflow cards top-to-bottom
 4) **Review & publish** – inspect results and export the report
 
 ## Screenshot gallery (desktop + helpers)
-> Screenshots in this page were refreshed on 2026-02-14 and are shown in context below.
+> Screenshots in this page were refreshed on 2026-02-15 and are shown in context below.
 
 ## Layout at a glance
 - **Header band** – explains the recommended flow (“Run jobs → check Status”) and now hosts the Exit button for quicker access.
-- **Notebook tabs** – Workflows, Status, Settings, About (Register tab removed; UUID handling is automatic).
+- **Notebook tabs** – Workflows, Status, Config, Tune processing, Manage MESA data, About (Register tab removed; UUID handling is automatic).
 - **Responsive canvas** – the window defaults to a 5:3 layout but resizes freely, with text wrapping adjusted to fit.
 
 # Workflows tab
@@ -174,22 +182,22 @@ This screenshot shows the report generator where report sections are selected be
 # Status tab
 The Status tab replaces the old “Statistics and help” screen. It now only shows live counters, timestamps, and quick links. Every workflow action updates the counters automatically.
 
-<a href="images/Status_statistics.png"><img src="images/Status_statistics.png" style="max-height:340px; width:auto;"></a>
+<a href="images/ui_mesa_desktop_tab2.png"><img src="images/ui_mesa_desktop_tab2.png" style="max-height:340px; width:auto;"></a>
 
 - **Traffic-light counters** – show import status per data type.
 - **Last run timestamps** – reflect processing events written to `config.ini`.
 - **Helper links** – the circled `i` icons still send you to the relevant wiki page (this document, Quickstart, etc.).
 
-# Settings tab
-Use Settings whenever titles, descriptions, or segment parameters need a human touch after bulk imports.
+# Config + tuning + data management tabs
+Use these tabs whenever global settings, processing tuning, backup/restore, or cleanup actions are needed.
 
-<a href="images/settings.png"><img src="images/settings.png" style="max-height:340px; width:auto;"></a>
+<a href="images/ui_mesa_desktop_tab3.png"><img src="images/ui_mesa_desktop_tab3.png" style="max-height:340px; width:auto;"></a>
 
 | Action | Purpose |
 | --- | --- |
 | **Edit config** | Launches `config.ini` editor (global switches, default theme, logging). |
 | **Tune processing** | Evaluates current processing keys against hardware-based advice and lets you commit suggested changes. |
-| **Backup / restore** | Create a ZIP backup of `input/`, `output/`, and `config.ini`, or restore from a previous backup. |
+| **Backup / restore** | Create a ZIP backup of `input/`, `output/`, and `config.ini`, or restore from a previous backup (Manage MESA data tab). |
 | **Edit geocodes** | Rename grid layers, add documentation text per area set. |
 
 <a href="images/ui_config_edit.png"><img src="images/ui_config_edit.png" style="max-height:320px; width:auto;"></a>
@@ -198,7 +206,9 @@ This screenshot shows the config editor for adjusting global project and runtime
 
 ### Tune processing (evaluate first, then commit)
 
-Use **Tune processing** in the Settings tab when you want safer, guided tuning of processing parameters.
+Use **Tune processing** when you want safer, guided tuning of processing parameters.
+
+<a href="images/ui_mesa_desktop_tab4.png"><img src="images/ui_mesa_desktop_tab4.png" style="max-height:340px; width:auto;"></a>
 
 - Press **Evaluate** to compare values only (no file write yet).
 - The comparison shows **Current settings** on the left and **Advised settings** on the right.
@@ -215,14 +225,16 @@ This screenshot shows the backup/restore helper for creating snapshots and resto
 
 This screenshot shows the geocode-group editor used to maintain geocode labels and descriptions.
 
-<a href="images/backup_restore.png"><img src="images/backup_restore.png" style="max-height:340px; width:auto;"></a>
+<a href="images/ui_mesa_desktop_tab5.png"><img src="images/ui_mesa_desktop_tab5.png" style="max-height:340px; width:auto;"></a>
+
+This screenshot shows the **Manage MESA data** tab where backup/restore and clear-output actions are launched.
 
 Asset and atlas metadata editing lives under **Workflows → Configure processing (step 2)** (**Edit assets** / **Edit atlas**).
 
 # About tab
 The About tab is split into **About MESA** and **About your system**. The system pane shows a hardware/profile snapshot pulled from `output/geoparquet/tbl_system_capabilities.parquet` (created automatically on first run).
 
-<a href="images/placeholder_about.png"><img src="images/placeholder_about.png" style="max-height:340px; width:auto;"></a>
+<a href="images/ui_mesa_desktop_tab6.png"><img src="images/ui_mesa_desktop_tab6.png" style="max-height:340px; width:auto;"></a>
 
 # Logging of activities
 The background console (“Log output”) remains the main place to follow progress. It highlights the helper tool being launched and writes de-duplicated messages into `log.txt`.
@@ -275,4 +287,4 @@ The line workflow buffers imported lines and splits them into analysis-ready seg
 # Deprecated / removed screens
 - **Register tab** – removed in MESA 5.
 - **Legacy import wizards** – replaced by the grouped Workflows buttons that launch the same steps directly.
-- **Old screenshots** – retained where still accurate; helper gallery above contains fresh captures from 2026-02-14.
+- **Old screenshots** – retained where still accurate; helper gallery above contains fresh captures from 2026-02-15.
