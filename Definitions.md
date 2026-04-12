@@ -86,5 +86,5 @@ By integrating the QGIS atlas functionality with MESA, users can efficiently pro
 * **MBTiles** – rasterized layers per geocode group created automatically during processing and consumed by the desktop viewer and QGIS.
 * **Helper tools** – internal utilities invoked by the desktop launcher (details: [[Technical]]).
 * **Configuration** – global settings in `config.ini` (workspace root), covering projections, buffer widths, tile zoom levels, caching modes, and performance knobs.
-* **Analysis map** – the desktop map viewer that prefers MBTiles, offers layer controls, and supports exports.
+* **Results map** – the desktop map viewer that prefers MBTiles, offers layer controls, and supports exports.
 * **H3 support** – optional hierarchies of hexagonal polygons (https://h3geo.org) that can be imported like any other geocode layer; useful when uniform tessellation is preferred over administrative boundaries.
