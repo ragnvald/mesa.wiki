@@ -30,6 +30,13 @@ This replaces older layouts where actions were split across legacy tabs or older
 
 The launcher and the main helper windows have been updated to provide a clearer and more consistent user interface.
 
+### Wiki screenshots refreshed
+
+The desktop and helper screenshots in the wiki have been recreated from the current MESA 5.0 beta build.
+
+- `User-interface` now shows the current launcher tabs and helper windows instead of older mixed or placeholder captures.
+- The workflow panel crops, processing/log examples, and parameter screenshots now match the current PySide6-based interface more closely.
+
 ### Current helper model is cleaner
 
 The packaged launcher no longer relies on every helper being a separate executable.
