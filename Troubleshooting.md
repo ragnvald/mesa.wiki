@@ -67,21 +67,50 @@ The analysis map serves tiles from a local loopback URL (`http://127.0.0.1:<port
 
 ## “Nothing happens” when clicking a map button
 
-In the packaged app, helper tools are started as separate processes and standard output/error is not shown in the main UI.
+In the packaged app, some helper tools are launched in-process and others are started as separate processes from `tools/`. Standard output/error is not shown in the main UI.
 
 **What to do:**
 
-- Open PowerShell in the MESA folder and run the helper directly (so you can see errors):
-  - `system\\maps_overview.exe`
-  - `system\\map_assets.exe`
+- Open PowerShell in the MESA folder and run the standalone helper directly (so you can see errors):
+  - `tools\map_overview.exe`
+  - `tools\asset_map_view.exe`
+  - `tools\analysis_setup.exe`
+  - `tools\line_manage.exe`
+  - `tools\tiles_create_raster.exe`
 
 If the helper shows an explicit missing dependency/runtime error, that message is the clue.
 
 ## Common Windows setup pitfalls
 
 - **Running from a protected folder** (e.g. `C:\\Program Files`) can prevent MESA from writing `output/` and logs. Prefer a user-writable workspace folder.
-- **Unzipping “partial” releases**: keep the shipped folder structure intact (`input/`, `output/`, `system/`, `system_resources/`, `qgis/`, `config.ini`).
+- **Unzipping “partial” releases**: keep the shipped folder structure intact (`input/`, `output/`, `tools/`, `system_resources/`, `qgis/`, `config.ini`).
 - **Fresh Windows installs**: maps may fail until all Windows updates and runtimes (including WebView2) are in place.
+
+## Processing aborts at flatten with a "PRE-FLIGHT ABORT" message
+
+The flatten stage refuses to start if the host already looks too memory-pressured to finish safely. The log line names the threshold that tripped it (e.g. `vm.percent 78.4% > 60%` or `swap_used 7.3 GB > 5.0 GB`).
+
+**What to do:**
+
+- Close other heavy applications and wait a minute for swap to drain.
+- Restart the MESA launcher to release any residue from a previous run.
+- Once the host is calmer, rerun `Process` (or use `--no-prep --no-intersect` from the command line to skip the rebuild and re-enter directly at flatten).
+- If pre-flight keeps tripping on a host that has plenty of free RAM, raise `flatten_preflight_max_vm_percent` and/or `flatten_preflight_max_swap_gb` in `config.ini`.
+
+## "Reducing coverage" looks stuck for a long time
+
+Basic_mosaic's coverage-reduction stage runs single-threaded GEOS unions. On larger projects this can take hours, and the heartbeat goes silent during a single very-large union call (no progress logged inside one call).
+
+**Symptoms:**
+
+- Long stretches with no log lines while CPU stays at ~85% on a single core.
+- Last log line says `Reducing coverage: round N/M ... merge X/Y`.
+
+**What to do:**
+
+- Confirm the process is alive: open Task Manager and check that `python` / `mesa.exe` is still consuming CPU. If yes, it is grinding, not deadlocked.
+- For long-term improvement, run `Tune processing` → `Evaluate` → `Commit changes`. The advised values for `mosaic_coverage_union_batch` and `mosaic_line_union_max_partials` scale with the host's RAM tier and dramatically reduce the number of reduction rounds on hosts with ample RAM.
+- For an extreme dataset, set `mosaic_coverage_union = false` in `config.ini` to skip the coverage-reduction stage entirely (slower per-face filtering instead, but no hours-long single-threaded merge tail).
 
 ## Still stuck?
 

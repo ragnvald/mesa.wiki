@@ -3,7 +3,7 @@
 ### MESA 5
 
 - [[Home]]
-- [What’s new in MESA 5.0](What-is-new-in-MESA-5.0)
+- [[What-is-new-in-the-MESA-5.0-version]]
 - [[Quickstart]]
 - [[User-interface]]
 - [[Troubleshooting]]

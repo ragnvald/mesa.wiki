@@ -3,7 +3,7 @@
 > This page is for developers, GIS administrators, and IT support.
 > If you only want to run MESA and produce results, use [[Quickstart]] and [[User-interface]] instead.
 
-MESA 5.0 is beta software. The method is still evolving, and the implementation is still being refined around that method.
+MESA 5.0 is the current release line. The method continues to evolve, and the implementation is still being refined around that method.
 
 ## System requirements (minimum)
 
@@ -174,15 +174,18 @@ The heavy processing path is:
 
 - launcher opens `processing_pipeline_run`
 - runner decides which steps are available
+- `auto_tune` (in `code/auto_tune.py`) probes the host and the project data fingerprint, derives worker counts and partition thresholds, and writes them into the in-memory cfg before the first pool spawns
 - runner calls into `processing_internal` for the main data/lines/analysis work
 - runner starts `tiles_create_raster` as a separate helper when tile generation is selected
 
 The process runner can execute:
 
-- data processing
+- data processing (Prep / Intersect / Flatten as independent sub-stages, with sliver cleanup as an option)
 - tiles processing
 - lines processing
 - analysis processing
+
+Memory-safety layers running alongside the pools include a per-pool RAM panic watchdog, a process-lifetime sentinel, a flatten pre-flight RAM/swap check, and a three-phase flatten split (huge / large / small) so that memory-skewed partitions do not constrain the rest of the run.
 
 Core outputs are written under:
 
@@ -260,25 +263,32 @@ Most users should leave `config.ini` alone, but some projects benefit from tunin
 
 Common processing knobs include:
 
-- `max_workers`
-- `auto_workers_min`
-- `auto_workers_max`
-- `approx_gb_per_worker`
-- `mem_target_frac`
-- `chunk_size`
-- `cell_size`
-- `target_geocodes_per_chunk`
-- `geocode_soft_limit`
-- `asset_soft_limit`
+- `max_workers`, `flatten_max_workers`, `flatten_small_max_workers`, `flatten_huge_partition_mb`, `tiles_max_workers`, `backfill_max_workers` — keep these at `0` to delegate runtime sizing to `auto_tune`. Set a positive integer to override exactly.
+- `auto_workers_min`, `auto_workers_max`
+- `approx_gb_per_worker`, `flatten_approx_gb_per_worker`, `tiles_approx_gb_per_worker`
+- `mem_target_frac` (0.70 on Apple Silicon, 0.85 elsewhere)
+- `chunk_size`, `cell_size`
+- `target_geocodes_per_chunk`, `geocode_soft_limit`, `asset_soft_limit`
 - `heartbeat_secs`
 
-Related tile settings include:
+Memory-safety thresholds (rarely changed):
 
-- `tiles_minzoom`
-- `tiles_maxzoom`
-- `tiles_progress_every`
+- `mem_panic_percent` / `mem_panic_grace_secs` — per-pool RAM panic watchdog
+- `mem_lifetime_panic_percent` / `mem_lifetime_panic_grace_secs` — process-lifetime backstop
+- `flatten_preflight_max_vm_percent` / `flatten_preflight_max_swap_gb` — pre-flight refusal thresholds
+- `flatten_sliver_min_area_m2` — minimum cell area kept in `tbl_flat`
 
-The launcher also provides a **Tune processing** tab that evaluates current settings against detected CPU/RAM and then lets the user commit or restore changes.
+Mosaic-stage knobs (basic_mosaic boundary extraction):
+
+- `mosaic_auto_worker_fraction`, `mosaic_auto_worker_max`
+- `mosaic_extract_chunk_size`
+- `mosaic_coverage_union_batch`, `mosaic_line_union_max_partials` — control the GEOS unary_union reduction stage; on hosts with ample RAM, larger batches and a higher partials ceiling cut total time substantially
+
+Related tile settings:
+
+- `tiles_minzoom`, `tiles_maxzoom`, `tiles_progress_every`
+
+The launcher also provides a **Tune processing** tab that evaluates current settings against detected CPU/RAM and then lets the user commit or restore changes. `auto_tune` complements this by deriving the runtime worker counts at every pipeline start.
 
 ### Practical tuning guidance
 

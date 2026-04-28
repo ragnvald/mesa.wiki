@@ -45,7 +45,7 @@ Use these actions when source data has changed or must be created.
 
 <a href="images/overview_prepare_data.png"><img src="images/overview_prepare_data.png" style="max-height:340px; width:auto;"></a>
 
-- **Assets** - import area assets from `input/asset/` and maintain asset-group metadata in one place.
+- **Assets** - import area assets from `input/asset/` and maintain asset-group metadata. The Import tab has two convenience options on by default: **Dissolve adjacent polygons** (merges touching polygons that share identical attributes, removing source-grid moiré) and automatic buffering of point and line inputs using `default_point_buffer_m` / `default_line_buffer_m` so zero-area features still contribute to processing.
 - **Geocodes** - import geocode layers or generate supported grids used by analysis and reporting.
 - **Lines** - import and edit line datasets such as transport, rivers, utilities, or coastlines.
 - **Atlas** - import or create atlas polygons and maintain atlas page metadata.
@@ -79,11 +79,13 @@ Use **Process** to run heavy computation and refresh outputs.
 
 - **Process** opens the unified processing runner.
 - The runner can execute:
-  - **Data processing**
+  - **Data processing** (Prep / Intersect / Flatten as independent sub-stages)
   - **Tiles processing**
   - **Lines processing**
   - **Analysis processing**
+- A **Normal / Advanced** toggle at the top of the runner keeps the default view simple. Switch to **Advanced** to expose per-stage selectors and the sliver-cleanup option.
 - **Progress map** is launched from inside the processing runner, not from the main Workflows tab.
+- Worker counts for each stage are decided at runtime by the new auto-tune step (see the `[auto-tune]` block at the top of the run log) unless you have set explicit values in `config.ini`.
 
 <a href="images/ui_processing_pipeline_run.png"><img src="images/ui_processing_pipeline_run.png" style="max-height:320px; width:auto;"></a>
 
@@ -154,8 +156,10 @@ Use **Manage MESA data** for project-state operations.
 
 The **About** tab has two main purposes:
 
-- describe the current MESA build/workflow
-- show a system profile snapshot from `output/geoparquet/tbl_system_capabilities.parquet`
+- describe the current MESA build (the version banner shows `5.0 Build YYYY-MM-DD HH:MM` for packaged distributions)
+- show a system profile under **Your system**, populated from `output/geoparquet/tbl_system_capabilities.parquet` or live-collected on first launch
+
+The platform line uses friendly names — Windows 11 hosts read as "Windows 11 build NNNNN" rather than the kernel-level "Windows-10".
 
 <a href="images/ui_mesa_desktop_tab6.png"><img src="images/ui_mesa_desktop_tab6.png" style="max-height:340px; width:auto;"></a>
 

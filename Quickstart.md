@@ -59,7 +59,7 @@ The launcher also has three supporting tabs:
 
 1. Open **Workflows -> Process (step 3) -> Process**.
 2. In the process runner, select the steps you want:
-   - **Data processing**
+   - **Data processing** (Prep / Intersect / Flatten as sub-stages)
    - **Tiles processing**
    - **Lines processing**
    - **Analysis processing**
@@ -67,6 +67,7 @@ The launcher also has three supporting tabs:
 4. Enable **Tiles processing** if you want MBTiles in the same run.
 5. Enable **Lines processing** and/or **Analysis processing** when those datasets have been prepared.
 6. Use **Progress map** inside the process runner if you want a live minimap during longer runs.
+7. Use the **Normal / Advanced** toggle at the top of the runner to expose per-stage selectors and the sliver-cleanup option when you need them; the default **Normal** view runs everything available.
 
 Core outputs are written under:
 
