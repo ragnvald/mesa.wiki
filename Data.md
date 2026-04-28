@@ -72,9 +72,9 @@ Wetland outlines, settlement footprints, river polygons, protected-area boundari
 "Every-pixel-is-a-polygon" datasets — typically the result of running `r.to.vect` or `raster_to_polygon` on a classification raster without a follow-up dissolve — produce two distinct problems in MESA:
 
 - **Per-cell visual moire**. The mosaic visualisation paints each individual cell, and the source grid pattern shows through. This is a local cosmetic problem and is the deliberate tradeoff MESA accepts when no honest classifier attribute exists.
-- **Mosaic-face collapse if the cells form large continuous coverage AND the layer has no honest classifier column**. The April-28 incident on the project was an example: ~2.6 M Wetlands cells, ~321 k CRENVU cells, ~550 k Land Condition cells, none with a uniform classifying attribute, all dissolved naively to a synthetic constant. After explode, each layer collapsed to a few mega-faces covering the layer's natural extent. The mosaic produced one 43,000 km² face that mechanically attributed max-sensitivity (25/25) to ~48 % of the project area. The fix was to make the import skip the dissolve when no uniform attribute exists, accepting moire instead.
+- **Mosaic-face collapse if the cells form large continuous coverage AND the layer has no honest classifier column**. With nothing to key the dissolve on, every polygon ends up in the same group. After dissolve and explode, the layer collapses to a few mega-faces that cover its natural extent. Where multiple such layers overlap, the mosaic can produce single faces tens of thousands of square kilometres in size, mechanically attributing the maximum sensitivity of any contributor across enormous regions. To avoid that outcome, MESA now skips the dissolve when no uniform classifying attribute exists, accepting per-cell moire instead.
 
-The takeaway: raster-derived asset layers without a classifying attribute are a known hazard. MESA now handles them conservatively (no dissolve → moire), but the right fix is upstream.
+The takeaway: raster-derived asset layers without a classifying attribute are a known hazard. MESA handles them conservatively (no dissolve → moire), but the right fix is upstream.
 
 ### Operator recommendations
 
@@ -118,7 +118,7 @@ Wetlands_AGEMP: no uniform attribute column to key on; skipping dissolve, keepin
 Import summary: 14 layers, 2,841,396 polygons before, 2,613,712 after dissolve. 9 layers reduced, 1 layer skipped (no_uniform_key).
 ```
 
-The "skipped" line is the new conservative behaviour from the April-28 fix. It is not a bug; it is MESA refusing to mass-collapse a layer that has no honest classifying attribute, accepting per-cell moire instead.
+The "skipped" line is the conservative behaviour described above. It is not a bug; it is MESA refusing to mass-collapse a layer that has no honest classifying attribute, accepting per-cell moire instead.
 
 ## Data quality during processing
 
@@ -150,7 +150,7 @@ Lines processing produces parallel tables (`tbl_segment_*`) when enabled.
 Symptoms and where to look first:
 
 - **Mosaic shows a visible grid pattern overlay.** The cause is a raster-derived asset layer with no uniform classifier. Either accept the moire as cosmetic, or redo the data prep with vectorise-and-classify (see above).
-- **A handful of mosaic cells are very large and dominate the report.** Likely a layer collapsed to a mega-face because it was dissolved on a synthetic constant. After the April-28 fix this should not happen — verify by checking the import summary log for `no_uniform_key` skips. If a mega-face exists in current outputs, regenerate `basic_mosaic` after re-importing assets.
+- **A handful of mosaic cells are very large and dominate the report.** Likely a layer was collapsed to a mega-face because nothing classifying could key its dissolve. Current MESA versions skip the dissolve in that case — verify by checking the import summary log for `no_uniform_key` skips. If a mega-face exists in current outputs, regenerate `basic_mosaic` after re-importing assets.
 - **`tbl_flat` has many cells with `area_m² ≈ 0`.** If they total < 1 m², they are precision slivers and the sliver-cleanup step should drop them. If many cells are above the threshold but still tiny, your input geometry has very fine detail that survived buffer/intersect.
 - **Imported layer is silently empty in MESA.** Check (1) projection — if a layer has no CRS, MESA cannot reproject it; (2) geometry validity — a layer that fails `make_valid` with no salvageable geometry will be skipped; (3) format — for shapefiles, confirm `.shx` and `.dbf` sidecars accompany the `.shp`.
 - **Two runs of the same input produce different `tbl_flat` row counts.** Double-check that import dissolve was on in both, that the same `default_*_buffer_m` values were used, and that the same projection was active.
