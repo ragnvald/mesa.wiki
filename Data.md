@@ -17,6 +17,13 @@ If you want to know which buttons to click rather than what is happening underne
 
 MESA reads inputs from a fixed folder layout next to `mesa.py` / `mesa.exe`:
 
+<p align="center"><a href="images/data_folders.png"><img src="images/data_folders.png" alt="MESA input data and folder layout" style="max-height:400px; width:auto;"></a></p>
+
+<p align="center"><sub><em>Figure generated with ChatGPT.</em></sub></p>
+
+<details>
+<summary>Same information as a table (for search and machine readability)</summary>
+
 | Folder | Contents | Required |
 | --- | --- | --- |
 | `input/asset/` | Area-asset datasets, organised into one subfolder per asset group. | Yes |
@@ -25,6 +32,8 @@ MESA reads inputs from a fixed folder layout next to `mesa.py` / `mesa.exe`:
 | `input/atlas/` | Atlas-tile polygons used by QGIS atlas layouts. | Optional |
 | `input/images/` | Project imagery referenced by reports. | Optional |
 | `input/evaluate_landuse/` | Land-use classification inputs (advanced). | Optional |
+
+</details>
 
 ### Supported file formats
 
@@ -75,6 +84,10 @@ Wetland outlines, settlement footprints, river polygons, protected-area boundari
 - **Mosaic-face collapse if the cells form large continuous coverage AND the layer has no honest classifier column**. With nothing to key the dissolve on, every polygon ends up in the same group. After dissolve and explode, the layer collapses to a few mega-faces that cover its natural extent. Where multiple such layers overlap, the mosaic can produce single faces tens of thousands of square kilometres in size, mechanically attributing the maximum sensitivity of any contributor across enormous regions. To avoid that outcome, MESA now skips the dissolve when no uniform classifying attribute exists, accepting per-cell moire instead.
 
 The takeaway: raster-derived asset layers without a classifying attribute are a known hazard. MESA handles them conservatively (no dissolve → moire), but the right fix is upstream.
+
+<p align="center"><a href="images/artefacts.png"><img src="images/artefacts.png" alt="How gridded vector data creates map artefacts" style="max-height:400px; width:auto;"></a></p>
+
+<p align="center"><sub><em>Figure generated with ChatGPT.</em></sub></p>
 
 ### Operator recommendations
 
