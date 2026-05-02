@@ -89,6 +89,15 @@ The Word report engine has had a layout pass:
 - **Each atlas tile heading** begins on a fresh page.
 - **Progress bar** in the report engine expands with the window.
 
+### Clearer index labels and inline documentation
+
+Several map-viewer and Parameters labels were tightened, and an in-product link to the wiki was added so analysts can read the underlying definitions without leaving the app:
+
+- The **Results map** layer toggle list now collapses behind a **Layers** header, freeing screen space, and each layer carries an **(i)** info icon that opens the matching section of the [[Indexes]] wiki page.
+- Layer labels were renamed for precision: **Groups total** is now **# asset groups**, **Assets total** is now **# asset objects**, and the bare **Importance** toggle is now **Importance (max)** to mirror the popup field.
+- **Parameters → Index weights** grew an **(i)** icon for each weight frame, a **Tuning tips** callout (filter via 0, emphasise via boost, flat by default), and an **OWA index — no tunable input** explainer so users no longer expect to find OWA controls. The misleading "(OWA)" subtitle on the sensitivity-weight block was also dropped.
+- The [[Indexes]] wiki page now documents the four supplementary per-cell indicators (`sensitivity_max`, `importance_max`, `asset_groups_total`, `assets_overlap_total`) alongside the three normalised indices, with comparison tables that distinguish each raw layer from its weighted counterpart.
+
 ## Foundations
 
 ### Cleaner helper model

@@ -233,10 +233,10 @@ This layer is a **density** indicator: high values mark cells where many feature
 
 A cell with 1 asset group but 50 asset objects reads as *“lots of one thing”*; a cell with 5 asset groups and 5 asset objects reads as *“diverse mix, but thin”*. Pair these two layers when reading the indices: the indices conflate diversity and density into a single number, while these counts preserve the distinction.
 
-## Where to find the indices in outputs
+## Where to find the indices and indicators in outputs
 
-- The primary geocode table is `output/geoparquet/tbl_flat.parquet`, which includes `index_importance`, `index_sensitivity`, and `index_owa` along with descriptive maxima/minima fields and counts.
-- The desktop viewer also renders these indices as overlays (Importance index, Sensitivity index, and OWA index).
+- The primary geocode table is `output/geoparquet/tbl_flat.parquet`. It includes the three normalised indices (`index_importance`, `index_sensitivity`, `index_owa`) and the four per-cell indicators (`importance_max`, `sensitivity_max`, `asset_groups_total`, `assets_overlap_total`), plus descriptive maxima/minima fields and asset-group names.
+- The desktop viewer renders all seven as map overlays, grouped under a collapsible **Layers** header. Click the **(i)** icon next to any layer name to jump to the relevant section above.
 
 ---
 [^oecd]: OECD (2008). *Handbook on Constructing Composite Indicators: Methodology and User Guide*. https://www.oecd.org/sdd/42495745.pdf
