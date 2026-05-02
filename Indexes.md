@@ -24,9 +24,9 @@ In the processing pipeline, MESA first computes raw overlap summaries per spatia
 
 For map presentation, it is important to note that an index value of **0** indicates the absence of relevant overlaps (i.e., no contributing score). Such units are **not symbolised** in the index overlays and therefore **remain blank** in map outputs.
 
-### The three MESA indices
+### The three normalised MESA indices
 
-MESA exposes three indices as primary overlays and report fields:
+MESA exposes three normalised indices as primary overlays and report fields:
 
 1. **Importance index** (`index_importance`)
 2. **Sensitivity index** (`index_sensitivity`)
@@ -35,6 +35,17 @@ MESA exposes three indices as primary overlays and report fields:
 The indices are stored in the canonical outputs (notably `output/geoparquet/tbl_flat.parquet`) and rendered into MBTiles for the viewer.
 
 <center><a href="images/index_pipeline.svg"><img src="images/index_pipeline.svg" style="max-height:340px; width:auto;"></a></center>
+
+### Four supplementary per-cell indicators
+
+In addition to the three normalised indices, MESA renders four simpler per-cell layers that summarise the overlap stack without rescaling to 0–100:
+
+1. **Sensitivity** (`sensitivity_max`) — single highest sensitivity overlap
+2. **Importance** (`importance_max`) — single highest importance class
+3. **Asset groups** (`asset_groups_total`) — diversity of overlapping groups
+4. **Asset objects** (`assets_overlap_total`) — density of overlapping objects
+
+These are the *raw* counterpart to the normalised indices and are documented in [Per-cell summary indicators](#per-cell-summary-indicators-non-normalised) below. Read raw and normalised together: the index reflects ranking, the raw layer reflects observed magnitude or count.
 
 ## Importance index (index_importance)
 
@@ -125,6 +136,102 @@ Within each geocode group, MESA then:
 - OWA index is intentionally **non-compensatory**: a small number of high-sensitivity overlaps can dominate the ranking.
 - An index value of **0** indicates the all-zero case and is not rendered in the map overlays (shown as blank).
 - The index is therefore well suited for precautionary screening, but it should be paired with contextual reporting (which assets drive the high sensitivity) before taking management decisions.
+
+## Per-cell summary indicators (non-normalised)
+
+The four indicators in this section are direct readings — maxima and counts — and are exposed both as fields in `tbl_flat.parquet` and as map overlays in the desktop viewer. They are the *raw* counterpart to the three normalised indices: useful for ground-truthing what the indices summarise, and for cases where stakeholders need an absolute reading rather than a within-group ranking.
+
+### Sensitivity (sensitivity_max)
+
+#### Conceptual meaning
+
+The single highest sensitivity *value* present in the overlap stack of a spatial unit. Recall that sensitivity per overlap is the product of importance and susceptibility (typically in $\{1, 2, 3, \ldots, 25\}$); this layer reports the worst-case overlap.
+
+It answers:
+
+> *What is the highest sensitivity present in this cell, regardless of how many other overlaps share it?*
+
+#### How it is computed
+
+For each spatial unit:
+
+1. Collect the sensitivity value of every overlapping asset.
+2. Round, clip to $\{1..25\}$, and take the maximum.
+3. Store as an integer in `tbl_flat.parquet` field `sensitivity_max`.
+
+#### Sensitivity vs Sensitivity index
+
+These layers answer different questions on the same data:
+
+| Layer                | What it shows                               | Stacking matters? | Tunable weights?                  |
+| -------------------- | ------------------------------------------- | ----------------- | --------------------------------- |
+| Sensitivity (max)    | Single highest sensitivity overlap          | No                | No                                |
+| Sensitivity index    | Group-relative weighted accumulation, 0–100 | Yes               | Yes (`index_sensitivity_weights`) |
+
+Read them together: a cell can show **Sensitivity = 25** with a low **Sensitivity index** (one extreme overlap in an otherwise sparse cell), or **Sensitivity = 6** with a high **Sensitivity index** (many mid-class overlaps stacked). The OWA index is a third lens on the same underlying data — see above.
+
+### Importance (importance_max)
+
+#### Conceptual meaning
+
+The maximum importance *class* among the overlapping assets in a spatial unit. Importance classes are typically integers in $\{1..5\}$.
+
+It answers:
+
+> *What is the highest-importance asset class present in this cell?*
+
+#### How it is computed
+
+For each spatial unit:
+
+1. Collect importance class values from every overlap.
+2. Take the maximum, clipped to $\{1..5\}$.
+3. Store as an integer in `tbl_flat.parquet` field `importance_max`.
+
+#### Importance vs Importance index
+
+| Layer              | What it shows                               | Stacking matters? | Tunable weights?                 |
+| ------------------ | ------------------------------------------- | ----------------- | -------------------------------- |
+| Importance (max)   | Single highest importance class             | No                | No                               |
+| Importance index   | Group-relative weighted accumulation, 0–100 | Yes               | Yes (`index_importance_weights`) |
+
+A cell can show **Importance = 5** with a low **Importance index** (single standout asset in a sparse cell), or **Importance = 3** with a high **Importance index** (many mid-class assets stacked).
+
+### Asset groups (asset_groups_total)
+
+#### Conceptual meaning
+
+The number of *distinct asset groups* whose footprints overlap a spatial unit. An asset group is a logical category of features (e.g. *wetlands*, *industrial sites*); multiple objects from the same group count as one.
+
+This layer is a **diversity** indicator: high values mark cells where many *kinds* of features coincide (a multi-themed hotspot), independent of how many individual objects are involved.
+
+#### How it is computed
+
+1. For each cell, collect the `ref_asset_group` of every overlapping asset object.
+2. Count distinct group references.
+3. Store in `tbl_flat.parquet` as `asset_groups_total`; the names of the groups are kept in `asset_group_names`.
+
+### Asset objects (assets_overlap_total)
+
+#### Conceptual meaning
+
+The total number of *individual asset objects* (polygons, lines, points) overlapping a spatial unit. Two objects from the same asset group both count.
+
+This layer is a **density** indicator: high values mark cells where many features are stacked, regardless of group diversity.
+
+#### How it is computed
+
+1. For each cell, count overlapping asset object identifiers.
+2. Store in `tbl_flat.parquet` as `assets_overlap_total`.
+
+#### Asset groups vs asset objects
+
+| Layer            | What it shows                              |
+| ---------------- | ------------------------------------------ |
+| Asset groups     | How many *kinds* of features coincide      |
+| Asset objects    | How many *individual features* stack       |
+
+A cell with 1 asset group but 50 asset objects reads as *“lots of one thing”*; a cell with 5 asset groups and 5 asset objects reads as *“diverse mix, but thin”*. Pair these two layers when reading the indices: the indices conflate diversity and density into a single number, while these counts preserve the distinction.
 
 ## Where to find the indices in outputs
 
