@@ -64,6 +64,8 @@ Use these tools before heavy runs.
 
 <a href="images/ui_processing_setup.png"><img src="images/ui_processing_setup.png" style="max-height:320px; width:auto;"></a>
 
+<a href="images/ui_processing_setup_indexes.png"><img src="images/ui_processing_setup_indexes.png" style="max-height:320px; width:auto;"></a>
+
 <a href="images/ui_line_manage.png"><img src="images/ui_line_manage.png" style="max-height:320px; width:auto;"></a>
 
 <a href="images/ui_analysis_setup.png"><img src="images/ui_analysis_setup.png" style="max-height:320px; width:auto;"></a>
