@@ -52,6 +52,19 @@ Report map rendering can use a cached XYZ tile downloader. The mode is configure
 - `contextily` – use contextily if installed
 - `auto` – prefer contextily, fall back to xyz
 
+### First-run cost
+
+The **first** report run on a new AOI (or after the local cache has expired) must download every basemap tile the report touches from `tile.openstreetmap.org`. With each map covering several hundred tiles across multiple zoom levels, this can add **minutes to tens of minutes** to the run depending on report scope, network speed, and OSM tile-server response time. Subsequent runs that touch the same area read from `output/tile_cache/` and complete much faster.
+
+Tiles are cached for **30 days** (`TILE_CACHE_MAX_AGE_DAYS` in `code/report_generate.py`). Older tiles are re-fetched the next time they are needed. The cache is keyed by `zoom/x/y`, so entries are reusable across atlases and reports that cover overlapping areas.
+
+Practical tips:
+
+- Run the report once on a representative AOI before a workshop or live demo so the cache is warm.
+- The cache is portable: copying `output/tile_cache/` between machines (or between projects covering the same area) skips the download phase entirely.
+- If you regenerate reports frequently and tile-server response is slow, prefer a single wide first run that covers the eventual report extent over running narrow then expanding.
+- Be respectful of the OSM tile-server [usage policy](https://operations.osmfoundation.org/policies/tiles/) — the cache is there partly for that reason.
+
 ## Common pitfalls
 
 - **QGIS opens but layers are missing**: run **Run area processing** first so `output/geoparquet/` and `output/mbtiles/` exist (see [[QGIS]]).
