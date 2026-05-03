@@ -85,7 +85,7 @@ After the first end-to-end run, every stage's output sits on disk and downstream
 2. Change the parameter you want to try (typically sensitivity or index weights in the **Parameters** helper).
 3. In the **Process** runner switch to **Advanced** and tick **only** the stages affected by your change — for sensitivity/index weight tweaks that is **Flatten + Backfill**, then **Tiles** if you want the map layers refreshed and **Analysis** if you want the comparison outputs refreshed.
 
-The full mapping from "what I changed" to "which stages I need to rerun" lives in [[Advanced#iterative-workflow-full-run-first-then-re-run-only-what-changed|Advanced → Iterative workflow]]. It covers weight changes, mosaic-tuning changes, geocode additions, asset re-imports, and tile / line / analysis adjustments.
+The full mapping from "what I changed" to "which stages I need to rerun" lives in [Advanced → Iterative workflow](Advanced#iterative-workflow-full-run-first-then-re-run-only-what-changed). It covers weight changes, mosaic-tuning changes, geocode additions, asset re-imports, and tile / line / analysis adjustments.
 
 ## Reviewing results
 

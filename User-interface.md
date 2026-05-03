@@ -82,7 +82,7 @@ Use **Process** to run heavy computation and refresh outputs.
   2. **Tiles processing**
   3. **Lines processing**
   4. **Analysis processing**
-- Each materially-costly stage has its own checkbox in the run grid, so any one of them can be re-run without forcing the others to repeat. The intended workflow is to run the full pipeline once and then switch to **Advanced** for selective re-runs after parameter changes — see [[Advanced#iterative-workflow-full-run-first-then-re-run-only-what-changed|Advanced → Iterative workflow]] for the per-stage cookbook.
+- Each materially-costly stage has its own checkbox in the run grid, so any one of them can be re-run without forcing the others to repeat. The intended workflow is to run the full pipeline once and then switch to **Advanced** for selective re-runs after parameter changes — see [Advanced → Iterative workflow](Advanced#iterative-workflow-full-run-first-then-re-run-only-what-changed) for the per-stage cookbook.
 - A **Normal / Advanced** toggle at the top of the runner keeps the default view simple. Switch to **Advanced** to expose per-stage selectors, the directional run-order header row, and the sliver-cleanup option.
 - Status text shows numbered stage progress and includes rerun guidance when individual stages have already completed.
 - **Progress map** is launched from inside the processing runner, not from the main Workflows tab.
