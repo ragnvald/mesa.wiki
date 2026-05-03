@@ -36,48 +36,11 @@ The runner's status text shows numbered progress per stage, so you can confirm a
 
 ### Visual: full run vs. selective re-runs
 
-The diagram below puts the seven pipeline stages along a shared timeline (Prep → Analysis). Each section is a scenario; the bars show which stages actually run in that scenario. Stages that don't appear in a section are skipped because they would only redo work the parameter change didn't invalidate. Bar lengths roughly reflect typical relative cost, not absolute time.
+The diagram below puts the seven pipeline stages along a shared timeline (Prep → Analysis). Each row is a scenario; the bars show which stages actually run in that scenario. Stages that don't appear in a row are skipped because they would only redo work the parameter change didn't invalidate. Bar lengths roughly reflect typical relative cost, not absolute time.
 
-```mermaid
-gantt
-    title MESA pipeline — full run vs. selective re-runs
-    dateFormat  YYYY-MM-DD
-    axisFormat  %d
+<a href="images/efficient_workflow.png"><img src="images/efficient_workflow.png" style="max-width:100%; height:auto;"></a>
 
-    section 1. Full first run
-    Prep         :2026-01-01, 1d
-    Intersect    :2026-01-02, 6d
-    Flatten      :2026-01-08, 2d
-    Backfill     :2026-01-10, 2d
-    Tiles        :2026-01-12, 2d
-    Lines        :2026-01-14, 1d
-    Analysis     :2026-01-15, 1d
-
-    section 2. Tweak sensitivity / index weights
-    Flatten      :2026-01-08, 2d
-    Backfill     :2026-01-10, 2d
-    Tiles        :2026-01-12, 2d
-    Analysis     :2026-01-15, 1d
-
-    section 3. Change tile zoom range
-    Tiles        :2026-01-12, 2d
-
-    section 4. Edit line buffer / segmentation
-    Lines        :2026-01-14, 1d
-
-    section 5. Edit study-area polygons
-    Analysis     :2026-01-15, 1d
-
-    section 6. Add new H3 resolution / re-import assets
-    Intersect    :2026-01-02, 6d
-    Flatten      :2026-01-08, 2d
-    Backfill     :2026-01-10, 2d
-    Tiles        :2026-01-12, 2d
-    Lines        :2026-01-14, 1d
-    Analysis     :2026-01-15, 1d
-```
-
-> The X axis labels are symbolic (day of month, with no real meaning); only the relative position and length of each bar matters. Stage 6 (asset re-import / new geocode resolution) is the most expensive iteration after Stage 1 because it invalidates `tbl_stacked` and forces Intersect to rerun. Stages 3, 4, and 5 are the cheapest iterations because they touch a single, downstream table.
+> Stage 6 (asset re-import / new geocode resolution) is the most expensive iteration after Stage 1 because it invalidates `tbl_stacked` and forces Intersect to rerun. Stages 3, 4, and 5 are the cheapest iterations because they touch a single, downstream table.
 
 ### Cookbook: what changed → which stage to re-run
 
