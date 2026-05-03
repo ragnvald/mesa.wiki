@@ -2,6 +2,110 @@ In this chapter we cover a few advanced themes for power users.
 
 For developer and IT details (scripts, executables, and running from source), see [[Technical]].
 
+## Iterative workflow: full run first, then re-run only what changed
+
+The processing pipeline is a chain of stages, each reading the previous stage's parquet output from disk and writing its own. That on-disk hand-off is what makes selective re-runs possible — once a stage has finished, you can change parameters that only affect a downstream stage and rerun **just that stage** without redoing the heavy work upstream.
+
+The intended workflow is therefore:
+
+1. **First time:** run the entire pipeline end-to-end so every stage has a valid output.
+2. **Iterate:** change the parameter you want to explore, then in the **Process** runner switch to **Advanced**, untick everything except the affected stage and the ones downstream from it, and rerun.
+
+### What each stage reads and writes
+
+| Stage | Reads | Writes | Re-run cost |
+| --- | --- | --- | --- |
+| **Prep** | input parquet metadata, asset/geocode counts | workspace status files | seconds |
+| **Intersect** | `tbl_asset_object`, `tbl_geocode_object` | `tbl_stacked/` (partitioned dataset) | minutes to hours; the heaviest stage |
+| **Flatten** | `tbl_stacked`, sensitivity / index weights from `config.ini` | `tbl_flat.parquet` | seconds to minutes; scales with `tbl_stacked` size |
+| **Backfill** | `tbl_flat`, `tbl_stacked` | per-cell `area_m2` enriched into `tbl_stacked` | minutes; mostly pandas merges |
+| **Tiles** | `tbl_flat` | `output/mbtiles/*.mbtiles` | minutes; depends on zoom range and bounding box |
+| **Lines** | line inputs, `tbl_flat` | `tbl_lines_buffered`, `tbl_segments`, `tbl_segment_flat` | seconds to minutes; small datasets only |
+| **Analysis** | `tbl_flat`, `tbl_stacked`, analysis polygons | `tbl_analysis_*` outputs and JSON summaries | seconds per study area |
+
+A stage's checkbox is greyed out when its required input is missing on disk. That is the safety net — the runner refuses to run Tiles without `tbl_flat`, refuses to run Backfill without `tbl_stacked`, and so on.
+
+### Where the per-stage checkboxes live
+
+In the **Process (step 3) → Process** runner, the toggle at the top right switches between **Normal** and **Advanced**. Normal runs everything that has valid inputs. Advanced exposes a per-stage grid: tick exactly the stages you want this run to touch.
+
+Left column (Data sub-stages): **Prep**, **Intersect**, **Flatten**, **Backfill**, **Tiles**.
+Right column (post-data stages): **Lines**, **Analysis**.
+
+The runner's status text shows numbered progress per stage, so you can confirm afterwards that only the stages you ticked actually ran.
+
+### Visual: full run vs. selective re-runs
+
+The diagram below puts the seven pipeline stages along a shared timeline (Prep → Analysis). Each section is a scenario; the bars show which stages actually run in that scenario. Stages that don't appear in a section are skipped because they would only redo work the parameter change didn't invalidate. Bar lengths roughly reflect typical relative cost, not absolute time.
+
+```mermaid
+gantt
+    title MESA pipeline — full run vs. selective re-runs
+    dateFormat  YYYY-MM-DD
+    axisFormat  %d
+
+    section 1. Full first run
+    Prep         :2026-01-01, 1d
+    Intersect    :2026-01-02, 6d
+    Flatten      :2026-01-08, 2d
+    Backfill     :2026-01-10, 2d
+    Tiles        :2026-01-12, 2d
+    Lines        :2026-01-14, 1d
+    Analysis     :2026-01-15, 1d
+
+    section 2. Tweak sensitivity / index weights
+    Flatten      :2026-01-08, 2d
+    Backfill     :2026-01-10, 2d
+    Tiles        :2026-01-12, 2d
+    Analysis     :2026-01-15, 1d
+
+    section 3. Change tile zoom range
+    Tiles        :2026-01-12, 2d
+
+    section 4. Edit line buffer / segmentation
+    Lines        :2026-01-14, 1d
+
+    section 5. Edit study-area polygons
+    Analysis     :2026-01-15, 1d
+
+    section 6. Add new H3 resolution / re-import assets
+    Intersect    :2026-01-02, 6d
+    Flatten      :2026-01-08, 2d
+    Backfill     :2026-01-10, 2d
+    Tiles        :2026-01-12, 2d
+    Lines        :2026-01-14, 1d
+    Analysis     :2026-01-15, 1d
+```
+
+> The X axis labels are symbolic (day of month, with no real meaning); only the relative position and length of each bar matters. Stage 6 (asset re-import / new geocode resolution) is the most expensive iteration after Stage 1 because it invalidates `tbl_stacked` and forces Intersect to rerun. Stages 3, 4, and 5 are the cheapest iterations because they touch a single, downstream table.
+
+### Cookbook: what changed → which stage to re-run
+
+The first column lists the parameter or input you changed; the second lists the **minimum** stage set you need to tick in Advanced mode. "Plus downstream" means anything to the right of that stage in the table above which produces an output you still want refreshed (Tiles map, Analysis report, etc.).
+
+| If you changed… | Re-run from… | Notes |
+| --- | --- | --- |
+| Sensitivity weights, importance weights, index weights (Parameters helper) | **Flatten + Backfill** (plus Tiles / Analysis) | Intersect output is unchanged; only `tbl_flat` recomputes. This is the cheapest meaningful iteration loop. |
+| Sliver cleanup toggle (`flatten_sliver_min_area_m2`, the runner checkbox) | **Flatten + Backfill** (plus Tiles / Analysis) | Sliver removal is part of flatten. |
+| `tiles_minzoom` / `tiles_maxzoom` | **Tiles** only | `tbl_flat` is unchanged; only MBTiles regenerate. |
+| Line buffer / segmentation parameters, line geometry edits | **Lines** only | Line outputs are independent of the geocode pipeline. |
+| Analysis polygons / study-area definitions | **Analysis** only | Reads existing `tbl_flat` and `tbl_stacked`. |
+| `cell_size`, `chunk_size`, `geocode_soft_limit`, `asset_soft_limit` | **Intersect + Flatten + Backfill** (plus downstream) | These shape `tbl_stacked` itself. |
+| Added a new H3 resolution or a new custom geocode group | **Intersect + Flatten + Backfill** (plus downstream) | New geocode IDs appear in `tbl_stacked`, so flatten and everything after must rerun. |
+| Re-imported assets (Workflows → Prepare data → Assets) | **Intersect + Flatten + Backfill** (plus downstream) | New asset rows in `tbl_asset_object` invalidate the existing intersection. |
+| Re-imported or regenerated geocodes | **Intersect + Flatten + Backfill** (plus downstream) | Same reason — `tbl_geocode_object` changed. |
+| `mosaic_coverage_union_batch`, `mosaic_line_union_max_partials`, `mosaic_coverage_union` | Re-publish `basic_mosaic` from **Geocodes**, then **Intersect + Flatten + Backfill** (plus downstream) | These tune the mosaic build. The mosaic is a geocode group, so changes propagate from intersect onwards. |
+| Worker counts (`max_workers`, `flatten_*_workers`, `tiles_max_workers`, `backfill_max_workers`) | Whatever stage is next | These don't change *outputs*, only *how the next run executes*. Override what you need, rerun the affected stage. |
+| `report_basemap_mode`, report-level layout / styling | Re-run **Report engine** (Workflows → Results) | Reports read existing parquet/MBTiles. Processing stages do not need to rerun. |
+
+### Practical tips
+
+- Read the **`[auto-tune]`** block at the top of every run log to verify the runner picked the worker counts you expected. If you've just set `flatten_max_workers = 4` in `config.ini` but the log shows `flatten_max_workers = 1`, auto-tune was constrained by available RAM — close other apps or raise `mem_target_frac` and rerun.
+- The pre-flight at the start of Flatten checks both system-wide RAM use and a dataset-aware peak estimate (see [Memory safety nets](#memory-safety-nets) below). It will let small datasets through on busy desktops; if it ever blocks you incorrectly, the abort message names the two operator knobs to relax.
+- Use **Manage data → Create backup** before exploratory parameter sweeps. Reverting is one click; figuring out what changed three iterations later is not.
+- The **Status** tab shows row counts for `tbl_stacked` and `tbl_flat`. If you tick "Flatten only" and rerun, watch the `tbl_flat` row count change; `tbl_stacked` should stay the same.
+- For pure parameter sweeps (sensitivity / index weights only), tick just **Flatten + Backfill**. Tiles and Analysis can wait until you've settled on a parameter set worth rendering.
+
 ## Workspace location overrides (`MESA_BASE_DIR`)
 
 By default, MESA assumes the workspace folders (`input/`, `output/`, `qgis/`, `config.ini`) live next to `mesa.py` (source) or next to `mesa.exe` (packaged).
