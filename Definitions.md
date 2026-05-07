@@ -27,7 +27,14 @@ Because MESA processes each asset dataset separately, overlapping geometries are
 Technical details about scripts/executables are documented in [[Technical]].
 
 ## Geocodes
-In MESA, **geocodes** are polygon layers used as the common reference units for aggregating results (indices, counts, summaries). A good geocode makes outputs comparable across runs and easier to communicate in maps, dashboards, and reports.
+In MESA, **geocodes** — also called **analytical units** — are the polygon layers MESA uses as the common reference units for aggregating results (indices, counts, summaries). A good geocode makes outputs comparable across runs and easier to communicate in maps, dashboards, and reports.
+
+When you open the **Geocodes** popup, the **Strategy** tab is where you decide which kinds of analytical units this project will use:
+
+* **Build basic_mosaic** — recommended when you want results to follow asset boundaries (most precise area totals).
+* **Skip basic_mosaic** — use only H3 hex grids and any polygon sets you import. Faster setup, but per-class area totals become approximations because the geocode cells do not follow asset boundaries.
+
+You can change the strategy later and re-run; the choice only controls whether the basic_mosaic build runs.
 
 ### The built-in geocode: `basic_mosaic`
 `basic_mosaic` is itself a geocode produced from the asset geometry: it is a non-overlapping polygon mosaic created from the combined footprint of all imported asset objects. Each polygon represents an area where one or more assets are present (including overlaps), so areas with no assets are not part of the mosaic. Because it is always available and reflects where assets actually occur, it is the default basis used by the report engine and for quick QA.
