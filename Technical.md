@@ -3,7 +3,7 @@
 > This page is for developers, GIS administrators, and IT support.
 > If you only want to run MESA and produce results, use [[Quickstart]] and [[User-interface]] instead.
 
-MESA 5.0 is the current release line. The method continues to evolve, and the implementation is still being refined around that method.
+MESA 5.1 is the current release line. The method continues to evolve, and the implementation is still being refined around that method.
 
 ## System requirements (minimum)
 
@@ -185,13 +185,21 @@ The process runner can execute:
 - lines processing
 - analysis processing
 
-Memory-safety layers running alongside the pools include a per-pool RAM panic watchdog, a process-lifetime sentinel, a flatten pre-flight RAM/swap check, and a three-phase flatten split (huge / large / small) so that memory-skewed partitions do not constrain the rest of the run.
+Memory-safety layers running alongside the pools include a two-tier per-pool RAM watchdog (soft throttle → drain and restart with half the workers; hard panic → terminate and abort), a process-lifetime sentinel, a flatten pre-flight RAM/swap check, and a three-phase flatten split (huge / large / small) so that memory-skewed partitions do not constrain the rest of the run.
+
+Concurrency and resumption guarantees added in MESA 5.1:
+
+- **Single-instance pipeline lock** — a per-project `output/.pipeline.lock` (PID + timestamp) is taken at run start. A second run on the same project is refused with an "already in progress" message; stale locks left by a hard crash are reclaimed via `os.kill(pid, 0)`. Different projects (different workspace folders) can still run in parallel.
+- **Mid-stage cancel** — a watchdog polls the cancel flag every 500 ms and terminates the active subprocess (`terminate()` then `kill()` after a 2 s grace). Inter-stage gates raise `ProcessingCancelled` between stages so follow-on stages do not start after a cancel. The terminal state is a distinct **RUN CANCELLED** marker, not a hung "Cancelling…".
+- **Self-calibrating progress weights** — the run's progress allocation across Data / Tiles / Lines / Analysis is read from `output/geoparquet/tbl_stage_runtime.parquet` (mean of the last five clean completions per stage, errored/cancelled rows filtered). First-run defaults are used until the table has data.
 
 Core outputs are written under:
 
 - `output/geoparquet/`
 - `output/mbtiles/`
 - `output/reports/`
+
+All pipeline `to_parquet` sites use `compression="zstd", compression_level=3` from MESA 5.1 onward (previously SNAPPY). The read path is unchanged — `pyarrow` decodes both transparently — so a partially-mixed dataset during the transition reads fine. Existing partitions stay SNAPPY until the next `prep+intersect` rewrites them. On large `tbl_stacked` partitions the on-disk size drops by roughly 2×.
 
 ## Outputs
 
@@ -273,10 +281,11 @@ Common processing knobs include:
 
 Memory-safety thresholds (rarely changed):
 
-- `mem_panic_percent` / `mem_panic_grace_secs` — per-pool RAM panic watchdog
-- `mem_lifetime_panic_percent` / `mem_lifetime_panic_grace_secs` — process-lifetime backstop
-- `flatten_preflight_max_vm_percent` / `flatten_preflight_max_swap_gb` — pre-flight refusal thresholds
-- `flatten_sliver_min_area_m2` — minimum cell area kept in `tbl_flat`
+- `mem_soft_throttle_percent` / `mem_soft_throttle_grace_secs` — soft tier added in MESA 5.1; on trip, the active pool is drained and restarted with half the workers. Set the percent to `0` to disable. Defaults `65` / `5`.
+- `mem_panic_percent` / `mem_panic_grace_secs` — per-pool RAM panic watchdog (hard tier; on trip, the pool is terminated and the run aborts). Defaults `85` / `10`.
+- `mem_lifetime_panic_percent` / `mem_lifetime_panic_grace_secs` — process-lifetime backstop covering parent-side work between pools.
+- `flatten_preflight_max_vm_percent` / `flatten_preflight_max_swap_gb` — pre-flight refusal thresholds.
+- `flatten_sliver_min_area_m2` — minimum cell area kept in `tbl_flat`.
 
 Mosaic-stage knobs (basic_mosaic boundary extraction):
 

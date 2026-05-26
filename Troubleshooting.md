@@ -97,6 +97,39 @@ The flatten stage refuses to start if the host already looks too memory-pressure
 - Once the host is calmer, rerun `Process` (or use `--no-prep --no-intersect` from the command line to skip the rebuild and re-enter directly at flatten).
 - If pre-flight keeps tripping on a host that has plenty of free RAM, raise `flatten_preflight_max_vm_percent` and/or `flatten_preflight_max_swap_gb` in `config.ini`.
 
+## Run slows down mid-stage with a "soft throttle" log line
+
+The MESA 5.1 memory watchdog has two tiers. When RAM use crosses the soft threshold (default `mem_soft_throttle_percent = 65`) for the grace period (default `mem_soft_throttle_grace_secs = 5`), the active pool is drained and restarted with **half the workers**. The run continues, just slower. A log line names the pool that was throttled and the new worker count.
+
+**This is the watchdog working as intended** — it usually means the dataset is larger than auto-tune expected and the pipeline is auto-correcting. No operator action is required.
+
+If you want to avoid the throttle entirely on a host with plenty of free RAM:
+
+- Raise `mem_soft_throttle_percent` (or set it to `0` to disable the soft tier, leaving only the hard panic at `mem_panic_percent = 85`).
+- Or override `flatten_max_workers` / `flatten_small_max_workers` to a lower number in `config.ini` so the run starts from a sustainable parallelism instead of being throttled down.
+
+If pressure keeps climbing past `mem_panic_percent` for `mem_panic_grace_secs`, the pool is terminated and the run aborts cleanly. See [Advanced → Memory safety nets](Advanced#memory-safety-nets) for the full ladder.
+
+## "Another run is already in progress" when starting processing
+
+Each project holds an exclusive `output/.pipeline.lock` for the duration of a processing run. If you try to start a second run on the same project while the first is active, the runner refuses and tells you which PID currently owns the lock.
+
+**What to do:**
+
+- If the other run is genuinely active, wait for it to finish or cancel it from its runner window.
+- If MESA crashed hard last time and left a stale lock, the runner will reclaim it automatically (it checks whether the recorded PID is still alive). If you see the message but Task Manager shows no MESA process, restart the launcher — the next run will see a stale lock and clear it.
+- Different MESA projects (different workspace folders) can still run in parallel on the same host; the lock is per-project, not per-host.
+
+## Backup or restore looks frozen at 100 %
+
+In MESA 5.1 the backup/restore worker runs on a daemon thread and reports per-file progress through an **archive progress** dialog. The window's close button is intentionally disabled while the worker is running so the dialog cannot be dismissed mid-archive. When the zip finishes, the button at the bottom flips from "Exporting…" / "Importing…" to a primary-styled **OK** — that is when the dialog can be closed.
+
+If the dialog seems stuck:
+
+- Confirm the worker is actually still busy — large `output/mbtiles/` folders take a while to zip. Open Task Manager and look for high disk I/O from the MESA process.
+- For very large archives, try **Manage data → Create backup → Options** and turn **Include MBTiles** off (a parameter-and-input archive is much faster) or switch the codec to **LZMA** for smaller files at the cost of CPU time.
+- If the worker has truly died (process gone, no disk I/O), close the dialog — the dialog allows close once it detects the worker thread has exited, even without a final signal.
+
 ## "Reducing coverage" looks stuck for a long time
 
 Basic_mosaic's coverage-reduction stage runs single-threaded GEOS unions. On larger projects this can take hours, and the heartbeat goes silent during a single very-large union call (no progress logged inside one call).

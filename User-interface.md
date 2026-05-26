@@ -4,13 +4,14 @@ The MESA 5 desktop launcher opens on **Workflows** and organizes the project int
 
 > **Screenshots are being refreshed.** The captions describe the current build; some images may temporarily show the previous tab layout while new captures are produced.
 
-The launcher has five tabs:
+The launcher has six tabs (Welcome was added in MESA 5.1):
 
+- **Welcome** - project name and short description form; first thing a fresh checkout sees
 - **Workflows** - launch the per-phase tools
 - **Status** - read project counters, recent activity, and headline metrics
 - **Manage data** - back up, restore, clear output, publish to GeoNode
 - **Config** - edit `config.ini` directly; also opens the **Tune processing** popup
-- **About** - build information and system profile
+- **About** - build information, system profile, and the **Credits…** dialog
 
 <a href="images/ui_workflows.png"><img src="images/ui_workflows.png" style="max-height:380px; width:auto;"></a>
 
@@ -32,9 +33,18 @@ This screenshot shows the **Config** tab.
 
 This screenshot shows the **About** tab.
 
+## Welcome tab
+
+The launcher opens on **Welcome** the first time you start MESA against a fresh workspace. It contains two things:
+
+- a short paragraph explaining what MESA does and that all processing is local
+- a **This project** form with a **Project name** and an **About this project** text area
+
+Saving writes the values into `output/geoparquet/tbl_project_info.parquet` (created automatically) alongside a `last saved` timestamp, and reveals a **Continue to Workflows →** button so the form does not need to be visited again. The same parquet also stores asset-import provenance (path / UTC / layer count), which the **Assets** helper reads and writes; the Welcome save merges existing fields rather than clobbering them.
+
 ## Workflows tab
 
-The launcher opens on **Workflows**. Buttons are grouped by project phase.
+The launcher opens on **Workflows** in subsequent sessions. Buttons are grouped by project phase.
 
 ### Prepare data (step 1)
 
@@ -42,7 +52,7 @@ Use these actions when source data has changed or must be created.
 
 <a href="images/overview_prepare_data.png"><img src="images/overview_prepare_data.png" style="max-height:340px; width:auto;"></a>
 
-- **Assets** - import area assets from `input/asset/` and maintain asset-group metadata. The Import tab has two convenience options on by default: **Dissolve adjacent polygons** (merges touching polygons that share identical attributes, removing source-grid moiré) and automatic buffering of point and line inputs using `default_point_buffer_m` / `default_line_buffer_m` so zero-area features still contribute to processing.
+- **Assets** - import area assets from `input/asset/` and maintain asset-group metadata. The Import tab has two convenience options on by default: **Dissolve adjacent polygons** (merges touching polygons that share identical attributes, removing source-grid moiré) and automatic buffering of point and line inputs using `default_point_buffer_m` / `default_line_buffer_m` so zero-area features still contribute to processing. The **Edit** tab shows a provenance line above the form (`Imported from: <path> · <utc> · N layer(s)`) so it is always clear which `input/asset/` folder the current parameter rows came from after multiple re-imports.
 - **Geocodes** - import geocode layers or generate supported grids used by analysis and reporting.
 - **Atlas** - import or create atlas polygons and maintain atlas page metadata. The helper now surfaces existing atlas state on open, asks before overwriting, and includes a **Delete** action for the current atlas.
 
@@ -87,6 +97,10 @@ Use **Process** to run heavy computation and refresh outputs.
 - Status text shows numbered stage progress and includes rerun guidance when individual stages have already completed.
 - **Progress map** is launched from inside the processing runner, not from the main Workflows tab.
 - Worker counts for each stage are decided at runtime by the auto-tune step (see the `[auto-tune]` block at the top of the run log) unless you have set explicit values in `config.ini`.
+- **Cancel** stops the run mid-stage. A watchdog terminates the active subprocess within ~2 seconds, the inter-stage gates prevent follow-on stages from starting, and the runner finishes on a distinct **RUN CANCELLED** marker rather than sitting at "Cancelling…".
+- **Single-instance lock.** Each project holds an exclusive `output/.pipeline.lock` while a run is active. Trying to start a second run on the same project produces a clear "another run is already in progress" message instead of two pipelines silently interleaving in `log.txt`. Different MESA projects can still run in parallel on the same host. Stale locks left by a hard crash are reclaimed automatically.
+- **Tiles cleanup when unchecked.** Un-ticking **Tiles** for a re-run deletes existing `.mbtiles` at run start so they cannot silently misalign with the new processing results; the checkbox label surfaces this so the deletion is not a surprise.
+- **Self-calibrating progress weights.** The bar's allocation between Data / Tiles / Lines / Analysis is the moving mean of the last five clean completions per stage, stored in `output/geoparquet/tbl_stage_runtime.parquet`. Cancelled and errored runs are filtered out; first-run defaults are still reasonable.
 
 <a href="images/ui_processing_pipeline_run.png"><img src="images/ui_processing_pipeline_run.png" style="max-height:320px; width:auto;"></a>
 
@@ -127,8 +141,9 @@ Use **Manage data** for project-state operations and external publication.
 <a href="images/ui_manage.png"><img src="images/ui_manage.png" style="max-height:340px; width:auto;"></a>
 
 - **Backup and restore**
-  - **Create backup** saves `input/`, `output/`, and `config.ini` into one ZIP archive. The save dialog suggests a timestamped filename but lets you change folder and filename before writing.
+  - **Create backup** saves `input/`, `output/`, and `config.ini` into one ZIP archive. The save dialog suggests a timestamped filename but lets you change folder and filename before writing. A small **options** dialog appears before the zip starts and lets you decide whether to include MBTiles (on by default) and whether to use **DEFLATE** (the default, openable by Windows Explorer Extract) or **LZMA** (~30–40 % smaller archives, but Windows Explorer cannot open them — most other tools can; a hint warns you).
   - **Restore backup** replaces the current project state with a selected backup ZIP.
+  - Both run on a daemon worker thread so the launcher stays responsive while the archive grows. A dedicated **archive progress** dialog shows per-file progress, blocks close while the zip is in flight (so you cannot dismiss it mid-archive), and flips to an enabled **OK** button only after the worker finishes.
 - **Clear generated data**
   - **Clear output** removes everything in `output/` while keeping source inputs and configuration intact.
 - **Publish to GeoNode**
@@ -160,10 +175,12 @@ The comparison table shows current values, advised values, and whether a change 
 
 ## About tab
 
-The launcher itself simply reads **MESA 5**. The **About** tab is where the full build picture lives:
+The launcher window title reads the active version from `config.ini` (e.g. `5.1`); when running from a packaged build the launcher banner adds the build timestamp (`5.1 Build 2026-XX-XX HH:MM`). The **About** tab is where the full picture lives:
 
-- **Build context** - for packaged distributions this includes the build timestamp and related metadata; when running from source the launcher additionally appends a short Git SHA (`MESA 5 (dev abcdef0)`) so it is obvious which checkout is in use.
-- **Your system** - a system profile populated from `output/geoparquet/tbl_system_capabilities.parquet` or live-collected on first launch. The platform line uses friendly names — Windows 11 hosts read as "Windows 11 build NNNNN" rather than the kernel-level "Windows-10".
+- **About MESA** - version line plus a short description of what the system does.
+- **How it works** - the four-phase workflow at a glance (Prepare → Configure → Process → Review).
+- **Resources** - link to the online documentation, the lead developer's profile, and a **Credits…** button that opens a modal dialog acknowledging the open-source libraries MESA leans on most directly (PySide6, GDAL, GEOS, PROJ, geopandas, shapely, pyproj, numpy, pandas, pyarrow, matplotlib, Pillow, pywebview, Leaflet, contextily, python-docx, h3, psutil, requests, OpenStreetMap, and others). The dialog is a scrollable three-column table — Library / Purpose in MESA / License.
+- **Your system** - a live host profile (OS, platform, CPU, cores, RAM, GPU + driver + VRAM, disk, Python, MESA version). The platform line uses friendly names — Windows 11 hosts read as "Windows 11" rather than the kernel-level "Windows-10". The MESA line always reflects the running config (was previously read from a one-time snapshot and could lag the running build). GPU VRAM is read from the GPU class registry's 64-bit `qwMemorySize` instead of the 32-bit `Win32_VideoController.AdapterRAM` field, so cards with ≥ 4 GB VRAM no longer show as a truncated or doubled-up "4.0 GB". A copy of the latest profile is also kept under `output/geoparquet/tbl_system_capabilities.parquet` for audit.
 
 <a href="images/ui_about.png"><img src="images/ui_about.png" style="max-height:340px; width:auto;"></a>
 

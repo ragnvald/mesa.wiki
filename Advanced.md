@@ -93,13 +93,18 @@ If processing becomes unstable on a machine with limited RAM, start by lowering 
 
 ## Memory safety nets
 
-The processing pipeline runs three layers of memory protection by default:
+The processing pipeline runs four layers of memory protection by default:
 
 - **Pre-flight check** before flatten — if host RAM use is already above `flatten_preflight_max_vm_percent` or pagefile/swap is above `flatten_preflight_max_swap_gb`, the stage refuses to start and writes a clear abort message instead of swap-storming.
-- **Per-pool panic watchdog** (`mem_panic_percent` / `mem_panic_grace_secs`) — if RAM use crosses the threshold and stays there past the grace period, the active multiprocessing pool is terminated cleanly with an actionable error.
-- **Process-lifetime sentinel** (`mem_lifetime_panic_percent` / `mem_lifetime_panic_grace_secs`) — last-resort backstop covering parent-side work between pools; on trip, the entire run is killed.
+- **Per-pool soft throttle** (`mem_soft_throttle_percent` / `mem_soft_throttle_grace_secs`, added in MESA 5.1) — if RAM use crosses the soft threshold for the grace period, the active multiprocessing pool is drained and restarted with **half the workers**. The run continues, just slower. Set the percent to `0` to disable the soft tier.
+- **Per-pool panic watchdog** (`mem_panic_percent` / `mem_panic_grace_secs`) — last-resort tier above the throttle. If pressure keeps climbing past this threshold, the pool is terminated cleanly with an actionable error and the run aborts.
+- **Process-lifetime sentinel** (`mem_lifetime_panic_percent` / `mem_lifetime_panic_grace_secs`) — covers parent-side work between pools; on trip, the entire run is killed.
 
-These are usually fine at their defaults. Lower `mem_panic_percent` if you share the host with other heavy workloads; raise it on dedicated workstations.
+These are usually fine at their defaults (`65 / 5` soft, `85 / 10` hard, `90 / 5` lifetime). Lower the soft and panic percents if you share the host with other heavy workloads; raise them on dedicated workstations. The soft tier is wired into flatten (large and small phases) and backfill; intersect reads the threshold but only acts on the hard tier.
+
+## GeoParquet compression (ZSTD)
+
+From MESA 5.1, every `to_parquet` write in the processing pipeline uses `compression="zstd", compression_level=3` rather than the previous SNAPPY default. On large `tbl_stacked` partitions this halves on-disk size; small partitions see a more modest gain. The read path is unchanged — `pyarrow` decodes both transparently — so a partially-mixed dataset during the transition (some SNAPPY partitions from a previous run, some new ZSTD ones) reads fine. Existing SNAPPY partitions stay SNAPPY until the next `prep+intersect` rewrites them; force a full rewrite if you want a uniformly ZSTD dataset.
 
 ## Mosaic union batching
 

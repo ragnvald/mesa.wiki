@@ -1,0 +1,196 @@
+# What's new in MESA 5.1
+
+MESA 5.1 builds on the 5.0 release line. The 5.0 cycle was about **faster processing on real project data** and **a much lower crash rate on long runs**; 5.1 keeps those gains and adds a layer of operator-facing controls on top: a soft memory-throttle that recovers from overload instead of aborting, mid-stage cancel that actually fires, a single-instance pipeline lock, smaller and faster GeoParquet output, threaded backup with a proper progress dialog, asset-import provenance, and a Welcome tab so a fresh project starts with context attached. The launcher also picks up a **Credits** dialog and a tidied **About** panel.
+
+This page summarises the user-visible changes from MESA 5.0 → 5.1, then keeps the broader 5.0 release notes underneath as the baseline.
+
+---
+
+## New in 5.1
+
+### Soft memory throttle (in addition to the existing hard panic)
+
+The per-pool memory watchdog now has **two tiers**:
+
+- **Soft throttle.** When RAM use crosses the soft threshold for `mem_soft_throttle_grace_secs` seconds, the active pool is asked to drain and is restarted with **half the workers**. The run continues with reduced parallelism. This catches the common case where `auto_tune` picked too many workers for an unusually large dataset.
+- **Hard panic.** Unchanged in spirit — if pressure keeps building past `mem_panic_percent` for `mem_panic_grace_secs`, the pool is terminated and the run aborts cleanly. This is the last line of defence before swap-death.
+
+Defaults are `mem_soft_throttle_percent = 65` / `mem_soft_throttle_grace_secs = 5` and `mem_panic_percent = 85` / `mem_panic_grace_secs = 10`. Set `mem_soft_throttle_percent = 0` to disable the soft tier. Soft throttle is wired into flatten (both large and small phases) and backfill; intersect reads the threshold but only acts on the hard tier.
+
+### Cancel actually fires mid-stage
+
+The **Cancel** button on the processing runner now interrupts a running stage rather than waiting for the stage to finish.
+
+- A daemon watchdog polls the cancel flag every 500 ms and terminates the subprocess on flip (with a 2 s grace before `kill`).
+- Inter-stage gates raise `ProcessingCancelled` between every stage, so follow-on stages do not start after a cancel.
+- The terminal state is now a distinct **RUN CANCELLED** marker line and progress reset, instead of "Cancelling…" sitting forever.
+- Misleading "ERROR" lines that used to appear for the cancel propagation are gone.
+
+### Single-instance pipeline lock
+
+Each project now holds an exclusive `output/.pipeline.lock` (PID + timestamp) for the duration of a processing run. Trying to start a second run on the same project while the first is active produces a clear "another run is already in progress" message instead of two pipelines silently interleaving in `log.txt` (which previously made it look as if tile activity continued past `ALL SELECTED PROCESSING COMPLETED`). Stale locks left by a hard crash are reclaimed automatically. The lock is per-project, so different MESA projects can still run in parallel on the same host.
+
+### Self-calibrating progress weights
+
+The progress-bar allocation between Data / Tiles / Lines / Analysis is now learned from `output/geoparquet/tbl_stage_runtime.parquet` — the moving mean of the last five clean completions per stage. Cancelled and errored runs are filtered out. On real datasets, Tiles is typically the heaviest stage; the previous static weights misranked it as the lightest. First-run defaults are still reasonable; the bar self-corrects after a couple of completed runs.
+
+### ZSTD-3 GeoParquet writes
+
+All processing-pipeline `to_parquet` sites now write `compression="zstd", compression_level=3` instead of the previous SNAPPY default. On large `tbl_stacked` partitions the on-disk size drops by roughly 2× (smaller savings on small partitions). The read path is unchanged — `pyarrow` decodes both formats transparently — so a partially-mixed dataset during the transition reads fine. Existing partitions stay SNAPPY until the next `prep+intersect` rewrites them.
+
+### Threaded backup with a proper progress dialog
+
+**Manage data → Create backup / Restore backup** now run the zip on a daemon worker thread instead of the GUI thread. The previous behaviour blocked the launcher (and froze Explorer / Finder previews of the growing zip). The new archive progress dialog:
+
+- Shows per-file progress as the archive grows.
+- Disables its close button during the zip so the operator cannot dismiss the dialog mid-archive.
+- Flips its button from "Exporting…" / "Importing…" to a primary-styled "OK" when the work finishes; only then can the dialog be closed.
+
+A backup **options** dialog now lets you choose:
+
+- **Include MBTiles** (on by default). Turn off if you only need a parameter-and-input archive and have lots of regenerated tiles you do not want to copy.
+- **DEFLATE** (the default — compatible with Windows Explorer Extract) or **LZMA** (~30–40 % smaller archives; Windows Explorer cannot open these, but 7-Zip and most other tools can — a hint in the dialog warns you).
+
+### Tiles cleanup when unchecked
+
+When you uncheck **Tiles** in the runner and re-run, the existing `.mbtiles` are deleted at run start so they cannot silently misalign with the new processing results. A warning label on the unchecked checkbox surfaces the deletion so it is not a surprise.
+
+### Asset-import provenance
+
+Asset import now records `last_parameter_import_path`, `last_parameter_import_utc`, and `last_parameter_import_groups` to the per-project `output/geoparquet/tbl_project_info.parquet`. The Edit-assets view in the **Assets** helper shows the provenance line above the form (`Imported from: <path> · <utc> · N layer(s)`), so when editing parameter rows you can tell which `input/asset/` folder they came from after multiple re-imports.
+
+### Welcome tab
+
+A new **Welcome** tab opens as the launcher's first screen. It explains in two sentences what MESA does, that all processing is local, and provides a `Project name` and `About this project` form that writes to `tbl_project_info.parquet`. Once saved, a `Continue to Workflows →` button moves you on. Field values survive across sessions and are merged with the asset-import provenance row rather than clobbering it.
+
+### Credits dialog (About tab)
+
+The **About** tab's **Resources** panel now has a **Credits…** button that opens a modal dialog listing the open-source libraries MESA leans on most directly — for spatial data handling, interactive maps, reports, and the desktop UI. The dialog is a scrollable three-column table (Library / Purpose in MESA / License) with an acknowledgement paragraph at the top.
+
+### Your system: corrected GPU RAM and live MESA version
+
+Two small fixes to the **Your system** panel on About:
+
+- **GPU RAM** now reads the dedicated VRAM from the GPU class registry (`HardwareInformation.qwMemorySize`, a 64-bit value) instead of `Win32_VideoController.AdapterRAM` (a 32-bit field capped near 4 GB). On cards with ≥ 4 GB VRAM this means a single correct figure instead of a truncated or doubled-up value. Microsoft Basic Display Adapter / remote-render adapters are filtered out.
+- **MESA version** always reflects the running config, not whatever was recorded the first time the snapshot was written.
+
+### Refreshed dependency baseline
+
+5.1 ships with security-patched versions of three transitive dependencies (Mako 1.3.12, urllib3 2.7.0, idna 3.11), all patch/minor bumps with no API changes.
+
+---
+
+## 5.0 baseline (carried forward in 5.1)
+
+The 5.0 changes below are still in effect in 5.1; this section is preserved so the page is self-contained.
+
+### Substantially faster processing
+
+Pipeline work cuts avoidable temp-I/O, re-plans chunks more carefully, and tightens the flatten path. On larger projects this materially shortens processing time and reduces the feeling that runs are "stuck" in I/O-heavy phases. Exact improvement depends on dataset size, geometry complexity, disk speed, and hardware.
+
+### Far fewer crashes on long runs
+
+A 140+ GB peak-RSS swap stall on a 64 GB host showed where the previous memory budgets were too optimistic. The 5.0 work added several protection layers, all still present:
+
+- **Runtime auto-tuning of worker counts.** An `auto_tune` step at the start of every run derives values for performance-sensitive worker keys (`max_workers`, `flatten_max_workers`, `flatten_small_max_workers`, `flatten_huge_partition_mb`, `tiles_max_workers`, `backfill_max_workers`) from the live host fingerprint and the project's data fingerprint. Any non-zero value in `config.ini` is honoured exactly as set and logged as `user-set; auto-tune skipped`.
+- **Platform-aware memory budgets.** Apple Silicon hosts use a tighter budget because unified memory is shared with the GPU; Windows / Linux / Intel Mac hosts use a wider budget.
+- **Pre-flight RAM/swap check** before the flatten stage. If host RAM use is already high, or if there is large swap residue from a previous run, the stage aborts cleanly with a clear message instead of entering swap-death.
+- **Per-pool memory panic watchdog** for every multiprocessing pool (intersect / flatten-large / flatten-small / backfill). 5.1 added the soft-throttle tier on top of this; the hard tier from 5.0 is unchanged.
+- **Process-lifetime sentinel watchdog** as a last-resort backstop covering parent-side work between pools.
+- **Three-phase flatten split** — huge / large / small partitions run with progressively wider parallelism and progressively smaller per-worker memory budgets, so a few skewed partitions do not cap the rest of the run.
+- **Sliver cleanup** drops zero-area precision artifacts from `tbl_flat` after polygonisation; cutoff is configurable and can be turned off per run.
+
+A single `[auto-tune]` block at the top of each run log summarises the platform, hardware, data fingerprint, and per-key decisions, so operators can audit at a glance instead of grepping scattered log lines.
+
+### Launcher and workflow
+
+The desktop launcher now has **six tabs** (Welcome was added in 5.1):
+
+- **Welcome** — project name and "about" form (5.1)
+- **Workflows** — launch the per-phase tools
+- **Status** — project counters, recent activity, and headline metrics
+- **Manage data** — backup, restore, clear output, and **Publish to GeoNode**
+- **Config** — direct `config.ini` editor; also opens the **Tune processing** popup
+- **About** — build banner, system profile, and the new **Credits…** dialog
+
+Two former top-level tabs were extracted into popups so the launcher stays focused on day-to-day work:
+
+- **Tune processing** is a popup launched from the **Config** tab.
+- **Publish to GeoNode** is a popup launched from the **Manage data** tab.
+
+The **Workflows** tab groups actions into four phases (Prepare / Configure / Process / Results). **Lines** lives in "Configure", reflecting that lines only matter once the line analysis is enabled.
+
+### Unified processing runner with numbered stages
+
+- **Numbered stages** in both the run grid and the live status text, with rerun guidance when individual stages have already completed.
+- **Backfill** is its own pipeline stage with its own checkbox alongside Prep / Intersect / Flatten.
+- **Normal / Advanced** toggle hides per-stage selectors and the sliver-cleanup option behind a deliberate click.
+- **Directional headers** in the Advanced grid show stage order at a glance.
+- **Progress map** is launched from inside the runner window.
+- **CLI flags** (`--no-prep`, `--no-intersect`, `--no-flatten`, `--no-cleanup-slivers`) mirror the GUI controls for headless runs.
+
+### Tune processing is safer
+
+Tune processing follows an evaluate-before-commit pattern:
+
+- **Evaluate** shows current versus advised values first
+- **Commit changes** is separate
+- **Restore previous tuning** rolls back the last committed tune set
+
+It complements `auto_tune` rather than replacing it: Tune writes a persistent snapshot of advised values to `config.ini`, while `auto_tune` derives the actual worker counts at runtime from whatever is in the file plus the live RAM and CPU situation.
+
+### Smarter asset import
+
+`Assets` import has two convenience options on the Import tab, both on by default:
+
+- **Dissolve adjacent polygons** merges touching polygons that share identical attribute values, eliminating the source-grid moiré pattern produced by raster-derived layers.
+- **Buffer points and lines** at import time, using `default_point_buffer_m` and `default_line_buffer_m`, so zero-area features actually contribute to `tbl_flat` instead of being silently filtered out by polygon-only intersect logic.
+
+Per-layer progress and a final import summary make it visible exactly what was merged or buffered. 5.1 added the provenance line above the parameter editor (see [New in 5.1 → Asset-import provenance](#asset-import-provenance)).
+
+### Atlas helper surfaces existing state
+
+The atlas helper reads existing atlas state on open, asks before overwriting, and includes a **Delete** action for the current atlas. Re-running the helper does not silently replace work-in-progress.
+
+### Report engine polish
+
+The Word report engine had a layout pass in 5.0:
+
+- **Index maps** include legends.
+- **Area maps** are scaled down to leave room for explanatory text per section.
+- **Atlas tile maps** show the full atlas grid as context with the current tile highlighted.
+- **Each atlas tile heading** begins on a fresh page.
+- **Progress bar** in the report engine expands with the window.
+
+### Clearer index labels and inline documentation
+
+- The **Results map** layer toggle list collapses behind a **Layers** header, freeing screen space, and each layer carries an **(i)** info icon that opens the matching section of the [[Indexes]] wiki page.
+- Layer labels were renamed for precision: **Groups total** is now **# asset groups**, **Assets total** is now **# asset objects**, and the bare **Importance** toggle is now **Importance (max)** to mirror the popup field.
+- **Parameters → Index weights** grew an **(i)** icon for each weight frame, a **Tuning tips** callout, and an **OWA index — no tunable input** explainer. The misleading "(OWA)" subtitle on the sensitivity-weight block was dropped.
+- The [[Indexes]] wiki page documents the four supplementary per-cell indicators (`sensitivity_max`, `importance_max`, `asset_groups_total`, `assets_overlap_total`) alongside the three normalised indices.
+
+### Cleaner helper model
+
+The packaged launcher does not rely on every helper being a separate executable. Several Qt helpers are embedded and launched in-process from `mesa.exe`. Standalone tools are kept where that still makes sense, especially pywebview-based helpers and raster-tile generation.
+
+### GeoParquet-first workflow
+
+5.1 continues the 5.0 move toward canonical GeoParquet outputs:
+
+- core outputs live under `output/geoparquet/`
+- MBTiles are generated under `output/mbtiles/`
+- reports are generated under `output/reports/`
+
+5.1 makes those parquet files smaller via ZSTD (see [New in 5.1 → ZSTD-3 GeoParquet writes](#zstd-3-geoparquet-writes)).
+
+### Reporting stays Word-first
+
+The report engine continues to focus on `.docx` output. Word reports are built from the latest GeoParquet and MBTiles outputs; line reporting and atlas-aware reporting remain part of the same report workflow. QGIS is still the preferred route when you need manually composed printable map layouts.
+
+## Related pages
+
+- [[Quickstart]] — run an end-to-end workflow
+- [[User-interface]] — what each tab and workflow step does
+- [[Troubleshooting]] — soft-throttle log lines, single-instance lock messages, common issues
+- [[Advanced]] — soft/hard memory thresholds, ZSTD note, mosaic tuning
+- [[Technical]] — architecture, folders, build model, and outputs
