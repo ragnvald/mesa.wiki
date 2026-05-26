@@ -13,6 +13,10 @@ The launcher has six tabs (Welcome was added in MESA 5.1):
 - **Config** - edit `config.ini` directly; also opens the **Tune processing** popup
 - **About** - build information, system profile, and the **Credits…** dialog
 
+<a href="images/ui_welcome.png"><img src="images/ui_welcome.png" style="max-height:380px; width:auto;"></a>
+
+This screenshot shows the main desktop on the **Welcome** tab (the first tab a fresh launcher opens on).
+
 <a href="images/ui_workflows.png"><img src="images/ui_workflows.png" style="max-height:380px; width:auto;"></a>
 
 This screenshot shows the main desktop on the **Workflows** tab.
@@ -41,6 +45,8 @@ The launcher opens on **Welcome** the first time you start MESA against a fresh 
 - a **This project** form with a **Project name** and an **About this project** text area
 
 Saving writes the values into `output/geoparquet/tbl_project_info.parquet` (created automatically) alongside a `last saved` timestamp, and reveals a **Continue to Workflows →** button so the form does not need to be visited again. The same parquet also stores asset-import provenance (path / UTC / layer count), which the **Assets** helper reads and writes; the Welcome save merges existing fields rather than clobbering them.
+
+<a href="images/ui_welcome.png"><img src="images/ui_welcome.png" style="max-height:340px; width:auto;"></a>
 
 ## Workflows tab
 
