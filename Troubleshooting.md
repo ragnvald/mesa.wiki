@@ -72,8 +72,7 @@ In the packaged app, some helper tools are launched in-process and others are st
 **What to do:**
 
 - Open PowerShell in the MESA folder and run the standalone helper directly (so you can see errors):
-  - `tools\map_overview.exe`
-  - `tools\asset_map_view.exe`
+  - `tools\combined_map.exe`
   - `tools\analysis_setup.exe`
   - `tools\line_manage.exe`
   - `tools\tiles_create_raster.exe`

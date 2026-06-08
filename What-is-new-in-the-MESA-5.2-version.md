@@ -1,8 +1,52 @@
-# What's new in MESA 5.1
+# What's new in MESA 5.2
 
-MESA 5.1 builds on the 5.0 release line. The 5.0 cycle was about **faster processing on real project data** and **a much lower crash rate on long runs**; 5.1 keeps those gains and adds a layer of operator-facing controls on top: a soft memory-throttle that recovers from overload instead of aborting, mid-stage cancel that actually fires, a single-instance pipeline lock, smaller and faster GeoParquet output, threaded backup with a proper progress dialog, asset-import provenance, and a Welcome tab so a fresh project starts with context attached. The launcher also picks up a **Credits** dialog and a tidied **About** panel.
+MESA 5.2 is a **maps-and-segmentation** release. The two biggest changes are visible the moment you open the **Results** tools:
 
-This page summarises the user-visible changes from MESA 5.0 → 5.1, then keeps the broader 5.0 release notes underneath as the baseline.
+- A single, unified **Maps** window replaces the two former standalone viewers (Asset map + Results map). It carries **Overview**, **Segmentation**, and **Assets** in one tabbed window with linked zoom & pan, an opacity slider, a basemap selector, floating layer controls, and PNG export.
+- A new **Segment** stage in the processing runner builds a per-geocode-layer **segmentation** of the analysis result — an overlap-signature typology (A–E) plus optional algorithmic clusters — which the Maps window and the report engine can then show.
+
+This page summarises the user-visible changes from MESA 5.1 → 5.2, then keeps the 5.1 and 5.0 release notes underneath as the baseline.
+
+---
+
+## New in 5.2
+
+### Unified "Maps" window
+
+The **Results** step now has a single **Maps** button (was two: *Asset map* and *Results map*). It opens one window with three tabs:
+
+- **Overview** — the index / sensitivity MBTiles layers over a basemap, with a small area bar chart, as the old *Results map* had.
+- **Segmentation** — the segmentation layers produced by the new Segment stage (see below). The tab is empty until a project has a segmentation partition.
+- **Assets** — the imported asset layers. Layers load **lazily** (none selected at first) so the window opens quickly even on asset-heavy projects; AI cartography assigns sensible colours when you turn a group on.
+
+Shared controls live in the window header and a floating panel:
+
+- **Link zoom & pan** keeps all three maps framed on the same area as you navigate.
+- An **opacity** slider, a **basemap** selector, and **floating layer controls** apply to the active tab.
+- **Export PNG** saves the current map view to an image.
+
+Behind the scenes this is one pywebview app backed by a loopback tile server, shipped as a single `combined_map` helper in place of the two old viewers. The old `map_overview` / `asset_map_view` viewers and their two launcher buttons are gone.
+
+### Segmentation (new "Segment" processing stage)
+
+The data pipeline gains a fifth sub-stage, **Segment**, which builds `tbl_segmentation` from `tbl_stacked`. It runs **on by default** when data is available and produces two complementary views per geocode layer:
+
+- **Signatures** — a deterministic typology: each polygon is labelled by the *set* of MESA sensitivity codes (A–E) its overlapping assets carry, e.g. `B+C+D+E`. No tuning, fully reproducible, and cheap. This is the default.
+- **Clusters** — algorithmic segmentation (KMeans, or a spatially-contiguous agglomerative-ward variant that keeps zones geographically connected). Optional and heavier; the spatial libraries are only loaded when you ask for it.
+
+A geocode-group multi-select on the runner controls which layers are segmented (default `basic_mosaic`). Outputs are slim, geometry-free tables (`tbl_segmentation/<layer>.parquet` + a tiny `tbl_segmentation_profiles.parquet`), joined to geocode geometry only at render time. When a segmentation partition exists, the tile generator also renders `<group>_seg_signatures.mbtiles` and `<group>_seg_clusters.mbtiles`, which the Maps **Segmentation** tab shows.
+
+### Report engine: segmentation and per-method tables
+
+The Word report engine picks up the segmentation outputs:
+
+- Per-method sub-tables with a **Total area km²** column, sorted by area.
+- Report-time multi-selects for the geocode groups and segmentation levels to include.
+- Platform-aware "open output folder" after a report is generated.
+
+### Processing-runner stages renumbered
+
+With Segment added, the runner's stage list is now eight numbered stages: **1 Prep · 2 Intersect · 3 Flatten · 4 Backfill · 5 Segment · 6 Tiles · 7 Lines · 8 Analysis**. The flatten pre-flight swap check was also made dataset-aware, so it no longer falsely aborts on stale swap residue when there is ample free RAM.
 
 ---
 

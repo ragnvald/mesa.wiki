@@ -25,7 +25,7 @@ Together, the MESA method and tool support better pollution preparedness, respon
 
 ## Where to start
 
-- What's new in this version: [[What-is-new-in-the-MESA-5.1-version]]
+- What's new in this version: [[What-is-new-in-the-MESA-5.2-version]]
 - Desktop overview and helper windows: [[User-interface]]
 - New to the tool: [[Quickstart]]
 - Producing maps in QGIS: [[QGIS]]

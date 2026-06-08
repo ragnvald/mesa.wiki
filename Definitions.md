@@ -61,6 +61,16 @@ Lines in MESA are used to analyze sensitivity along linear features (rivers, roa
 <center><a href="images/segments.png"><img src="images/segments.png" style="max-height:340px; width:auto;"></a></center>
 <br><br>
 
+## Segmentation
+Segmentation groups the polygons of a geocode layer into a smaller number of **zones** that share a similar sensitivity profile, so a dense result map can be read as a handful of distinct area types instead of thousands of individual cells. It is produced by the **Segment** stage of the processing runner (it reads `tbl_stacked` and writes `output/geoparquet/tbl_segmentation/`), and the resulting zones are shown on the **Segmentation** tab of the **Maps** window and summarised in the report engine.
+
+MESA offers two segmentation methods:
+
+* **Signatures** (default) — a deterministic *typology*: each polygon is labelled by the **set** of sensitivity codes (A–E) carried by the assets overlapping it, e.g. `B+C+D+E`. It needs no tuning and is fully reproducible: the same data always yields the same zones. This is the recommended starting point and answers "which combinations of sensitivity occur, and where".
+* **Clusters** — an *algorithmic* segmentation that groups polygons by their numeric sensitivity profile using KMeans, or a spatially-contiguous agglomerative-ward variant that forces each zone to be geographically connected (Queen adjacency). Optional and heavier; useful when you want a fixed number of zones rather than a code-set typology.
+
+By default segmentation runs on the `basic_mosaic` geocode, but a multi-select on the runner lets you segment any combination of geocode layers. The output tables are slim and carry no geometry — they join back to the geocode polygons on `code` at render time.
+
 ## Atlas
 In the context of MESA, the QGIS atlas functionality is a powerful tool for creating detailed maps that visualize spatial data effectively. This feature allows users to automate the creation of map series based on a given layout and data, making it ideal for presenting comprehensive spatial analyses and reports. By using the QGIS atlas, MESA users can generate multiple maps from a single template, each focusing on different segments of their study area, which is crucial for thorough sensitivity analysis as prescribed by the MESA method.
 
@@ -93,5 +103,5 @@ By integrating the QGIS atlas functionality with MESA, users can efficiently pro
 * **MBTiles** – rasterized layers per geocode group created automatically during processing and consumed by the desktop viewer and QGIS.
 * **Helper tools** – internal utilities invoked by the desktop launcher (details: [[Technical]]).
 * **Configuration** – global settings in `config.ini` (workspace root), covering projections, buffer widths, tile zoom levels, caching modes, and performance knobs.
-* **Results map** – the desktop map viewer that prefers MBTiles, offers layer controls, and supports exports.
+* **Maps window** – the unified desktop map viewer (`combined_map`) with **Overview**, **Segmentation**, and **Assets** tabs; prefers MBTiles, offers layer controls and linked zoom & pan, and supports PNG export. Replaces the former separate *Asset map* and *Results map* viewers.
 * **H3 support** – optional hierarchies of hexagonal polygons (https://h3geo.org) that can be imported like any other geocode layer; useful when uniform tessellation is preferred over administrative boundaries.

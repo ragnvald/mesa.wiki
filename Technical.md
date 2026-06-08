@@ -39,8 +39,7 @@ flowchart TB
   subgraph Standalone["Standalone helpers / tools"]
     AnalysisSetup["analysis_setup"]
     Lines["line_manage"]
-    AssetMap["asset_map_view"]
-    ResultsMap["map_overview"]
+    Maps["combined_map"]
     Tiles["tiles_create_raster"]
   end
 
@@ -62,8 +61,7 @@ flowchart TB
   Launcher --> Report
   Launcher --> AnalysisSetup
   Launcher --> Lines
-  Launcher --> AssetMap
-  Launcher --> ResultsMap
+  Launcher --> Maps
 
   Runner --> GeoP
   Runner --> MB
@@ -78,7 +76,8 @@ flowchart TB
   Report --> GeoP
   Report --> MB
   Report --> Reports
-  ResultsMap --> MB
+  Maps --> MB
+  Maps --> GeoP
   QGIS --> GeoP
   QGIS --> MB
 ```
@@ -109,14 +108,13 @@ Some tools are embedded inside `mesa.exe` and launched in-process. Others remain
 
 - `analysis_setup.exe`
 - `line_manage.exe`
-- `asset_map_view.exe`
-- `map_overview.exe`
+- `combined_map.exe`
 - `tiles_create_raster.exe`
 
 This split is intentional:
 
 - embedded PySide6 helpers start faster and integrate better with the launcher
-- pywebview-based tools remain standalone
+- pywebview-based tools remain standalone (the unified **Maps** window, `combined_map`, replaces the two former map viewers `asset_map_view` + `map_overview`)
 - raster-tile generation remains a separate helper process
 
 ## Running from source
@@ -163,8 +161,7 @@ Launcher button labels map to helpers as follows:
 | Parameters | `processing_setup` |
 | Analysis | `analysis_setup` |
 | Process | `processing_pipeline_run` -> `processing_internal` |
-| Asset map | `asset_map_view` |
-| Results map | `map_overview` |
+| Maps | `combined_map` |
 | Compare study areas | `analysis_present` |
 | Report engine | `report_generate` |
 
@@ -176,11 +173,12 @@ The heavy processing path is:
 - runner decides which steps are available
 - `auto_tune` (in `code/auto_tune.py`) probes the host and the project data fingerprint, derives worker counts and partition thresholds, and writes them into the in-memory cfg before the first pool spawns
 - runner calls into `processing_internal` for the main data/lines/analysis work
-- runner starts `tiles_create_raster` as a separate helper when tile generation is selected
+- the **Segment** sub-stage calls `code/segmentation.py`, which reads `tbl_stacked` partition-by-partition (pyarrow filter on `name_gis_geocodegroup`, one layer in memory at a time) and writes the slim, geometry-free `tbl_segmentation/<layer>.parquet` + `tbl_segmentation_profiles.parquet`. Its heavy deps (sklearn / libpysal for clustering) are lazily imported so they stay out of the map helper. See learning.md "Parent-side memory in the pipeline".
+- runner starts `tiles_create_raster` as a separate helper when tile generation is selected; when a segmentation partition exists it also renders `<group>_seg_signatures.mbtiles` / `<group>_seg_clusters.mbtiles`
 
-The process runner can execute:
+The process runner can execute (eight numbered stages):
 
-- data processing (Prep / Intersect / Flatten as independent sub-stages, with sliver cleanup as an option)
+- data processing (Prep / Intersect / Flatten / Backfill / **Segment** as independent sub-stages, with sliver cleanup as an option)
 - tiles processing
 - lines processing
 - analysis processing

@@ -94,10 +94,11 @@ Use **Process** to run heavy computation and refresh outputs.
 
 - **Process** opens the unified processing runner.
 - The runner can execute, in order:
-  1. **Data processing** - prep, intersect, flatten, and **backfill** as independent numbered sub-stages
+  1. **Data processing** - prep, intersect, flatten, **backfill**, and **segment** as independent numbered sub-stages
   2. **Tiles processing**
   3. **Lines processing**
   4. **Analysis processing**
+- **Segment** (sub-stage 5) builds a per-geocode-layer segmentation of the analysis result into `tbl_segmentation`: an overlap-signature typology (the set of sensitivity codes A–E present in each polygon) plus optional algorithmic clusters. A geocode-group multi-select chooses which layers to segment (default `basic_mosaic`); the results show on the **Segmentation** tab of the **Maps** window and in the report engine. Segment is on by default when data is available — see [[What-is-new-in-the-MESA-5.2-version]].
 - Each materially-costly stage has its own checkbox in the run grid, so any one of them can be re-run without forcing the others to repeat. The intended workflow is to run the full pipeline once and then switch to **Advanced** for selective re-runs after parameter changes — see [Advanced → Iterative workflow](Advanced#iterative-workflow-full-run-first-then-re-run-only-what-changed) for the per-stage cookbook.
 - A **Normal / Advanced** toggle at the top of the runner keeps the default view simple. Switch to **Advanced** to expose per-stage selectors, the directional run-order header row, and the sliver-cleanup option.
 - Status text shows numbered stage progress and includes rerun guidance when individual stages have already completed.
@@ -116,14 +117,16 @@ Use these tools after processing.
 
 <a href="images/overview_review_and_report.png"><img src="images/overview_review_and_report.png" style="max-height:340px; width:auto;"></a>
 
-- **Asset map** - inspect asset layers and supporting data.
-- **Results map** - review processed outputs together with basemaps/background layers.
+- **Maps** - one tabbed window (replacing the former separate *Asset map* and *Results map* viewers) with three tabs:
+  - **Overview** - the index / sensitivity MBTiles layers over a basemap, with a small per-class area bar chart.
+  - **Segmentation** - the segmentation layers produced by the Segment stage; empty until a project has a segmentation partition.
+  - **Assets** - imported asset layers, loaded lazily (none selected at first) so the window opens quickly; AI cartography assigns colours when you turn a group on.
+
+  Shared controls: **Link zoom & pan** keeps all three maps framed on the same area, plus an **opacity** slider, a **basemap** selector, floating **layer controls**, and **Export PNG** for the active tab.
 - **Compare study areas** - compare analysis groups side by side.
-- **Report engine** - create a Word report from the latest results. Index maps now include legends, area maps are scaled down with explanatory text per section, atlas tile maps show the full atlas grid as context, and each atlas tile heading begins on a fresh page. *First run on a new AOI is noticeably slower because basemap tiles are downloaded from OpenStreetMap and cached under `output/tile_cache/`; later runs over the same area are much quicker — see [[Advanced]] for the cache lifetime and tips.*
+- **Report engine** - create a Word report from the latest results. Index maps now include legends, area maps are scaled down with explanatory text per section, atlas tile maps show the full atlas grid as context, and each atlas tile heading begins on a fresh page. The report now also has per-method segmentation sub-tables with a **Total area km²** column and report-time multi-selects for geocode groups and segmentation levels. *First run on a new AOI is noticeably slower because basemap tiles are downloaded from OpenStreetMap and cached under `output/tile_cache/`; later runs over the same area are much quicker — see [[Advanced]] for the cache lifetime and tips.*
 
-<a href="images/ui_asset_map_view.png"><img src="images/ui_asset_map_view.png" style="max-height:320px; width:auto;"></a>
-
-<a href="images/ui_map_overview.png"><img src="images/ui_map_overview.png" style="max-height:320px; width:auto;"></a>
+<a href="images/ui_combined_map.png"><img src="images/ui_combined_map.png" style="max-height:320px; width:auto;"></a>
 
 <a href="images/ui_analysis_present.png"><img src="images/ui_analysis_present.png" style="max-height:320px; width:auto;"></a>
 

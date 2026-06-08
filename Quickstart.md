@@ -59,7 +59,7 @@ The launcher also has three supporting tabs:
 
 1. Open **Workflows -> Process (step 3) -> Process**.
 2. In the process runner, select the steps you want:
-   - **Data processing** (Prep / Intersect / Flatten as sub-stages)
+   - **Data processing** (Prep / Intersect / Flatten / Backfill / **Segment** as sub-stages)
    - **Tiles processing**
    - **Lines processing**
    - **Analysis processing**
@@ -91,8 +91,7 @@ The full mapping from "what I changed" to "which stages I need to rerun" lives i
 
 After processing, use **Workflows -> Results (step 4)**:
 
-- **Asset map** - inspect asset layers and supporting data
-- **Results map** - review processed outputs together with background layers
+- **Maps** - one tabbed window with **Overview** (index/sensitivity layers), **Segmentation** (segment-stage output), and **Assets** (imported asset layers); linked zoom & pan, opacity, basemap selector, and PNG export
 - **Compare study areas** - compare analysis groups side by side
 - **Report engine** - create a Word report from the latest outputs
 
