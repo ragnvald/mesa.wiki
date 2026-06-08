@@ -24,21 +24,21 @@ In the processing pipeline, MESA first computes raw overlap summaries per spatia
 
 For map presentation, it is important to note that an index value of **0** indicates the absence of relevant overlaps (i.e., no contributing score). Such units are **not symbolised** in the index overlays and therefore **remain blank** in map outputs.
 
-### The three normalised MESA indices
+### The normalised MESA index
 
-MESA exposes three normalised indices as primary overlays and report fields:
+MESA exposes one normalised composite index as a primary overlay and report field:
 
-1. **Importance index** (`index_importance`)
-2. **Sensitivity index** (`index_sensitivity`)
-3. **OWA index** (`index_owa`) — “precautionary addition”
+1. **OWA index** (`index_owa`) — “precautionary addition”
 
-The indices are stored in the canonical outputs (notably `output/geoparquet/tbl_flat.parquet`) and rendered into MBTiles for the viewer.
+The index is stored in the canonical outputs (notably `output/geoparquet/tbl_flat.parquet`) and rendered into MBTiles for the viewer.
+
+> **Note (MESA 5.2).** Earlier releases also produced an *Importance index* and a *Sensitivity index* (both 0–100, weighted via `index_importance_weights` / `index_sensitivity_weights`). These were removed because the within-group rescaling confused more than it informed; use the raw per-cell **Sensitivity** and **Importance (max)** indicators below for absolute readings, and the OWA index for precautionary ranking.
 
 <center><a href="images/index_pipeline.svg"><img src="images/index_pipeline.svg" style="max-height:340px; width:auto;"></a></center>
 
 ### Four supplementary per-cell indicators
 
-In addition to the three normalised indices, MESA renders four simpler per-cell layers that summarise the overlap stack without rescaling to 0–100:
+In addition to the OWA index, MESA renders four simpler per-cell layers that summarise the overlap stack without rescaling to 0–100:
 
 1. **Sensitivity** (`sensitivity_max`) — single highest sensitivity overlap
 2. **Importance** (`importance_max`) — single highest importance class
@@ -46,64 +46,6 @@ In addition to the three normalised indices, MESA renders four simpler per-cell 
 4. **Asset objects** (`assets_overlap_total`) — density of overlapping objects
 
 These are the *raw* counterpart to the normalised indices and are documented in [Per-cell summary indicators](#per-cell-summary-indicators-non-normalised) below. Read raw and normalised together: the index reflects ranking, the raw layer reflects observed magnitude or count.
-
-## Importance index (index_importance)
-
-### Conceptual meaning
-
-The importance index is an aggregate indicator of how “important” the overlapping assets are within a spatial unit, according to the importance classes and weighting choices specified in the MESA configuration. Conceptually, it answers:
-
-> *If we ignore susceptibility and focus only on asset importance, how strongly does this location concentrate important assets compared to other locations in the same geocode group?*
-
-### How it is computed in MESA
-
-1. Each overlapping asset contributes an *importance class* (typically an integer in $\{1,2,3,4,5\}$).
-2. For each spatial unit, MESA counts overlaps per importance class.
-3. These counts are converted into a **raw importance score** by applying a user-configurable weight per importance class (configured via `index_importance_weights` in `config.ini`).
-4. The raw score is normalised to $0$–$100$ within each geocode group.
-
-The normalisation used is effectively:
-
-$$
-\mathrm{index\_importance}(u)=\begin{cases}
-0, & s(u)=0 \\
-\max\bigl(1, \mathrm{round}(100\cdot s(u)/\max_{v\in G}s(v))\bigr), & s(u)>0
-\end{cases}
-$$
-
-where $u$ is a spatial unit, $s(u)$ is its raw score, and $G$ is the set of units within the same geocode group.
-
-### Interpretation notes
-
-- The scale is **relative to the selected geocode group**: a value of 80 in one geocode group is not guaranteed to represent the same absolute overlap intensity as 80 in another group, because each group is normalised against its own maximum.
-- An index value of **0** indicates absence and is not rendered in the map overlays (shown as blank).
-- The index is **not a probability** and should not be interpreted as a linear “twice as important” scale.
-- It is designed for ranking and screening, and should be complemented with the underlying fields (e.g., maxima and descriptive fields) during expert review.
-
-## Sensitivity index (index_sensitivity)
-
-### Conceptual meaning
-
-The sensitivity index summarises the degree to which overlapping assets in a spatial unit are sensitive to a specified pressure, taking both importance and susceptibility into account. In the MESA method, sensitivity is typically conceptualised as the product of importance and susceptibility scores.
-
-As an index, it answers:
-
-> *Relative to other units in the same geocode group, how strongly does this unit concentrate sensitive assets (given the configured weighting of sensitivity levels)?*
-
-### How it is computed in MESA
-
-1. Each overlap contributes a sensitivity value (commonly an importance–susceptibility product).
-2. MESA groups the observed sensitivity values into the allowed product set (e.g., $\{1,2,3,4,5,6,8,9,10,12,15,16,20,25\}$).
-3. Each product value is mapped to a user-configurable weight (configured via `index_sensitivity_weights` in `config.ini`).
-4. For each spatial unit, a **raw sensitivity score** is computed as the weighted sum of counts across sensitivity product values.
-5. The raw score is normalised to $0$–$100$ within the geocode group, using the same max-based scaling scheme as for the importance index.
-
-### Interpretation notes
-
-- Like the importance index, this is a **relative** within-group indicator.
-- An index value of **0** indicates absence and is not rendered in the map overlays (shown as blank).
-- Because the raw score depends on the configured weights, the index is best viewed as a transparent expression of stakeholder choices rather than an objective “ground truth” measure.[^oecd]
-- Sensitivity index is often complementary to “max sensitivity” overlays: max highlights *the single highest class present*, while the index highlights *accumulated* weighted overlap.
 
 ## OWA index (index_owa)
 
@@ -159,16 +101,9 @@ For each spatial unit:
 2. Round, clip to $\{1..25\}$, and take the maximum.
 3. Store as an integer in `tbl_flat.parquet` field `sensitivity_max`.
 
-#### Sensitivity vs Sensitivity index
+#### Sensitivity vs OWA index
 
-These layers answer different questions on the same data:
-
-| Layer                | What it shows                               | Stacking matters? | Tunable weights?                  |
-| -------------------- | ------------------------------------------- | ----------------- | --------------------------------- |
-| Sensitivity (max)    | Single highest sensitivity overlap          | No                | No                                |
-| Sensitivity index    | Group-relative weighted accumulation, 0–100 | Yes               | Yes (`index_sensitivity_weights`) |
-
-Read them together: a cell can show **Sensitivity = 25** with a low **Sensitivity index** (one extreme overlap in an otherwise sparse cell), or **Sensitivity = 6** with a high **Sensitivity index** (many mid-class overlaps stacked). The OWA index is a third lens on the same underlying data — see above.
+These layers answer different questions on the same data: **Sensitivity (max)** reports the single highest sensitivity overlap per cell (no stacking, no weights), while the **OWA index** is a group-relative precautionary ranking that lets a single very-high overlap dominate. Read them together: a cell can show **Sensitivity = 25** while its OWA rank depends on how it compares with other cells across the whole count-vector — see the OWA section above.
 
 ### Importance (importance_max)
 
@@ -187,15 +122,6 @@ For each spatial unit:
 1. Collect importance class values from every overlap.
 2. Take the maximum, clipped to $\{1..5\}$.
 3. Store as an integer in `tbl_flat.parquet` field `importance_max`.
-
-#### Importance vs Importance index
-
-| Layer              | What it shows                               | Stacking matters? | Tunable weights?                 |
-| ------------------ | ------------------------------------------- | ----------------- | -------------------------------- |
-| Importance (max)   | Single highest importance class             | No                | No                               |
-| Importance index   | Group-relative weighted accumulation, 0–100 | Yes               | Yes (`index_importance_weights`) |
-
-A cell can show **Importance = 5** with a low **Importance index** (single standout asset in a sparse cell), or **Importance = 3** with a high **Importance index** (many mid-class assets stacked).
 
 ### Asset groups (asset_groups_total)
 
@@ -235,8 +161,8 @@ A cell with 1 asset group but 50 asset objects reads as *“lots of one thing”
 
 ## Where to find the indices and indicators in outputs
 
-- The primary geocode table is `output/geoparquet/tbl_flat.parquet`. It includes the three normalised indices (`index_importance`, `index_sensitivity`, `index_owa`) and the four per-cell indicators (`importance_max`, `sensitivity_max`, `asset_groups_total`, `assets_overlap_total`), plus descriptive maxima/minima fields and asset-group names.
-- The desktop viewer renders all seven as map overlays, grouped under a collapsible **Layers** header. Click the **(i)** icon next to any layer name to jump to the relevant section above.
+- The primary geocode table is `output/geoparquet/tbl_flat.parquet`. It includes the OWA index (`index_owa`) and the four per-cell indicators (`importance_max`, `sensitivity_max`, `asset_groups_total`, `assets_overlap_total`), plus descriptive maxima/minima fields and asset-group names.
+- The desktop viewer renders all five as map overlays, grouped under a collapsible **Layers** header. Click the **(i)** icon next to any layer name to jump to the relevant section above.
 
 ---
 [^oecd]: OECD (2008). *Handbook on Constructing Composite Indicators: Methodology and User Guide*. https://www.oecd.org/sdd/42495745.pdf

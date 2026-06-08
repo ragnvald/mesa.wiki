@@ -211,7 +211,7 @@ In MESA 5.0, each asset layer is loaded individually (see `input/asset/`), assig
  Species and nationally Threatened Species contained within national red lists should be considered.
 
 ## Geocoding and segmentation
-Geocode layers define how MESA aggregates results spatially. Drop polygon datasets (Quarter Degree Grid Cells, municipal boundaries, H3 hexagons from https://h3geo.org, or any custom tessellation) into `input/geocode/` and reference them in `config.ini`. During processing, each polygon becomes a category in `tbl_flat.parquet` and receives summary fields such as `importance_max`, `index_importance`, and `index_sensitivity`.
+Geocode layers define how MESA aggregates results spatially. Drop polygon datasets (Quarter Degree Grid Cells, municipal boundaries, H3 hexagons from https://h3geo.org, or any custom tessellation) into `input/geocode/` and reference them in `config.ini`. During processing, each polygon becomes a category in `tbl_flat.parquet` and receives summary fields such as `importance_max`, `sensitivity_max`, and `index_owa`.
 
 Linear features follow a similar pattern. Place line datasets under `input/lines/`. MESA buffers and optionally segments these features, then stores results in `tbl_segment_flat.parquet` so that sensitivity along pipelines, roads, or coastlines can be analyzed consistently with polygonal geocodes.
 
@@ -316,9 +316,9 @@ Scores for impact severity and the potential for recovery are then combined in a
 Susceptibility matrix combining impact severity and potential to recover. Susceptibility ranges from Low (green) to Very High (red), with assets that experience very severe impacts with limited or no potential to recover being the most susceptible.
 
 # Combining
-Once the importance and susceptibility rankings have been established, they are combined to produce sensitivity rankings for each asset type. This is done multiplicatively and translated into one of five sensitivity rankings using the ranking matrix (see Figure 5). In MESA 5.0 the same inputs also feed continuous `index_importance` and `index_sensitivity` measures (scaled 1–100) that capture finer variation inside each geocode.
+Once the importance and susceptibility rankings have been established, they are combined to produce sensitivity rankings for each asset type. This is done multiplicatively and translated into one of five sensitivity rankings using the ranking matrix (see Figure 5). MESA also derives the precautionary `index_owa` measure (scaled 1–100) that captures finer variation inside each geocode.
 
 Sensitivity ranking matrix combining the importance and susceptibility rankings for each asset.
 
-While the math can be performed manually, in practice MESA automates it as part of processing: it writes per-feature fields (`importance_max`, `index_importance`, `index_sensitivity`, etc.), exports them to GeoParquet, and renders MBTiles with the matching color ramps. This means analysts and decision-makers always see the latest calculations without rebuilding layouts by hand. (Technical implementation details: [[Technical]].)
+While the math can be performed manually, in practice MESA automates it as part of processing: it writes per-feature fields (`importance_max`, `sensitivity_max`, `index_owa`, etc.), exports them to GeoParquet, and renders MBTiles with the matching color ramps. This means analysts and decision-makers always see the latest calculations without rebuilding layouts by hand. (Technical implementation details: [[Technical]].)
 

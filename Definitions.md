@@ -91,8 +91,6 @@ By integrating the QGIS atlas functionality with MESA, users can efficiently pro
 * Importance: An asset’s value either at a global, national, or local scale in relation to its rarity, significance, functional and intrinsic value.*
 * Susceptibility: The degree to which an asset will be affected by a pressure, based on the predicted severity of the impact and the asset’s ability to recover once the pressure has ceased.*
 * Sensitivity: Overall rating of the consequences of allowing an impact to occur. This combines both the importance and susceptibility of an asset to a given pressure. *
-* Importance index: A normalized (1–100) score summarising an asset group’s weighted importance across all overlapping assets. MESA exports it as `index_importance`, renders MBTiles, and exposes it in the desktop viewer.
-* Sensitivity index: A normalized (1–100) score combining importance and susceptibility per geocode group. Stored as `index_sensitivity`, it is used for MBTiles, the viewer, and tabular reporting.
 * Functional Value: the contribution a species’ traits (unique behavioural or physical characteristics of a species) make to the maintenance of an ecosystems health and resilience)[2].
 * Intact Forest Landscape: a seamless mosaic of forest and naturally treeless ecosystems within the zone of current forest extent, which exhibit no remotely detected signs of human activity or habitat fragmentation and is large enough to maintain all native biological diversity, including viable populations of wide-ranging species[3].
 * Ecologically Viable Forest: area of forest in which canopy cover is maintained above 60%[4].

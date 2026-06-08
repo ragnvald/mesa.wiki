@@ -80,8 +80,6 @@ Use these tools before heavy runs.
 
 <a href="images/ui_processing_setup.png"><img src="images/ui_processing_setup.png" style="max-height:320px; width:auto;"></a>
 
-<a href="images/ui_processing_setup_indexes.png"><img src="images/ui_processing_setup_indexes.png" style="max-height:320px; width:auto;"></a>
-
 <a href="images/ui_line_manage.png"><img src="images/ui_line_manage.png" style="max-height:320px; width:auto;"></a>
 
 <a href="images/ui_analysis_setup.png"><img src="images/ui_analysis_setup.png" style="max-height:320px; width:auto;"></a>
@@ -205,19 +203,16 @@ MESA writes operational messages to `log.txt` in the workspace folder.
 
 ## Parameters helper
 
-The **Parameters** helper combines the main sensitivity and index-weight setup used by processing. It opens with two tabs: **Sensitivity** (per-asset-group importance and susceptibility) and **Index weights** (per-class importance weights and per-product sensitivity weights).
+The **Parameters** helper holds the sensitivity setup used by processing on a single **Sensitivity** tab: per-asset-group importance and susceptibility (sensitivity is computed automatically as importance × susceptibility).
 
 <a href="images/ui_processing_setup.png"><img src="images/ui_processing_setup.png" style="max-height:340px; width:auto;"></a>
-
-<a href="images/ui_processing_setup_indexes.png"><img src="images/ui_processing_setup_indexes.png" style="max-height:340px; width:auto;"></a>
 
 Typical tasks there include:
 
 - maintaining importance and susceptibility per asset group on the **Sensitivity** tab
-- tuning the per-class importance weights and per-product sensitivity weights on the **Index weights** tab — each frame carries an **(i)** icon that links to the matching section of the [[Indexes]] wiki page
 - importing/exporting parameter tables through Excel where supported by the helper
 
-The **Index weights** tab also includes a **Tuning tips** callout (set a weight to 0 to filter, raise one to emphasise, keep flat to defer to the input class numbers) and an **OWA index — no tunable input** explainer so users do not expect to find OWA controls. OWA is computed automatically from the same sensitivity counts using a precautionary "worst-first" rule.
+The **OWA index** is computed automatically from the sensitivity counts using a precautionary "worst-first" rule — there are no tunable index weights to set. (The former **Index weights** tab and the *Importance index* / *Sensitivity index* it fed were removed in MESA 5.2; see [[Indexes]].)
 
 ## Deprecated or removed screens
 

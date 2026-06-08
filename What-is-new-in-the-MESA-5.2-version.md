@@ -44,6 +44,10 @@ The Word report engine picks up the segmentation outputs:
 - Report-time multi-selects for the geocode groups and segmentation levels to include.
 - Platform-aware "open output folder" after a report is generated.
 
+### Removed: Importance index and Sensitivity index
+
+The two normalised 0–100 indices *Importance index* (`index_importance`) and *Sensitivity index* (`index_sensitivity`) have been removed — they confused more than they informed (the within-geocode-group rescaling made values look absolute when they were only relative). With them go the Parameters **Index weights** tab and the `index_importance_weights` / `index_sensitivity_weights` config keys. What remains: the raw per-cell **Sensitivity** (A–E worst-case) and **Importance (max)** layers for absolute readings, and the **OWA index** for precautionary ranking. See [[Indexes]].
+
 ### Processing-runner stages renumbered
 
 With Segment added, the runner's stage list is now eight numbered stages: **1 Prep · 2 Intersect · 3 Flatten · 4 Backfill · 5 Segment · 6 Tiles · 7 Lines · 8 Analysis**. The flatten pre-flight swap check was also made dataset-aware, so it no longer falsely aborts on stale swap residue when there is ample free RAM.

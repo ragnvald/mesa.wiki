@@ -17,7 +17,7 @@ The intended workflow is therefore:
 | --- | --- | --- | --- |
 | **Prep** | input parquet metadata, asset/geocode counts | workspace status files | seconds |
 | **Intersect** | `tbl_asset_object`, `tbl_geocode_object` | `tbl_stacked/` (partitioned dataset) | minutes to hours; the heaviest stage |
-| **Flatten** | `tbl_stacked`, sensitivity / index weights from `config.ini` | `tbl_flat.parquet` | seconds to minutes; scales with `tbl_stacked` size |
+| **Flatten** | `tbl_stacked`, sensitivity classification from `config.ini` | `tbl_flat.parquet` | seconds to minutes; scales with `tbl_stacked` size |
 | **Backfill** | `tbl_flat`, `tbl_stacked` | per-cell `area_m2` enriched into `tbl_stacked` | minutes; mostly pandas merges |
 | **Tiles** | `tbl_flat` | `output/mbtiles/*.mbtiles` | minutes; depends on zoom range and bounding box |
 | **Lines** | line inputs, `tbl_flat` | `tbl_lines_buffered`, `tbl_segments`, `tbl_segment_flat` | seconds to minutes; small datasets only |
@@ -48,7 +48,7 @@ The first column lists the parameter or input you changed; the second lists the 
 
 | If you changed… | Re-run from… | Notes |
 | --- | --- | --- |
-| Sensitivity weights, importance weights, index weights (Parameters helper) | **Flatten + Backfill** (plus Tiles / Analysis) | Intersect output is unchanged; only `tbl_flat` recomputes. This is the cheapest meaningful iteration loop. |
+| Importance / susceptibility per asset group (Parameters helper) | **Flatten + Backfill** (plus Tiles / Analysis) | Intersect output is unchanged; only `tbl_flat` recomputes. This is the cheapest meaningful iteration loop. |
 | Sliver cleanup toggle (`flatten_sliver_min_area_m2`, the runner checkbox) | **Flatten + Backfill** (plus Tiles / Analysis) | Sliver removal is part of flatten. |
 | `tiles_minzoom` / `tiles_maxzoom` | **Tiles** only | `tbl_flat` is unchanged; only MBTiles regenerate. |
 | Line buffer / segmentation parameters, line geometry edits | **Lines** only | Line outputs are independent of the geocode pipeline. |
@@ -67,7 +67,7 @@ The first column lists the parameter or input you changed; the second lists the 
 - The pre-flight at the start of Flatten checks both system-wide RAM use and a dataset-aware peak estimate (see [Memory safety nets](#memory-safety-nets) below). It will let small datasets through on busy desktops; if it ever blocks you incorrectly, the abort message names the two operator knobs to relax.
 - Use **Manage data → Create backup** before exploratory parameter sweeps. Reverting is one click; figuring out what changed three iterations later is not.
 - The **Status** tab shows row counts for `tbl_stacked` and `tbl_flat`. If you tick "Flatten only" and rerun, watch the `tbl_flat` row count change; `tbl_stacked` should stay the same.
-- For pure parameter sweeps (sensitivity / index weights only), tick just **Flatten + Backfill**. Tiles and Analysis can wait until you've settled on a parameter set worth rendering.
+- For pure parameter sweeps (importance / susceptibility only), tick just **Flatten + Backfill**. Tiles and Analysis can wait until you've settled on a parameter set worth rendering.
 
 ## Workspace location overrides (`MESA_BASE_DIR`)
 
