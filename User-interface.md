@@ -117,7 +117,7 @@ Use these tools after processing.
 
 - **Maps** - one tabbed window (replacing the former separate *Asset map* and *Results map* viewers) with three tabs:
   - **Overview** - the index / sensitivity MBTiles layers over a basemap, with a small per-class area bar chart.
-  - **Segmentation** - the segmentation layers produced by the Segment stage; empty until a project has a segmentation partition.
+  - **Segmentation** - the segmentation layers produced by the Segment stage; empty until a project has a segmentation partition. The **Zones** table (bottom-right) is **sortable**: click a column header (Zone, Area km², Cells, Sens, Assets) to sort, click again to reverse. Numeric columns sort largest-first by default; an up/down arrow marks the active column. Only the table reorders - the colour legend keeps its largest-area-first order.
   - **Assets** - imported asset layers, loaded lazily (none selected at first) so the window opens quickly; AI cartography assigns colours when you turn a group on.
 
   Shared controls: **Link zoom & pan** keeps all three maps framed on the same area, plus an **opacity** slider, a **basemap** selector, floating **layer controls**, and **Export PNG** for the active tab.
@@ -125,6 +125,13 @@ Use these tools after processing.
 - **Report engine** - create a Word report from the latest results. Index maps now include legends, area maps are scaled down with explanatory text per section, atlas tile maps show the full atlas grid as context, and each atlas tile heading begins on a fresh page. The report now also has per-method segmentation sub-tables with a **Total area km²** column and report-time multi-selects for geocode groups and segmentation levels. *First run on a new AOI is noticeably slower because basemap tiles are downloaded from OpenStreetMap and cached under `output/tile_cache/`; later runs over the same area are much quicker — see [[Advanced]] for the cache lifetime and tips.*
 
 <a href="images/ui_combined_map.png"><img src="images/ui_combined_map.png" style="max-height:320px; width:auto;"></a>
+
+<!-- ui_combined_map_segmentation.png — Maps window on the Segmentation tab with
+     the Zones table pre-sorted. Refresh via:
+     capture_ui_active_batch.py --skip-desktop --skip-popups --helpers combined_map_segmentation
+     (uses the combined_map devtools hook MESA_DEVTOOLS_MAP=seg:sens_mean; needs a
+     project with a segmentation partition). -->
+<a href="images/ui_combined_map_segmentation.png"><img src="images/ui_combined_map_segmentation.png" style="max-height:320px; width:auto;"></a>
 
 <a href="images/ui_analysis_present.png"><img src="images/ui_analysis_present.png" style="max-height:320px; width:auto;"></a>
 

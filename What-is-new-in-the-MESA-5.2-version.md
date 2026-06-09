@@ -36,6 +36,8 @@ The data pipeline gains a fifth sub-stage, **Segment**, which builds `tbl_segmen
 
 A geocode-group multi-select on the runner controls which layers are segmented (default `basic_mosaic`). Outputs are slim, geometry-free tables (`tbl_segmentation/<layer>.parquet` + a tiny `tbl_segmentation_profiles.parquet`), joined to geocode geometry only at render time. When a segmentation partition exists, the tile generator also renders `<group>_seg_signatures.mbtiles` and `<group>_seg_clusters.mbtiles`, which the Maps **Segmentation** tab shows.
 
+The Maps **Segmentation** tab also shows a **Zones** summary table (bottom-right). Its columns — Zone, Area km², Cells, Sens, Assets — are **sortable**: click a header to sort, click again to reverse, with an up/down arrow on the active column. Numeric columns sort largest-first by default; the colour legend stays in its largest-area-first order regardless of the table sort.
+
 ### Report engine: segmentation and per-method tables
 
 The Word report engine picks up the segmentation outputs:
