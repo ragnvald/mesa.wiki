@@ -11,6 +11,7 @@
 - [[QGIS]]
 - [[Definitions]]
 - [[Indexes]]
+- [[Segmentation-and-clustering]]
 - [[Advanced]]
 
 ### Technical (developers / IT)
