@@ -55,12 +55,11 @@ $$
 $$
 
 This is a **typology**, not a clustering: no distance, no tuning, no randomness. Two
-cells share a zone **iff** they carry exactly the same code set. Each cell also gets
+cells share a zone **iff** they carry exactly the same code set. Each cell also records
+its asset count (`n_assets` $= n_i$) and its mean sensitivity (`sens_mean`):
 
 $$
-\texttt{n\_assets}_i = n_i,
-\qquad
-\texttt{sens\_mean}_i = \frac{1}{n_i}\sum_{j=1}^{n_i} s_{ij}.
+\overline{s}_i = \frac{1}{n_i}\sum_{j=1}^{n_i} s_{ij}.
 $$
 
 Because it is a pure function of the stack, signatures are **fully reproducible** and
@@ -69,10 +68,11 @@ cheap — this is why they are the default mode.
 ### 2.2 Clusters (algorithmic, optional)
 
 When mode is `clusters` (or `both`), each cell is given a **7‑dimensional feature
-vector** built from the signature statistics:
+vector** built from the signature statistics — the asset count $a_i$ (`n_assets`), the
+mean sensitivity $\overline{s}_i$ (`sens_mean`), and one presence indicator per code:
 
 $$
-x_i = \big(\, \texttt{n\_assets}_i,\; \texttt{sens\_mean}_i,\;
+x_i = \big(\, a_i,\; \overline{s}_i,\;
 \mathbb{1}[A\in i],\, \mathbb{1}[B\in i],\, \mathbb{1}[C\in i],\,
 \mathbb{1}[D\in i],\, \mathbb{1}[E\in i] \,\big),
 $$
@@ -147,8 +147,8 @@ $(\text{method}\times k)$ pair** and writes them all, tagged by `method` and
 
 ### 3.4 Pre‑ and post‑processing
 
-- **Min‑area filter** — cells with area $< \texttt{min\_area\_m2}$ are dropped *before*
-  fitting (removes basic‑mosaic slivers).
+- **Min‑area filter** — cells with area below the `min_area_m2` threshold are dropped
+  *before* fitting (removes basic‑mosaic slivers).
 - **`no_data` handling** — empty‑stack cells never enter the fit; in the output their
   `cluster_id` is null and `cluster_label` is `no_data`.
 - **Labels** — cluster $m$ is surfaced to users as `type (m+1)`; HDBSCAN noise
@@ -206,10 +206,10 @@ clusters. Use $\bar s$ to compare different $k$.
 ### 4.3 HDBSCAN (emergent count)
 
 HDBSCAN finds clusters as **dense regions** in feature space without a fixed $k$. It
-needs only a minimum cluster size, here
+needs only a minimum cluster size (`min_cluster_size`), here
 
 $$
-\texttt{min\_cluster\_size} = \max\!\Big(5,\ \big\lfloor N/200 \big\rfloor\Big),
+m_{\min} = \max\!\Big(5,\ \big\lfloor N/200 \big\rfloor\Big),
 $$
 
 and assigns low‑density points to **noise** ($-1$). The number of non‑noise clusters
@@ -247,10 +247,11 @@ dissimilarity $d(i,j) = \lVert z_i - z_j \rVert_2$:
 2. remove $k-1$ edges so the resulting $k$ subtrees minimise total within‑region
    deviation, each region staying connected.
 
-SKATER runs only when the layer is tractable, i.e.
+SKATER runs only when the layer is tractable — when the cell count $N$ is at most the
+`segmv_skater_max_polys` ceiling:
 
 $$
-N \le \texttt{segmv\_skater\_max\_polys}\quad(\text{default } 50{,}000),
+N \le N_{\max}\qquad(N_{\max} = 50{,}000 \text{ by default}),
 $$
 
 because its MST/edge‑pruning is super‑linear and `basic_mosaic` can reach millions of
