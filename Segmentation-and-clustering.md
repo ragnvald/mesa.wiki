@@ -69,6 +69,27 @@ favour of Classification, which clusters on information signatures deliberately 
 
 ## 3. Classification (`segmentation_run.py`)
 
+**In plain words, before the formulas.** Imagine standing on a single geocode cell and
+asking every asset beneath you two questions: *how important are you?* and *how
+vulnerable are you?* Each asset answers with a pair of numbers, normally from 1 to 5.
+Tally those answers into a little 5×5 grid — importance along one edge, susceptibility
+along the other — and you get a **fingerprint** of the cell: not just *how* sensitive it
+is, but *what mix* of importance and vulnerability makes it so. Two cells can carry the
+same A–E sensitivity code yet have completely different fingerprints, and that is the
+whole point.
+
+Classification builds that fingerprint for every cell, then asks a statistical model a
+simple question: *how many genuinely different kinds of fingerprint are there, and which
+kind does each cell look most like?* It sorts every cell into its best‑matching **type**
+and, crucially, remembers **how confident** that match was — so the map can show you
+where the types are clear‑cut and where a cell sits on the fence between two.
+
+The rest of this section makes those steps precise. In one breath: **build a histogram**
+(3.1) → **reshape it so distances behave** (4.1) → **fit mixture models and let BIC pick
+the number of types** (4.2–4.3) → **record how sure each cell is** (4.4) → **check the
+result against the plain signatures** (4.5). If you only want the intuition, the two
+paragraphs above are it.
+
 ### 3.1 The per‑cell profile
 
 For each cell the engine builds a **joint histogram** over the (importance,
@@ -77,7 +98,7 @@ default $5\times5=25$), the raw histogram counts each overlap into the bin match
 pair:
 
 $$
-H_i[a,b] \;=\; \#\{\, j \in S_i : u_{ij}=a,\ v_{ij}=b \,\},
+H_i[a,b] \;=\; \bigl|\{\, j \in S_i : u_{ij}=a,\ v_{ij}=b \,\}\bigr|,
 \qquad a,b \in \{1,\dots,L\}.
 $$
 
