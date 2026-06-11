@@ -1,50 +1,50 @@
 # Segmentation and clustering
 
-This page is the **mathematical and systematic reference** for the two clustering
-facilities in MESA. Both turn the per‑cell sensitivity stack (`tbl_stacked`) into a
-small number of **zones** — groups of geocode cells that belong together — but they
-answer different questions and run in different places:
+This page is the **mathematical and systematic reference** for the two facilities in
+MESA that turn the per‑cell sensitivity stack (`tbl_stacked`) into a small number of
+**zones** — groups of geocode cells that belong together. They answer different
+questions and run in different places:
 
-| | **Segment** sub‑stage | **Classification** (sensitivity generalisation) |
+| | **Segment** sub‑stage | **Classification** |
 |---|---|---|
 | Question | *“Which sensitivity codes co‑occur here?”* | *“What kind of sensitivity pattern is this place part of?”* |
 | Code | `code/segmentation.py` | `code/segmentation_run.py` |
 | Runs as | a sub‑stage of the processing pipeline | a standalone tool (Configure → **Classification**) |
-| Default | deterministic **signatures** | **KMeans** on a multivariate feature vector |
+| Method | deterministic **signatures** | **Gaussian Mixture** on the (importance, susceptibility) histogram |
 | Output tables | `tbl_segmentation`, `tbl_segmentation_profiles` | `tbl_seg_mv`, `tbl_seg_mv_profile` |
-| Touches the other? | no | no — fully additive, separate namespace |
+| Touches the other? | no | no — but is **validated against** signatures (ARI/NMI) |
 
 Both read `tbl_stacked` **one geocode layer at a time** with a pyarrow filter on
 `name_gis_geocodegroup`, and both write **geometry‑free** tables that join back to
 `tbl_geocode_object` on `code` at render time. See [[Method]] for where the stack
 comes from and [[Technical]] for the storage/runtime details.
 
+> **Why not just cluster on the A–E codes?** The sensitivity code is the product
+> $\text{importance} \times \text{susceptibility}$. A cell holding an
+> (importance 5, susceptibility 1) asset and one holding (importance 1,
+> susceptibility 5) get the **same** product — and the same A–E code — yet describe
+> very different places. Classification clusters in the (importance, susceptibility)
+> plane, so it can tell them apart.
+
 ---
 
 ## 1. Common notation
 
-Let a **geocode layer** contain polygons (cells) indexed by $i = 1,\dots,N$, each with
-a stable `code`. Stage 2 (*Intersect*) has already produced `tbl_stacked`: one row per
-**(cell, overlapping asset)** pair. For cell $i$ write its stacked rows as
+Let a **geocode layer** contain cells indexed by $i = 1,\dots,N$, each with a stable
+`code`. Stage 2 (*Intersect*) has produced `tbl_stacked`: one row per **(cell,
+overlapping asset)** pair. For cell $i$ write its stacked rows as
+$S_i = \{1,\dots,n_i\}$, where $n_i$ is the **stack depth** (number of overlaps). Each
+row $j$ carries an **importance** $u_{ij}$ and a **susceptibility** $v_{ij}$ on an
+integer valuation scale (normally $1\dots5$), a discrete **sensitivity code**
+$c_{ij}\in\{A,B,C,D,E\}$, and an **asset‑group** id. Cells with $n_i = 0$ are
+**`no_data`** and never enter a fit.
 
-$$
-S_i = \{\, s_{i1}, s_{i2}, \dots, s_{in_i} \,\},
-$$
-
-where $s_{ij}\in\mathbb{R}$ is the **sensitivity value** of the $j$‑th overlapping
-asset and $n_i = |S_i|$ is the **stack depth** (number of overlaps). Each row also
-carries a discrete **sensitivity code** $c_{ij}\in\{A,B,C,D,E\}$ and an **asset‑group**
-id $g_{ij}\in\mathcal{G}$. Cells with $n_i = 0$ (no overlapping asset) are
-**`no_data`** and are excluded from every fit.
-
-Areas are computed in the global equal‑area projection **EPSG:6933** so that km²
-figures are honest regardless of the source CRS.
+Areas are computed in the equal‑area projection **EPSG:6933** so km² figures are
+honest regardless of the source CRS.
 
 ---
 
-## 2. Segment sub‑stage (`segmentation.py`)
-
-### 2.1 Signatures (deterministic, the default)
+## 2. Segment sub‑stage — signatures (`segmentation.py`)
 
 The signature of cell $i$ is the **ordered set of distinct sensitivity codes** present
 in its stack. With the canonical order $A \prec B \prec C \prec D \prec E$,
@@ -56,218 +56,218 @@ $$
 
 This is a **typology**, not a clustering: no distance, no tuning, no randomness. Two
 cells share a zone **iff** they carry exactly the same code set. Each cell also records
-its asset count (`n_assets` $= n_i$) and its mean sensitivity (`sens_mean`):
+its asset count (`n_assets` $= n_i$) and its mean sensitivity (`sens_mean`). Because it
+is a pure function of the stack, signatures are **fully reproducible** and cheap — this
+is why they are the only Segment mode, and why Classification uses them as the
+**reference** to validate against (Section 4.5). The report renders signatures as a
+**Marimekko mosaic** (column width = frequency, internal stack = codes present).
 
-$$
-\overline{s}_i = \frac{1}{n_i}\sum_{j=1}^{n_i} s_{ij}.
-$$
-
-Because it is a pure function of the stack, signatures are **fully reproducible** and
-cheap — this is why they are the default mode.
-
-### 2.2 Clusters (algorithmic, optional)
-
-When mode is `clusters` (or `both`), each cell is given a **7‑dimensional feature
-vector** built from the signature statistics — the asset count $a_i$ (`n_assets`), the
-mean sensitivity $\overline{s}_i$ (`sens_mean`), and one presence indicator per code:
-
-$$
-x_i = \big(\, a_i,\; \overline{s}_i,\;
-\mathbb{1}[A\in i],\, \mathbb{1}[B\in i],\, \mathbb{1}[C\in i],\,
-\mathbb{1}[D\in i],\, \mathbb{1}[E\in i] \,\big),
-$$
-
-where $\mathbb{1}[c\in i]$ is $1$ if code $c$ appears in cell $i$'s signature. Features
-are **z‑score standardised** (Section 4.1). The number of zones is clamped to
-
-$$
-k = \min\!\big(\max(k_\text{req},\,2),\; N\big),\qquad k_\text{req}=8 \text{ if unset.}
-$$
-
-Two algorithms are available:
-
-- **`agglomerative`** (spatially contiguous, preferred): **Ward** hierarchical
-  clustering constrained by a **Queen contiguity** graph (Section 4.4), so every
-  resulting zone is a connected patch on the map.
-- **`kmeans`** (attribute‑only fallback, used when geometry/`libpysal` is
-  unavailable): standard KMeans with `n_init = 10`, `random_state = 42`.
-
-The output `tbl_segmentation/<layer>.parquet` carries
-`code, signature, n_assets, cluster_id, cluster_method, sens_mean`, and a tiny
-`tbl_segmentation_profiles` table holds one row per zone (area, polygon count, mean
-sensitivity). The report renders signatures as a **Marimekko mosaic** (column width =
-frequency, internal stack = codes present).
+Algorithmic clustering used to live in this sub‑stage too; it has been retired in
+favour of Classification, which clusters on information signatures deliberately discard.
 
 ---
 
-## 3. Classification / sensitivity generalisation (`segmentation_run.py`)
+## 3. Classification (`segmentation_run.py`)
 
-This is the richer, multivariate engine. It describes **how** sensitive a place is and
-**from what composition**, then groups cells with similar *profiles* — even when their
-A–E code sets are identical.
+### 3.1 The per‑cell profile
 
-### 3.1 Feature matrix
+For each cell the engine builds a **joint histogram** over the (importance,
+susceptibility) plane. With a valuation scale of $L$ levels (so $L\times L$ bins,
+default $5\times5=25$), the raw histogram counts each overlap into the bin matching its
+pair:
 
-For cell $i$ the engine aggregates its stack $S_i$ into a fixed‑length vector. The
-operator selects any subset of these features (default: all but *dominant*):
+$$
+H_i[a,b] \;=\; \#\{\, j \in S_i : u_{ij}=a,\ v_{ij}=b \,\},
+\qquad a,b \in \{1,\dots,L\}.
+$$
 
-| Feature key | Symbol | Definition |
-|---|---|---|
-| `sum` | $\sum_j s_{ij}$ | total sensitivity in the cell |
-| `mean` | $\bar s_i = \tfrac{1}{n_i}\sum_j s_{ij}$ | mean per overlap |
-| `max` | $\max_j s_{ij}$ | peak sensitivity |
-| `std` | $\sqrt{\tfrac{1}{n_i-1}\sum_j (s_{ij}-\bar s_i)^2}$ | spread (0 when $n_i\le1$) |
-| `depth` | $n_i$ | number of overlapping assets |
-| `group_sums` | $\big(\sum_{j:\,g_{ij}=g} s_{ij}\big)_{g\in\mathcal{G}}$ | per‑asset‑group sensitivity sums (one column per group) |
-| `dominant` | one‑hot of $\arg\max_g \sum_{j:\,g_{ij}=g} s_{ij}$ | which asset group dominates the cell |
+Within a cell each overlap contributes **equally** (per‑asset intersection areas are
+not persisted upstream — see [[Technical]]); cross‑cell comparability is recovered by
+**area‑weighting at the aggregation step**, Section 4.6. The histogram is normalised to
+proportions, and a **coverage / intensity** index is the stack depth:
 
-`group_sums` is what lets two cells that are both, say, “B+C” separate into different
-**types** when one is dominated by *fisheries* sensitivity and the other by *seabird*
-sensitivity. Stacking these columns gives the raw matrix $X \in \mathbb{R}^{N\times d}$.
+$$
+p_i[a,b] = \frac{H_i[a,b]}{n_i},
+\qquad \sum_{a,b} p_i[a,b] = 1,
+\qquad \text{coverage}_i = n_i .
+$$
 
-### 3.2 Methods
+The normalised histogram captures the **shape** of the composition; the coverage index
+captures the **intensity** that normalisation deliberately removes (how many assets
+stack on the cell).
 
-The `method` parameter selects the estimator(s):
+### 3.2 Transform, feature vector, and clustering
 
-- **`attribute`** — KMeans on the standardised features (Section 4.2). Reported with
-  the **silhouette** score and **inertia**.
-- **`spatial`** — attribute *and* geography together (Section 4.5): **SKATER** when the
-  cell count is tractable, otherwise **KMeans + contiguity repair**.
-- **`both`** — run attribute and spatial and write both.
+1. **Transform** the proportions so Euclidean distance behaves on compositions
+   (Section 4.1). Default **Hellinger** (`segmv_transform = hellinger`), with **CLR**
+   as an alternative.
+2. **Append coverage**: standardise $\text{coverage}_i$ (z‑score) and append it as one
+   extra feature, scaled by `segmv_coverage_weight` (default `1.0`; `0` clusters on
+   histogram shape alone).
+3. **Fit Gaussian Mixture Models** for every $k$ in `segmv_k_range` (default `2-15`),
+   covariance type `diag`, `random_state = 42`, `n_init = 5` (Section 4.2).
+4. **Select $k$ by minimum BIC** (Section 4.3); the full BIC‑per‑$k$ table goes to
+   `summary.md`.
+5. **Keep soft assignments** (Section 4.4): each cell's cluster is the maximum‑posterior
+   component; `p_max` (the posterior of that component) and the posterior `entropy` are
+   the per‑cell **uncertainty** outputs.
 
-An optional **HDBSCAN** pass (Section 4.3) estimates an *emergent* cluster count when
-you don't want to fix $k$ a priori.
+### 3.3 Pre‑ and post‑processing
 
-### 3.3 Multiple cluster counts
-
-`n_clusters` may be a **list** (e.g. `4,8,16`). The engine fits **one model per
-$(\text{method}\times k)$ pair** and writes them all, tagged by `method` and
-`n_clusters`, so you can compare granularities in one run. The silhouette score
-(Section 4.2) is the natural criterion for picking among them.
-
-### 3.4 Pre‑ and post‑processing
-
-- **Min‑area filter** — cells with area below the `min_area_m2` threshold are dropped
-  *before* fitting (removes basic‑mosaic slivers).
-- **`no_data` handling** — empty‑stack cells never enter the fit; in the output their
-  `cluster_id` is null and `cluster_label` is `no_data`.
-- **Labels** — cluster $m$ is surfaced to users as `type (m+1)`; HDBSCAN noise
-  ($-1$) is labelled `noise`.
+- **Min‑area filter** — cells below the `min_area_m2` threshold are dropped *before*
+  fitting (removes basic‑mosaic slivers).
+- **`no_data`** — empty‑stack cells never enter the fit; in the output `cluster_id` is
+  null and `cluster_label` is `no_data`.
+- **Labels** — cluster $m$ is surfaced as `type (m+1)`.
 - **Reproducibility** — a fixed `seed = 42` and a `run_id` make a run round‑trip to
-  **identical** assignments; the full parameter set is written to `params.json` and
+  **identical** assignments; the parameter set is written to `params.json` and
   `summary.md`. Re‑running with the same `run_id` reproduces the same `cluster_id`s.
 
-Outputs: `tbl_seg_mv.parquet` (per‑cell assignments, all runs co‑exist by `run_id`),
-`tbl_seg_mv_profile.parquet` (per‑zone profiles), a GeoPackage, `summary.md`, and an
-optional per‑method PNG map.
+Outputs: `tbl_seg_mv.parquet` (per‑cell `cluster_id`, `cluster_label`, `p_max`,
+`entropy`, `coverage_index`, and a compact `top_bins` string), `tbl_seg_mv_profile.parquet`
+(per‑type mean histogram fingerprint + area‑weighted mean importance/susceptibility/coverage),
+a GeoPackage, `summary.md`, and — when `segmv_make_png = 1` — fingerprint and type‑map PNGs.
 
 ---
 
 ## 4. The mathematics in detail
 
-### 4.1 Standardisation
+### 4.1 Composition transforms
 
-Every algorithm operates on **z‑scored** features so that a high‑variance column
-(e.g. `sum`) cannot dominate a low‑variance one (e.g. a binary indicator). For feature
-$f$ with sample mean $\mu_f$ and sample standard deviation $\sigma_f$,
+A histogram of proportions lives on the simplex, where ordinary Euclidean distance is
+misleading. Two transforms make it well‑behaved:
 
-$$
-z_{if} = \frac{x_{if} - \mu_f}{\sigma_f}.
-$$
-
-(`StandardScaler`; columns with $\sigma_f = 0$ collapse to $0$.)
-
-### 4.2 KMeans and its quality scores
-
-KMeans partitions the $N$ standardised vectors $\{z_i\}$ into $k$ clusters
-$\{C_1,\dots,C_k\}$ with centroids $\mu_m$ to minimise the **within‑cluster sum of
-squares** (this is the reported `inertia`):
+- **Hellinger** (default) — element‑wise square root. The Euclidean distance between
+  transformed vectors is the Hellinger distance between the original compositions, and
+  it handles structural zeros **without pseudocounts**:
 
 $$
-J = \sum_{m=1}^{k}\ \sum_{i \in C_m} \lVert z_i - \mu_m \rVert_2^{2},
+z_i[a,b] = \sqrt{\,p_i[a,b]\,},
 \qquad
-\mu_m = \frac{1}{|C_m|}\sum_{i\in C_m} z_i .
+d_H(p,q) = \tfrac{1}{\sqrt2}\,\big\lVert \sqrt{p} - \sqrt{q} \big\rVert_2 .
 $$
 
-It is run with **10 random restarts** (`n_init = 10`) keeping the lowest‑$J$ solution,
-seeded for reproducibility. Cluster cohesion/separation is summarised by the
-**silhouette** coefficient: with $a(i)$ the mean distance from $i$ to the rest of its
-cluster and $b(i)$ the mean distance to the nearest *other* cluster,
+- **CLR** (centred log‑ratio) — the compositional alternative, with a small $\varepsilon$
+  so zeros are finite:
 
 $$
-s(i) = \frac{b(i) - a(i)}{\max\{a(i),\, b(i)\}}\in[-1,1],
+\mathrm{clr}(p)[a,b] = \log\!\big(p[a,b]+\varepsilon\big)
+- \frac{1}{L^2}\sum_{a',b'} \log\!\big(p[a',b']+\varepsilon\big).
+$$
+
+The standardised coverage feature is appended after the transform, so the feature
+vector is the $L^2$ (or $L^2{+}1$) dimensional input to the mixture model.
+
+### 4.2 Gaussian Mixture Models
+
+A GMM models the feature vectors $\{x_i\}$ as a mixture of $k$ Gaussians with weights
+$\pi_m$, means $\mu_m$ and (diagonal) covariances $\Sigma_m$:
+
+$$
+p(x) = \sum_{m=1}^{k} \pi_m\,\mathcal{N}(x \mid \mu_m, \Sigma_m),
+\qquad \sum_m \pi_m = 1 .
+$$
+
+Parameters are fit by **Expectation–Maximisation**, which maximises the log‑likelihood
+$\log\mathcal{L} = \sum_i \log p(x_i)$. The `diag` covariance keeps the parameter count
+linear in the feature dimension (important for the $25{+}$ dimensional histogram), and
+`n_init = 5` restarts guard against poor local optima. A GMM gives **soft** membership,
+which is what produces the certainty outputs (Section 4.4).
+
+### 4.3 Choosing $k$ by BIC
+
+For each $k$ the **Bayesian Information Criterion** trades fit against complexity:
+
+$$
+\mathrm{BIC}(k) = -2\log\hat{\mathcal{L}}_k + P_k \log N,
+$$
+
+where $\hat{\mathcal{L}}_k$ is the fitted log‑likelihood, $P_k$ the number of free
+parameters of the $k$‑component diagonal model, and $N$ the number of fitted cells. The
+engine fits every $k$ in the range and keeps
+
+$$
+k^\star = \arg\min_k \mathrm{BIC}(k).
+$$
+
+The $\log N$ penalty makes BIC favour the **simplest model that still explains the
+data**, so the type count is chosen automatically rather than guessed.
+
+### 4.4 Soft assignment and certainty
+
+EM yields, for every cell, a **posterior** distribution over components:
+
+$$
+\gamma_{im} = \frac{\pi_m\,\mathcal{N}(x_i\mid\mu_m,\Sigma_m)}{\sum_{m'} \pi_{m'}\,\mathcal{N}(x_i\mid\mu_{m'},\Sigma_{m'})}.
+$$
+
+The cell is assigned to $\arg\max_m \gamma_{im}$, and two uncertainty measures are kept
+— the maximum posterior `p_max` and the posterior entropy:
+
+$$
+\pi^{\max}_i = \max_m \gamma_{im},
 \qquad
-\bar s = \frac{1}{N}\sum_i s(i).
+\mathcal{H}_i = -\sum_{m} \gamma_{im}\,\log \gamma_{im}.
 $$
 
-Values near $1$ mean tight, well‑separated clusters; near $0$ means overlapping
-clusters. Use $\bar s$ to compare different $k$.
+`p_max` near $1$ (entropy near $0$) means the cell sits firmly inside one type; a low
+`p_max` (high entropy) means it sits **between** types. The Maps **Certainty** layer
+paints `p_max` on a sequential ramp, so boundaries you can trust are visually distinct
+from cells that could go either way.
 
-### 4.3 HDBSCAN (emergent count)
+> **The low‑overlap regime — when certainty saturates.** Certainty is only meaningful
+> when cells have *mixed* compositions. On a layer where most cells have stack depth
+> $n_i = 1$ — a single overlapping asset — the histogram is **one‑hot** (all mass in
+> one bin), the feature vectors collapse onto a handful of well‑separated points, and
+> the GMM posteriors saturate: `p_max` $\approx 1$ for almost every cell. This is
+> **honest, not a defect** — a cell containing exactly one asset type *has* an
+> unambiguous composition, so there is no uncertainty to show. It is common on
+> `basic_mosaic`, whose cells are regions of constant asset overlap: when assets rarely
+> overlap each other, depth is mostly 1 and Classification degenerates to *“group cells
+> by their single (importance, susceptibility) point.”* In that regime read the
+> **Types** layer; the **Certainty** layer becomes informative on layers that aggregate
+> several assets per cell (finer H3 / QDGC grids), where real mixtures produce graded
+> `p_max`. As a rule of thumb, histogram clustering adds the most when the **median
+> stack depth is $> 1$**.
 
-HDBSCAN finds clusters as **dense regions** in feature space without a fixed $k$. It
-needs only a minimum cluster size (`min_cluster_size`), here
+### 4.5 Validation against signatures
 
-$$
-m_{\min} = \max\!\Big(5,\ \big\lfloor N/200 \big\rfloor\Big),
-$$
+After fitting, the cluster labels are compared with the deterministic signatures
+(Section 2) for the same cells using two label‑agreement measures:
 
-and assigns low‑density points to **noise** ($-1$). The number of non‑noise clusters
-is whatever the density structure supports.
-
-### 4.4 Queen contiguity and Ward linkage
-
-The **Queen contiguity** graph $W$ connects two cells when their polygons share an
-edge **or** a single vertex:
-
-$$
-W_{ij} = \begin{cases}
-1 & \text{if } \partial P_i \cap \partial P_j \neq \varnothing,\\
-0 & \text{otherwise.}
-\end{cases}
-$$
-
-**Ward** agglomerative clustering merges, at each step, the two (adjacency‑allowed)
-clusters whose union increases the total within‑cluster variance the least. The merge
-cost for clusters $u,v$ is
+- **Adjusted Rand Index** — agreement of all cell *pairs*, corrected for chance:
 
 $$
-\Delta(u,v) = \frac{|C_u|\,|C_v|}{|C_u| + |C_v|}\,\lVert \mu_u - \mu_v \rVert_2^{2}.
+\mathrm{ARI} = \frac{\mathrm{RI} - \mathbb{E}[\mathrm{RI}]}{\max(\mathrm{RI}) - \mathbb{E}[\mathrm{RI}]} \in [-1,1].
 $$
 
-Restricting merges to edges of $W$ guarantees every zone is **spatially connected**.
-
-### 4.5 Spatial regionalisation (SKATER and the fallback)
-
-**SKATER** (Spatial ‘K’luster Analysis by Tree Edge Removal) treats regionalisation as
-a graph problem on the contiguity graph $W$ with edge weights equal to attribute
-dissimilarity $d(i,j) = \lVert z_i - z_j \rVert_2$:
-
-1. build the **minimum spanning tree** (MST) of $(W, d)$;
-2. remove $k-1$ edges so the resulting $k$ subtrees minimise total within‑region
-   deviation, each region staying connected.
-
-SKATER runs only when the layer is tractable — when the cell count $N$ is at most the
-`segmv_skater_max_polys` ceiling:
+- **Normalised Mutual Information** — shared information between the two labellings,
+  normalised to $[0,1]$:
 
 $$
-N \le N_{\max}\qquad(N_{\max} = 50{,}000 \text{ by default}),
+\mathrm{NMI}(U,V) = \frac{2\,I(U;V)}{H(U)+H(V)} .
 $$
 
-because its MST/edge‑pruning is super‑linear and `basic_mosaic` can reach millions of
-cells (see [[Method]]). Above the threshold the engine logs the decision and falls
-back to **KMeans + contiguity repair**: cluster on attributes, then for each label keep
-its largest connected component and **reassign every stray fragment to the majority
-label among its Queen neighbours**, so the result is still contiguous.
+Both are written to `summary.md` with a one‑line reading: **low** agreement means the
+clustering sees structure the A–E categories do not; **high** agreement means the
+categories already capture it. (Skipped cleanly when `tbl_segmentation` for the layer
+is absent — run the Segment sub‑stage to enable it.)
 
-Both spatial paths are scored by the same **within‑cluster sum of squared deviations**
-on standardised features (lower = tighter, comparable across methods):
+### 4.6 Area‑weighted aggregation
+
+Per‑cell histograms weight every overlap equally, so a large QDGC cell and a small
+basic‑mosaic cell are **not** directly comparable by raw mass. Comparability is restored
+when types are summarised: a type's **fingerprint** and its mean importance /
+susceptibility / coverage are weighted by cell area $a_i$ (EPSG:6933):
 
 $$
-\Phi = \sum_{m}\ \sum_{i \in C_m} \big\lVert z_i - \bar z_m \big\rVert_2^{2},
+\bar{p}_m[a,b] = \frac{\sum_{i \in C_m} a_i\, p_i[a,b]}{\sum_{i \in C_m} a_i},
 \qquad
-\bar z_m = \frac{1}{|C_m|}\sum_{i\in C_m} z_i .
+\bar{u}_m = \frac{\sum_{i \in C_m} a_i\, \bar u_i}{\sum_{i \in C_m} a_i},
 $$
+
+and likewise for susceptibility and coverage. This is what lets the same dataset, run on
+QDGC and on basic_mosaic, produce substantially agreeing type structure.
 
 ---
 
@@ -278,32 +278,45 @@ setup window; explicit CLI/API overrides win over config.
 
 | Config key | Meaning | Default |
 |---|---|---|
-| `segmv_geocode_layer` | layer to segment (blank → `basic_mosaic`, else first) | *(blank)* |
-| `segmv_n_clusters` | $k$, or a comma/semicolon list (`4,8,16`) | `8` |
-| `segmv_method` | `attribute` \| `spatial` \| `both` | `attribute` |
-| `segmv_features` | subset of `sum,mean,max,std,depth,group_sums,dominant` | `sum,mean,max,std,depth,group_sums` |
-| `segmv_pressure` | pressure filter (blank/`all` = aggregate) | *(blank)* |
+| `segmv_geocode_layer` | layer to classify (blank → `basic_mosaic`, else first) | *(blank)* |
+| `segmv_k_range` | $k$ range searched by BIC, `min-max` | `2-15` |
+| `segmv_transform` | histogram transform: `hellinger` or `clr` | `hellinger` |
+| `segmv_coverage_weight` | weight of the standardised coverage feature (`0` disables) | `1.0` |
 | `segmv_min_area_m2` | drop cells smaller than this before fitting | `0` |
-| `segmv_skater_max_polys` | SKATER cell‑count ceiling (above → KMeans+contiguity) | `50000` |
-| `segmv_make_png` | also render per‑method PNG maps | `0` |
-| `segmv_ai_enabled` / `segmv_ollama_*` | optional LLM zone descriptions (off by default) | `0` |
+| `segmv_make_png` | also render fingerprint + type‑map PNGs | `0` |
 
-The random seed is fixed at `42` (not a config key) to keep runs reproducible.
+Histogram bins are inferred from the registered valuation scale
+(`[VALID_VALUES] valid_input`, normally `1,2,3,4,5`); there is no bin parameter. The
+random seed is fixed at `42` to keep runs reproducible.
 
 > **Pressure filter:** the canonical MESA stack has no pressure column, so the setup
-> window hides that control unless `tbl_stacked` actually carries one — there is
-> nothing to choose between when only the aggregate exists.
+> window hides that control unless `tbl_stacked` actually carries one.
 
 ---
 
-## 6. Choosing a facility
+## 6. Reading the results in Maps
+
+Under the **Classifications** node, each run offers two views of the same cells:
+
+- **Types** — a categorical map of `cluster_label` (qualitative palette; `no_data` grey).
+- **Certainty** — a continuous map of `p_max` on a sequential ramp, showing where type
+  boundaries are trustworthy and where cells sit between types. On low‑overlap layers
+  this map is uniformly high by construction — see Section 4.4; read **Types** there.
+
+Click a cell for its type, `p_max`, coverage (overlap count), and its top three
+(importance × susceptibility) bins with proportions. In the report (and the PNG output),
+each type's **fingerprint** — its mean histogram as a small importance × susceptibility
+heatmap — is the primary device for explaining what each type *is*.
+
+---
+
+## 7. Choosing a facility
 
 - Want a **fast, reproducible, tuning‑free** map of which sensitivity codes co‑occur?
-  Use the **Segment** sub‑stage in `signatures` mode — it runs as part of normal
-  processing.
-- Want to discover **types of sensitivity pattern** (composition, intensity,
-  dominant driver) and control granularity / spatial contiguity? Use
-  **Classification**, pick your features and $k$ (or a list of $k$), and read the
-  silhouette score to judge the result.
+  Use the **Segment** sub‑stage (signatures) — it runs as part of normal processing.
+- Want to discover **types of sensitivity pattern** that the A–E product hides
+  (importance‑driven vs susceptibility‑driven, intensity, composition)? Use
+  **Classification**, then read the BIC table, the ARI/NMI agreement, and the per‑type
+  fingerprints.
 
 See also: [[Method]] · [[Indexes]] · [[Definitions]] · [[Technical]]
