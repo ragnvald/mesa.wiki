@@ -2,8 +2,8 @@
 
 MESA 5.2 is a **maps-and-segmentation** release. The two biggest changes are visible the moment you open the **Results** tools:
 
-- A single, unified **Maps** window replaces the two former standalone viewers (Asset map + Results map). It carries **Overview**, **Segmentation**, and **Assets** in one tabbed window with linked zoom & pan, an opacity slider, a basemap selector, floating layer controls, and PNG export.
-- A new **Segment** stage in the processing runner builds a per-geocode-layer **segmentation** of the analysis result — an overlap-signature typology (A–E) plus optional algorithmic clusters — which the Maps window and the report engine can then show.
+- A single, unified **Maps** window replaces the two former standalone viewers (Asset map + Results map). It carries **Overview**, **Segmentation**, **Classifications**, and **Assets** in one tabbed window with linked zoom & pan, an opacity slider, a basemap selector, floating layer controls, and PNG export.
+- A new **Segment** stage builds a per-geocode-layer **signature typology** (A–E code sets), and a new **Classification** tool groups cells into *types* of sensitivity pattern by the shape of their (importance, susceptibility) histogram — both shown in the Maps window and the report engine.
 
 This page summarises the user-visible changes from MESA 5.1 → 5.2, then keeps the 5.1 and 5.0 release notes underneath as the baseline.
 
@@ -13,10 +13,11 @@ This page summarises the user-visible changes from MESA 5.1 → 5.2, then keeps 
 
 ### Unified "Maps" window
 
-The **Results** step now has a single **Maps** button (was two: *Asset map* and *Results map*). It opens one window with three tabs:
+The **Results** step now has a single **Maps** button (was two: *Asset map* and *Results map*). It opens one window with four tabs:
 
 - **Overview** — the index / sensitivity MBTiles layers over a basemap, with a small area bar chart, as the old *Results map* had.
-- **Segmentation** — the segmentation layers produced by the new Segment stage (see below). The tab is empty until a project has a segmentation partition.
+- **Segmentation** — the signature zones produced by the Segment stage (see below). The tab is empty until a project has a segmentation partition.
+- **Classifications** — the *types* of sensitivity pattern produced by the new Classification tool (see below). Pick a run, then colour by **Types** or **Certainty**. Empty until a Classification run exists.
 - **Assets** — the imported asset layers. Layers load **lazily** (none selected at first) so the window opens quickly even on asset-heavy projects; AI cartography assigns sensible colours when you turn a group on.
 
 Shared controls live in the window header and a floating panel:
@@ -29,12 +30,24 @@ Behind the scenes this is one pywebview app backed by a loopback tile server, sh
 
 ### Segmentation (new "Segment" processing stage)
 
-The data pipeline gains a fifth sub-stage, **Segment**, which builds `tbl_segmentation` from `tbl_stacked`. It runs **on by default** when data is available and produces two complementary views per geocode layer:
+The data pipeline gains a fifth sub-stage, **Segment**, which builds `tbl_segmentation` from `tbl_stacked`. It runs **on by default** when data is available and produces one deterministic view per geocode layer:
 
-- **Signatures** — a deterministic typology: each polygon is labelled by the *set* of MESA sensitivity codes (A–E) its overlapping assets carry, e.g. `B+C+D+E`. No tuning, fully reproducible, and cheap. This is the default.
-- **Clusters** — algorithmic segmentation (KMeans, or a spatially-contiguous agglomerative-ward variant that keeps zones geographically connected). Optional and heavier; the spatial libraries are only loaded when you ask for it.
+- **Signatures** — a typology: each polygon is labelled by the *set* of MESA sensitivity codes (A–E) its overlapping assets carry, e.g. `B+C+D+E`. No tuning, fully reproducible, and cheap. This is the only Segment mode.
 
-A geocode-group multi-select on the runner controls which layers are segmented (default `basic_mosaic`). Outputs are slim, geometry-free tables (`tbl_segmentation/<layer>.parquet` + a tiny `tbl_segmentation_profiles.parquet`), joined to geocode geometry only at render time. When a segmentation partition exists, the tile generator also renders `<group>_seg_signatures.mbtiles` and `<group>_seg_clusters.mbtiles`, which the Maps **Segmentation** tab shows.
+Algorithmic clustering was a second Segment method in early 5.2 development; it has been **retired and replaced by the Classification tool** (next section), which clusters on information the A–E codes discard. (The Maps Segmentation tab keeps a legacy **Clusters** option that only appears for older projects still holding cluster results.)
+
+A geocode-group multi-select on the runner controls which layers are segmented (default `basic_mosaic`). Outputs are slim, geometry-free tables (`tbl_segmentation/<layer>.parquet` + a tiny `tbl_segmentation_profiles.parquet`), joined to geocode geometry only at render time. When a segmentation partition exists, the tile generator also renders `<group>_seg_signatures.mbtiles`, which the Maps **Segmentation** tab shows.
+
+### Classification (new tool — sensitivity-pattern types)
+
+A new **Classification** tool (Configure → **Classification**; results on the Maps **Classifications** tab) groups geocode cells into **types** of sensitivity pattern. Where the A–E code is the *product* importance × susceptibility — so an (importance 5, susceptibility 1) cell and an (importance 1, susceptibility 5) cell get the same code — Classification builds each cell's joint **(importance, susceptibility) histogram** and clusters on its *shape*, so importance-driven and susceptibility-driven places separate even when their sensitivity class is identical.
+
+- The number of types is chosen **automatically** by BIC over a configurable range, fitting a Gaussian Mixture; no need to guess a cluster count.
+- A per-cell **certainty** (`p_max`) is kept, so the **Certainty** map shows where type boundaries are trustworthy versus where a cell sits between types.
+- Results are validated against the deterministic signatures (ARI / NMI) and written as `tbl_seg_mv` / `tbl_seg_mv_profile`, with optional AI-generated plain-language type descriptions (off by default).
+- Runs are reproducible (fixed seed + `run_id`) and the report engine renders each type's mean **fingerprint** heatmap.
+
+The full mathematics is in [[Segmentation-and-clustering]].
 
 The Maps **Segmentation** tab also shows a **Zones** summary table (bottom-right). Its columns — Zone, Area km², Cells, Sens, Assets — are **sortable**: click a header to sort, click again to reverse, with an up/down arrow on the active column. Numeric columns sort largest-first by default; the colour legend stays in its largest-area-first order regardless of the table sort.
 

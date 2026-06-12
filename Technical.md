@@ -173,8 +173,8 @@ The heavy processing path is:
 - runner decides which steps are available
 - `auto_tune` (in `code/auto_tune.py`) probes the host and the project data fingerprint, derives worker counts and partition thresholds, and writes them into the in-memory cfg before the first pool spawns
 - runner calls into `processing_internal` for the main data/lines/analysis work
-- the **Segment** sub-stage calls `code/segmentation.py`, which reads `tbl_stacked` partition-by-partition (pyarrow filter on `name_gis_geocodegroup`, one layer in memory at a time) and writes the slim, geometry-free `tbl_segmentation/<layer>.parquet` + `tbl_segmentation_profiles.parquet`. Its heavy deps (sklearn / libpysal for clustering) are lazily imported so they stay out of the map helper. See learning.md "Parent-side memory in the pipeline".
-- runner starts `tiles_create_raster` as a separate helper when tile generation is selected; when a segmentation partition exists it also renders `<group>_seg_signatures.mbtiles` / `<group>_seg_clusters.mbtiles`
+- the **Segment** sub-stage calls `code/segmentation.py`, which reads `tbl_stacked` partition-by-partition (pyarrow filter on `name_gis_geocodegroup`, one layer in memory at a time) and writes the slim, geometry-free `tbl_segmentation/<layer>.parquet` + `tbl_segmentation_profiles.parquet`. It is **signatures-only** (deterministic typology, pandas/pyarrow). The heavy clustering stack now lives in the separate **Classification** tool (`code/segmentation_run.py`; sklearn/scipy, spawned by the `segmentation_setup` config helper), which lazy-imports it so it stays out of the map helper. See learning.md "Parent-side memory in the pipeline".
+- runner starts `tiles_create_raster` as a separate helper when tile generation is selected; when a segmentation partition exists it also renders `<group>_seg_signatures.mbtiles`
 
 The process runner can execute (eight numbered stages):
 

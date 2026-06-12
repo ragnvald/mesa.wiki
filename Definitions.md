@@ -64,10 +64,11 @@ Lines in MESA are used to analyze sensitivity along linear features (rivers, roa
 ## Segmentation
 Segmentation groups the polygons of a geocode layer into a smaller number of **zones** that share a similar sensitivity profile, so a dense result map can be read as a handful of distinct area types instead of thousands of individual cells. It is produced by the **Segment** stage of the processing runner (it reads `tbl_stacked` and writes `output/geoparquet/tbl_segmentation/`), and the resulting zones are shown on the **Segmentation** tab of the **Maps** window and summarised in the report engine.
 
-MESA offers two segmentation methods:
+The **Segment** stage produces one deterministic method:
 
-* **Signatures** (default) — a deterministic *typology*: each polygon is labelled by the **set** of sensitivity codes (A–E) carried by the assets overlapping it, e.g. `B+C+D+E`. It needs no tuning and is fully reproducible: the same data always yields the same zones. This is the recommended starting point and answers "which combinations of sensitivity occur, and where".
-* **Clusters** — an *algorithmic* segmentation that groups polygons by their numeric sensitivity profile using KMeans, or a spatially-contiguous agglomerative-ward variant that forces each zone to be geographically connected (Queen adjacency). Optional and heavier; useful when you want a fixed number of zones rather than a code-set typology.
+* **Signatures** — a *typology*: each polygon is labelled by the **set** of sensitivity codes (A–E) carried by the assets overlapping it, e.g. `B+C+D+E`. It needs no tuning and is fully reproducible: the same data always yields the same zones. It answers "which combinations of sensitivity occur, and where".
+
+Algorithmic clustering used to be a second Segment method; it has been **retired and replaced by the [[Segmentation-and-clustering|Classification tool]]** (Configure → Classification), which groups cells by the *shape* of their (importance, susceptibility) histogram — separating places that share the same A–E class but differ in character — and is shown on the **Classifications** tab of the **Maps** window. See [[Segmentation-and-clustering]] for the mathematics of both.
 
 By default segmentation runs on the `basic_mosaic` geocode, but a multi-select on the runner lets you segment any combination of geocode layers. The output tables are slim and carry no geometry — they join back to the geocode polygons on `code` at render time.
 
