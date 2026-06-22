@@ -152,7 +152,8 @@ How a layer is drawn depends on its size:
 
 The **Link zoom & pan** toggle in the header keeps all map tabs (Overview, Segmentation, Classifications, Assets) showing the same area, so you can flip between them without losing your place.
 
-<!-- TODO screenshot: Classifications tab on a large layer (basic_mosaic) in raster Types view, with the per-type table visible. Suggested filename: images/ui_class_map_types.png -->
+<a href="images/ui_class_map_types.png"><img src="images/ui_class_map_types.png" style="max-height:320px; width:auto;"></a>
+
 <!-- TODO screenshot: same view switched to "Colour by → Certainty (p_max)", showing the stretched ramp legend and grey no-data cells. Suggested filename: images/ui_class_map_certainty.png -->
 
 <a href="images/ui_report_generate.png"><img src="images/ui_report_generate.png" style="max-height:320px; width:auto;"></a>
