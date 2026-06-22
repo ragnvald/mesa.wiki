@@ -154,8 +154,6 @@ The **Link zoom & pan** toggle in the header keeps all map tabs (Overview, Segme
 
 <a href="images/ui_class_map_types.png"><img src="images/ui_class_map_types.png" style="max-height:320px; width:auto;"></a>
 
-<!-- TODO screenshot: same view switched to "Colour by → Certainty (p_max)", showing the stretched ramp legend and grey no-data cells. Suggested filename: images/ui_class_map_certainty.png -->
-
 <a href="images/ui_report_generate.png"><img src="images/ui_report_generate.png" style="max-height:320px; width:auto;"></a>
 
 ## Status tab
