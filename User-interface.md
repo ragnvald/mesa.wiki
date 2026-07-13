@@ -78,6 +78,8 @@ Use these tools before heavy runs.
 - **Lines** - import and edit line datasets such as transport, rivers, utilities, or coastlines. Lines are configuration-stage rather than prep-stage because they only matter when the line analysis is enabled.
 - **Analysis** - define study-area polygons and named analysis groups.
 
+Both tools open in the **Special focus** window (Lines and Analysis as tabs). Their maps now behave consistently: each opens zoomed to the **geocode area** — the extent of your geocode layer, not the drawn lines — and draws a light **bounding box** around that area so you always see where the data sits. The Analysis area box is faint so map detail and features underneath stay readable, and the **Home** button re-frames the geocode area at any time.
+
 <a href="images/ui_processing_setup.png"><img src="images/ui_processing_setup.png" style="max-height:320px; width:auto;"></a>
 
 <a href="images/ui_line_manage.png"><img src="images/ui_line_manage.png" style="max-height:320px; width:auto;"></a>
