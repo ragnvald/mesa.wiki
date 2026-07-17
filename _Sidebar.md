@@ -3,7 +3,7 @@
 ### MESA 5
 
 - [[Home]]
-- [[What-is-new-in-the-MESA-5.2-version]]
+- [[Mesa-changelog-overview]]
 - [[Quickstart]]
 - [[User-interface]]
 - [[Data]]

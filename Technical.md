@@ -3,7 +3,7 @@
 > This page is for developers, GIS administrators, and IT support.
 > If you only want to run MESA and produce results, use [[Quickstart]] and [[User-interface]] instead.
 
-MESA 5.1 is the current release line. The method continues to evolve, and the implementation is still being refined around that method.
+MESA 5.5 is the current release line. The method continues to evolve, and the implementation is still being refined around that method.
 
 ## System requirements (minimum)
 
@@ -121,9 +121,11 @@ This split is intentional:
 
 Running from source is mainly for development and debugging.
 
+From MESA 5.5 the tool targets **Python 3.14** on both Windows and macOS (up from 3.11), with a refreshed scientific stack — numpy 2, pandas 3, shapely 2.1, pyogrio (replacing fiona, which has no Python 3.14 wheel), PySide6, and scikit-learn. Pinned sets live in the repository's `requirements_*` files. If you maintain your own environment, note that `pyogrio ≥ 0.8` and `openpyxl ≥ 3.1.5` are hard requirements on this stack. This change is invisible in the packaged build — it matters only when running from source.
+
 Typical workflow:
 
-1. Create and activate a virtual environment.
+1. Create and activate a Python 3.14 virtual environment.
 2. Install dependencies from the intended requirements file.
 3. Launch `python mesa.py`.
 

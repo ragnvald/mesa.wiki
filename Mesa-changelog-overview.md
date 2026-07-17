@@ -1,11 +1,61 @@
-# What's new in MESA 5.2
+# MESA changelog — what's new
 
-MESA 5.2 is a **maps-and-segmentation** release. The two biggest changes are visible the moment you open the **Results** tools:
+This page summarises the user-visible changes in each MESA release, newest first. The current release line is **MESA 5.5**; older release notes are kept underneath as the baseline so the page is self-contained.
 
-- A single, unified **Maps** window replaces the two former standalone viewers (Asset map + Results map). It carries **Overview**, **Segmentation**, **Classifications**, and **Assets** in one tabbed window with linked zoom & pan, an opacity slider, a basemap selector, floating layer controls, and PNG export.
-- A new **Segment** stage builds a per-geocode-layer **signature typology** (A–E code sets), and a new **Classification** tool groups cells into *types* of sensitivity pattern by the shape of their (importance, susceptibility) histogram — both shown in the Maps window and the report engine.
+---
 
-This page summarises the user-visible changes from MESA 5.1 → 5.2, then keeps the 5.1 and 5.0 release notes underneath as the baseline.
+## New in 5.5
+
+MESA 5.5 is a **performance, platform and integration** release. The classification engine that arrived in 5.2 is now woven into the rest of the tool; the core of processing is measurably faster; and the whole stack moves to Python 3.14.
+
+### Classification is now part of the pipeline
+
+In 5.2 the **Classification** tool was something you ran by hand after processing, and its results stayed in that one window. In 5.5 it is a first-class part of the workflow:
+
+- **It runs inside Process.** Classification is now a stage in the processing runner (after Segment, before Tiles), so a normal run produces it — no separate manual pass. Its setup lives under **Configure → Classification**.
+- **It spans several geocode layers.** One run can classify a single layer, a chosen list, or **all** generated geocode layers (`basic_mosaic`, H3/QDGC levels, uploaded admin layers) under one shared run. Each layer is a separate result you can pick in the Maps window.
+- **It exports to QGIS.** The shipped `qgis/mesa.qgz` now carries the classification result as both a **raster** and a **vector** layer, with a stable `*_segmv_latest` alias so QGIS always tracks the newest run. See [[QGIS]].
+- **It reads on the map and in the report.** The **Classifications** map tab shows Types and Certainty with hover-identify, no-data drawn grey; the Word report has a selectable classification section with per-type area charts and, optionally, plain-language descriptions.
+
+> **Grid-layer area note.** For H3/QDGC layers the area shown is the grid-*cell* area, which generalises the true asset footprint; the Maps stats panel flags this. `basic_mosaic` and uploaded polygon layers report exact area. See [[Segmentation-and-clustering]].
+
+### A configurable AI connection
+
+A new **AI connection** panel (Config tab) lets you point MESA at an AI backend — an **OpenAI** token or a local **Ollama** endpoint (provider, masked token, URL/model). The token is stored in `secrets/ai_connection.parquet`; it survives **Clear generated data** and stays out of the default backup set (a backup can opt to include it). This one connection powers three optional features, each with a deterministic fallback when no AI is configured:
+
+- plain-language **descriptions** of classification types,
+- interpretive **prose** in the Word report,
+- **title-aware map colours** (colours derived from a layer's title rather than a fixed index).
+
+AI is **off by default**; nothing leaves your machine unless you configure and enable it.
+
+### Faster processing — intersect ~3× on a large project
+
+**Intersect** is the core of processing, and it no longer ships the full asset layer to every worker — the parent sends each worker only the assets its chunk needs. On a full pipeline run over a 3.5-million-asset project this cut per-worker memory roughly **21×** (5.76 GB → ~0.27 GB), which let the run use far more workers and brought intersect wall-clock from **9.6 hours down to 3.02 hours (~3×)**. The output is identical to before, down to the row — the change is purely how the work is fed to the workers.
+
+### basic_mosaic — graceful limits instead of out-of-memory crashes
+
+Building `basic_mosaic` over a very large asset set is memory-heavy. A new **pre-flight memory gate** estimates the peak and, if it would not fit, **skips the mosaic with a clear message** instead of crashing the run partway through. It scales with the host — high-RAM machines are never held back. Rough ceilings: ~1.3M assets on 16 GB, ~3M on 32 GB, ~6M on 64 GB, ~11M on 128 GB; beyond that, use H3 or QDGC grids for the largest areas. See [[Advanced]] and [[Troubleshooting]].
+
+### Loading data is no longer just "restore backup"
+
+**Manage data → Restore data** (renamed from *Restore backup*) loads any MESA project ZIP — one of your own backups, a **demo-data package**, or a project shared by a colleague. Demo-data packages now carry a short description of themselves (data sources, the credits they require, and how the sample is built); after you load one, the completion dialog offers an **Open description** button. An ordinary project has no such file, so nothing extra appears for a normal restore.
+
+### Fixes that prevented data loss
+
+5.5 closes several ways a project could quietly lose work:
+
+- Importing geocodes could silently delete every *other* geocode group; imports now merge, and import is a separate tab from manage so delete no longer sits beside it.
+- Restoring data deleted `config.ini` even when the loaded ZIP had none to put back, leaving MESA unable to start.
+- A lines- or analysis-only run wiped every map tile.
+- Two "Process all" windows could run against one project at once, racing their outputs.
+- `basic_mosaic` could appear to hang indefinitely on some hosts.
+
+Plus fixes to settings that were silently ignored (an inline `#` comment made some values unparseable), a report section that was always skipped, and map ramps dominated by a single outlier cell.
+
+### Python 3.11 → 3.14
+
+MESA now runs on **Python 3.14** on both Windows and macOS, with a refreshed, security-current scientific stack (numpy 2, pandas 3, shapely 2.1, pyogrio, PySide6, scikit-learn). This is invisible in day-to-day use; it matters if you run from source or maintain your own environment. See [[Technical]].
 
 ---
 

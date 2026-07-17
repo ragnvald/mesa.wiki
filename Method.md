@@ -75,7 +75,7 @@ Technical capacity of those developing the atlas is a key consideration when pla
 
 The capacity to assess sensitivity of assets is likely to be dispersed across a number of institutions and external stakeholders. An assessment of key stakeholders should be conducted to ensure there is no gap in the knowledge required to develop the atlas.
 
-MESA 5.0 is delivered as a packaged Windows desktop tool (with an optional developer mode for running from source). Given prepared inputs, a typical MESA run will:
+MESA 5 is delivered as a packaged Windows desktop tool (with an optional developer mode for running from source). Given prepared inputs, a typical MESA run will:
 
 1. Read assets, geocodes, and configuration from the workspace folders;
 2. Apply the weighting decisions captured through the Processing settings step;
@@ -90,10 +90,10 @@ Technical details (executables, scripts, and entry points) are documented separa
 The technical capacity and needs of the user should also be considered, in particular in relation to the format in which the atlas is disseminated. Developers still benefit from basic GIS literacy, but the packaged MESA build already outputs:
 
 * GeoParquet datasets (`tbl_flat.parquet`, `tbl_segment_flat.parquet`) for advanced GIS interrogation;
-* MBTiles layers for the built-in Maps Overview UI and any Leaflet/ArcGIS clients;
+* MBTiles layers for the built-in Maps window and any Leaflet/ArcGIS clients;
 * Layout-ready QGIS projects and optional PDF atlases (exported from QGIS) for printable distribution.
 
-If user technical capacity is low, the desktop Maps Overview (or exported PNG/PDF maps from QGIS) can be distributed without exposing the GIS back-end. Where capacity is high, provide direct access to the GeoParquet/MBTiles outputs or publish them through an online portal. Consideration for how the user will apply the information should be defined up front so the appropriate combination of viewer, MBTiles, and static products can be prepared in a single processing run.
+If user technical capacity is low, the desktop Maps window (or exported PNG/PDF maps from QGIS) can be distributed without exposing the GIS back-end. Where capacity is high, provide direct access to the GeoParquet/MBTiles outputs or publish them through an online portal. Consideration for how the user will apply the information should be defined up front so the appropriate combination of viewer, MBTiles, and static products can be prepared in a single processing run.
 
 Considerations associated with different intended uses of a sensitivity atlas:
 
@@ -206,7 +206,7 @@ The identification of assets is to be conducted as part of a multi-stakeholder e
 Asset data need to be spatially referenced, with discrete boundaries, to be included in the environmental sensitivity atlas. These data should follow the data standards outlined in Annex I.
 
 As each asset dataset is dealt with separately during the mapping process, there is no difficulty with multiple assets overlapping, which is likely to occur between different habitats, species and designations (e.g. asset datasets for mangrove habitat and Ramsar Sites could overlap significantly).
-In MESA 5.0, each asset layer is loaded individually (see `input/asset/`), assigned importance/susceptibility weighting through the Processing settings step, and stored centrally in `output/geoparquet/tbl_flat.parquet`. MESA keeps original geometries so overlapping datasets are preserved; downstream aggregation per geocode or line segment is handled automatically. (Technical implementation details: [[Technical]].)
+In MESA 5, each asset layer is loaded individually (see `input/asset/`), assigned importance/susceptibility weighting through the Processing settings step, and stored centrally in `output/geoparquet/tbl_flat.parquet`. MESA keeps original geometries so overlapping datasets are preserved; downstream aggregation per geocode or line segment is handled automatically. (Technical implementation details: [[Technical]].)
 ----[1] Both globally Threatened Species within the IU
  Species and nationally Threatened Species contained within national red lists should be considered.
 

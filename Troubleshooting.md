@@ -144,6 +144,15 @@ Basic_mosaic's coverage-reduction stage runs single-threaded GEOS unions. On lar
 - For long-term improvement, run `Tune processing` → `Evaluate` → `Commit changes`. The advised values for `mosaic_coverage_union_batch` and `mosaic_line_union_max_partials` scale with the host's RAM tier and dramatically reduce the number of reduction rounds on hosts with ample RAM.
 - For an extreme dataset, set `mosaic_coverage_union = false` in `config.ini` to skip the coverage-reduction stage entirely (slower per-face filtering instead, but no hours-long single-threaded merge tail).
 
+## basic_mosaic was skipped with a memory message
+
+From MESA 5.5, `basic_mosaic` runs a **pre-flight memory check** before it starts. If the estimated peak memory would not fit in the host's available RAM, MESA **skips the mosaic** with a clear message rather than crashing partway through a long run.
+
+**What to do:**
+
+- This is expected on a large asset set relative to the machine's RAM. Rough ceilings are ~1.3M assets on 16 GB, ~3M on 32 GB, ~6M on 64 GB, ~11M on 128 GB. For areas beyond your host's ceiling, use an **H3** or **QDGC** grid geocode layer instead of `basic_mosaic` — these tessellate the area without the single global union.
+- On a host with genuinely ample free RAM that is still being blocked, the gate can be tuned or overridden via the `mosaic_preflight_*` keys in `config.ini` (see [[Advanced]]) — raise the safety fraction or, as a last resort, allow oversized runs at the risk of an out-of-memory crash.
+
 ## Still stuck?
 
 When reporting a problem, include:

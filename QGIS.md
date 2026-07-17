@@ -40,6 +40,10 @@ The **Importance** layers show the calculated importance index and/or categorica
 <a href="images/qgis_importance.png"><img src="images/qgis_importance.png" style="max-height:340px; width:auto;"></a>
 <br><br>
 
+# Segmentation and Classification
+
+From MESA 5.5 the template also carries the **Classification** result (sensitivity-pattern *types*; see [[Segmentation-and-clustering]]) as both a **raster** and a **vector** layer, plus the Segment **signatures**. The layers point at a stable `*_segmv_latest` (and `*_segmv_latest_cert` for certainty) alias, so QGIS always tracks the **newest** classification run without you having to re-point the layer after each processing run. If these layers are empty, run processing with Classification enabled (**Configure → Classification**) at least once — it is part of the normal pipeline, so a standard run produces them.
+
 # Assets
 
 The **Assets** group shows imported assets (often with multiple geometry types) loaded from the GeoParquet store. Use these layers to QA imports and to understand which datasets contribute to hotspots.

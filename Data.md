@@ -182,7 +182,7 @@ A few habits that pay off when revisiting a project later:
   - The downloaded **basemap cache** (`output/cache/`) is *never* included — it is just cached web tiles and only bloats the archive.
   - Optionally include the **AI token** (`secrets/`, off by default) and pick **compression** (Compatible ZIP/DEFLATE, or Smaller ZIP/LZMA for ~30–40 % less on text and parquet). A full backup (input + all output) is enough to restore the exact pre-change state.
 - Keep a `README.txt` next to each `input/asset/<group>/` folder describing the data source, date, and any prep steps. The note is invaluable when re-running 6 months later.
-- The build/version banner in the launcher (`5.0 Build YYYY-MM-DD HH:MM` for packaged distributions, `5.0 (dev <sha>)` for source) appears in the **About** tab and lets you tie an output back to a specific MESA build.
+- The build/version banner in the launcher (`5.5.0 Build YYYY-MM-DD HH:MM` for packaged distributions) appears in the **About** tab and lets you tie an output back to a specific MESA build.
 
 ## Related pages
 
