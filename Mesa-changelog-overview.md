@@ -99,7 +99,7 @@ A new **Classification** tool (Configure → **Classification**; results on the 
 
 The full mathematics is in [[Segmentation-and-clustering]].
 
-The Maps **Segmentation** tab also shows a **Zones** summary table (bottom-right). Its columns — Zone, Area km², Cells, Sens, Assets — are **sortable**: click a header to sort, click again to reverse, with an up/down arrow on the active column. Numeric columns sort largest-first by default; the colour legend stays in its largest-area-first order regardless of the table sort.
+The Maps **Segmentation** tab also shows a **Zones** summary table (bottom-right). Its columns — Zone, Area km², Cells, Sens, Assets — are **sortable**: click a header to sort, click again to reverse, with an up/down arrow on the active column. Numeric columns sort largest-first when selected; the colour legend follows the table sort, so the legend and the table always read in the same order.
 
 ### Report engine: segmentation and per-method tables
 
