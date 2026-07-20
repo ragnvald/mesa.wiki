@@ -13,6 +13,15 @@ If you use the packaged distribution, start with `mesa.exe`. If you are running 
 
 MESA 5.5 is the current release line. The method continues to evolve, and ongoing method development will guide future tool development.
 
+## Download and citation
+
+The compiled Windows build is published on Zenodo, together with a ready-to-explore demonstration project:
+
+- **Current release (5.5.0):** https://zenodo.org/records/21455341
+- **All versions / cite MESA:** https://doi.org/10.5281/zenodo.10775727
+
+The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.21455341`) when you need to state exactly which build produced a result.
+
 ## System requirements (minimum)
 
 - Windows 11
