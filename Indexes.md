@@ -20,7 +20,7 @@ MESA (Mapping Environmentally Sensitive Assets) produces a set of indices that s
 - Screening and prioritisation (e.g., where to focus detailed review)
 - Consistent reporting across geocode groups and runs
 
-In the processing pipeline, MESA first computes raw overlap summaries per spatial unit (counts of overlapping assets, and raw weighted scores). It then normalises these raw scores onto a common $0$–$100$ scale **within each geocode group**, so that the largest value in a group maps to $100$ and absence maps to $0$. This makes indices legible for mapping, while keeping the underlying raw metrics available in exported tables.
+In the processing pipeline, MESA first computes raw overlap summaries per spatial unit (counts of overlapping assets, and raw weighted scores). It then normalises these raw scores onto a common $0$–$100$ scale, so that the largest value maps to $100$ and absence maps to $0$. This makes indices legible for mapping, while keeping the underlying raw metrics available in exported tables. Note that the normalisation population is the **whole project**, not each geocode group separately — see [How it is computed](#how-it-is-computed-in-mesa) below, which matters for how the values may be read.
 
 For map presentation, it is important to note that an index value of **0** indicates the absence of relevant overlaps (i.e., no contributing score). Such units are **not symbolised** in the index overlays and therefore **remain blank** in map outputs.
 
@@ -53,7 +53,15 @@ These are the *raw* counterpart to the normalised indices and are documented in 
 
 OWA in MESA is used as a precautionary ranking device: locations that contain any *very high* sensitivity overlaps are prioritised ahead of locations that merely contain many moderate overlaps.
 
-This corresponds to a lexicographic (dictionary-order) comparison of the *count-vector* of sensitivity classes, examined from highest to lowest class. This is closely related to Ordered Weighted Averaging (OWA) ideas in multi-criteria aggregation, where ordering and weighting can be used to encode decision attitudes (e.g., optimistic vs precautionary).[^yager]
+This corresponds to a lexicographic (dictionary-order) comparison of the *count-vector* of sensitivity classes, examined from highest to lowest class.
+
+### Provenance, and why the name is misleading
+
+The rule implemented here is the **precautionary addition** method, contributed to MESA with a method note by **Calum Maney** (2024) and a reference implementation in R.[^precaution] It is *not* an Ordered Weighted Averaging operator in Yager's sense.[^yager]
+
+The distinction is not pedantic. A Yager OWA sorts the criteria values and returns a **weighted average** of them; the weight vector encodes the decision attitude, and any non-degenerate weighting is **compensatory** — enough moderate values can outweigh one high value. The method implemented here is deliberately the opposite. As its method note puts it: an area containing a feature of higher sensitivity always outranks one with lower-sensitivity features, *however many* of them there are. That is a lexicographic (leximax-style) **ordering**, obtainable from OWA only as a degenerate limiting case, and it produces a rank rather than an aggregate.
+
+Yager therefore supplies the closest formal analogue for the ordering step, and nothing at all for the rescaling step in the next section — OWA has no rank-normalisation in it. Read `index_owa` as *"precautionary lexicographic rank"*; the field name is historical.
 
 ### How it is computed in MESA
 
@@ -65,18 +73,32 @@ $$
 
 where $n_k(u)$ is the number of overlaps whose (rounded and clipped) sensitivity equals $k$.
 
-Within each geocode group, MESA then:
+Across the whole project — **every geocode group pooled into one population** — MESA then:
 
 1. Orders units by lexicographic comparison of $\mathbf{n}(u)$ (from $25$ down to $1$).
-2. Assigns a dense rank to that ordering.
+2. Assigns a dense rank to that ordering, i.e. one rank step per *distinct* count-vector, however many units share it.
 3. Scales the rank to an integer $1$–$100$ range (with $0$ reserved for the all-zero case).
+
+> **The ranking population spans all geocode groups at once**, not each group separately. Two
+> consequences worth knowing before reading the layer:
+>
+> - A cell's index depends on which *other* geocode layers are in the project. Add a coarse
+>   grid to a project and the values in every other layer shift.
+> - Coarse cells overlap more assets, so they carry larger count-vectors and rank higher for
+>   reasons of cell size rather than sensitivity. On a mixed project the top of the 1–100 scale
+>   tends to be occupied by the coarsest grid.
+>
+> Comparisons **within** one geocode layer are unaffected — the ordering of cells inside a layer
+> is correct. Comparisons *between* layers, and absolute readings of the 1–100 value, are not
+> meaningful.
 
 <center><a href="images/owa_lexicographic.svg"><img src="images/owa_lexicographic.svg" style="max-height:340px; width:auto;"></a></center>
 
 ### Interpretation notes
 
 - OWA index is intentionally **non-compensatory**: a small number of high-sensitivity overlaps can dominate the ranking.
-- An index value of **0** indicates the all-zero case and is not rendered in the map overlays (shown as blank).
+- **The scale is strongly bottom-weighted.** Because step 2 ranks *distinct count-vectors* rather than cells, a vector shared by thousands of cells consumes a single rank step. On a project with one fine-grained layer and several coarse ones, the majority of cells in the finest layer can land in the lowest few points of the 1–100 range, and the layer will render as a near-empty map. This is expected behaviour, not a data problem — but it means the value should be read as an ordering, never as a proportion or a percentile.
+- An index value of **0** indicates the all-zero case and is not rendered in the map overlays (shown as blank). Cells present in `tbl_flat.parquet` always have at least one overlap, so in practice the observed range starts at 1.
 - The index is therefore well suited for precautionary screening, but it should be paired with contextual reporting (which assets drive the high sensitivity) before taking management decisions.
 
 ## Per-cell summary indicators (non-normalised)
@@ -103,7 +125,7 @@ For each spatial unit:
 
 #### Sensitivity vs OWA index
 
-These layers answer different questions on the same data: **Sensitivity (max)** reports the single highest sensitivity overlap per cell (no stacking, no weights), while the **OWA index** is a group-relative precautionary ranking that lets a single very-high overlap dominate. Read them together: a cell can show **Sensitivity = 25** while its OWA rank depends on how it compares with other cells across the whole count-vector — see the OWA section above.
+These layers answer different questions on the same data: **Sensitivity (max)** reports the single highest sensitivity overlap per cell (no stacking, no weights), while the **OWA index** is a project-relative precautionary ranking that lets a single very-high overlap dominate. Read them together: a cell can show **Sensitivity = 25** while its OWA rank depends on how it compares with every other cell in the project across the whole count-vector — see the OWA section above.
 
 ### Importance (importance_max)
 
@@ -166,5 +188,7 @@ A cell with 1 asset group but 50 asset objects reads as *“lots of one thing”
 
 ---
 [^oecd]: OECD (2008). *Handbook on Constructing Composite Indicators: Methodology and User Guide*. https://www.oecd.org/sdd/42495745.pdf
+
+[^precaution]: Maney, C. (2024). *A precautionary addition method for sensitivity analysis where data quality is high.* Method note and reference implementation in R. **Attribution pending confirmation with the authors — the R sources indicate further co-authors not named in the files.**
 
 [^yager]: Yager, R. R. (1988). “On ordered weighted averaging aggregation operators in multicriteria decisionmaking.” *IEEE Transactions on Systems, Man, and Cybernetics*, 18(1), 183–190. https://doi.org/10.1109/21.87068
