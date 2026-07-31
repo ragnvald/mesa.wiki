@@ -119,14 +119,14 @@ Each project holds an exclusive `output/.pipeline.lock` for the duration of a pr
 - If MESA crashed hard last time and left a stale lock, the runner will reclaim it automatically (it checks whether the recorded PID is still alive). If you see the message but Task Manager shows no MESA process, restart the launcher — the next run will see a stale lock and clear it.
 - Different MESA projects (different workspace folders) can still run in parallel on the same host; the lock is per-project, not per-host.
 
-## Backup or restore looks frozen at 100 %
+## Storing or restoring looks frozen at 100 %
 
-In MESA 5.1 the backup/restore worker runs on a daemon thread and reports per-file progress through an **archive progress** dialog. The window's close button is intentionally disabled while the worker is running so the dialog cannot be dismissed mid-archive. When the zip finishes, the button at the bottom flips from "Exporting…" / "Importing…" to a primary-styled **OK** — that is when the dialog can be closed.
+From MESA 5.1 the store/restore worker runs on a daemon thread and reports per-file progress through a **progress** dialog. The window's close button is intentionally disabled while the worker is running so the dialog cannot be dismissed mid-write. When the zip finishes, the button at the bottom flips from "Exporting…" / "Importing…" to a primary-styled **OK** — that is when the dialog can be closed.
 
 If the dialog seems stuck:
 
 - Confirm the worker is actually still busy — large `output/mbtiles/` folders take a while to zip. Open Task Manager and look for high disk I/O from the MESA process.
-- For very large archives, try **Manage data → Create backup → Options** and turn **Include MBTiles** off (a parameter-and-input archive is much faster) or switch the codec to **LZMA** for smaller files at the cost of CPU time.
+- For very large packages, try **Manage data → Store data → Options** and turn **Include MBTiles** off (a parameter-and-input package is much faster) or switch the codec to **LZMA** for smaller files at the cost of CPU time.
 - If the worker has truly died (process gone, no disk I/O), close the dialog — the dialog allows close once it detects the worker thread has exited, even without a final signal.
 
 ## "Reducing coverage" looks stuck for a long time

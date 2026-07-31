@@ -53,7 +53,7 @@ The launcher also has three supporting tabs:
 
 - **Config** - direct editor for `config.ini`
 - **Tune processing** - evaluate current processing settings against hardware-based advice, then commit if wanted
-- **Manage MESA data** - create backups, restore backups, or clear generated outputs
+- **Manage MESA data** - store your data as a package, restore one, or clear generated outputs
 
 ## Running processing
 
@@ -115,12 +115,12 @@ Typical report sections include:
 - line overview and per-line detail pages
 - optional atlas pages when atlas tiles exist
 
-## Backup and restore
+## Store and restore data
 
 Use the **Manage MESA data** tab in the launcher:
 
-- **Create backup** saves `input/`, `output/`, and `config.ini` into one ZIP archive
-- **Restore backup** replaces the current `input/`, `output/`, and `config.ini` with the selected archive
+- **Store data** saves `input/`, `output/`, and `config.ini` into one MESA package
+- **Restore data** replaces the current `input/`, `output/`, and `config.ini` with the selected package
 - **Clear output** removes generated outputs while keeping inputs and configuration
 
 Restore is destructive. Make sure no MESA windows are actively using the project folder before restoring.

@@ -169,18 +169,18 @@ Symptoms and where to look first:
 - **Two runs of the same input produce different `tbl_flat` row counts.** Double-check that import dissolve was on in both, that the same `default_*_buffer_m` values were used, and that the same projection was active.
 - **Report numbers do not match QGIS-loaded `tbl_flat`.** Confirm both are reading the latest `output/geoparquet/`, that you have not regenerated MBTiles between QGIS rendering and report generation, and that QGIS is using the same `output_projection_epsg`.
 
-## Backup and reproducibility
+## Storing data and reproducibility
 
 A few habits that pay off when revisiting a project later:
 
-- Take a **backup** (Manage MESA data → Create backup) before regenerating heavy outputs on changed inputs. The **Backup options** dialog lets you choose what to include, organised by category:
+- **Store your data** (Manage MESA data → Store data) before regenerating heavy outputs on changed inputs. The **Options** dialog lets you choose what to include, organised by category:
   - **Input data** (`input/` + `config.ini`) is *always* included — it is the source of the project.
   - **Output data** is selectable per category, each on by default:
     - **Processed databases** — `output/geoparquet/` and segmentation results (small, but the analytical core of the project).
-    - **Tiles** — `output/mbtiles/`. Large (often gigabytes) and regenerable from `tbl_flat`; untick for a small backup.
+    - **Tiles** — `output/mbtiles/`. Large (often gigabytes) and regenerable from `tbl_flat`; untick for a small package.
     - **Reports** — generated Word/Excel reports under `output/reports/`.
   - The downloaded **basemap cache** (`output/cache/`) is *never* included — it is just cached web tiles and only bloats the archive.
-  - Optionally include the **AI token** (`secrets/`, off by default) and pick **compression** (Compatible ZIP/DEFLATE, or Smaller ZIP/LZMA for ~30–40 % less on text and parquet). A full backup (input + all output) is enough to restore the exact pre-change state.
+  - Optionally include the **AI token** (`secrets/`, off by default) and pick **compression** (Compatible ZIP/DEFLATE, or Smaller ZIP/LZMA for ~30–40 % less on text and parquet). A full package (input + all output) is enough to restore the exact pre-change state.
 - Keep a `README.txt` next to each `input/asset/<group>/` folder describing the data source, date, and any prep steps. The note is invaluable when re-running 6 months later.
 - The build/version banner in the launcher (`5.5.0 Build YYYY-MM-DD HH:MM` for packaged distributions) appears in the **About** tab and lets you tie an output back to a specific MESA build.
 

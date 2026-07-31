@@ -65,7 +65,7 @@ The first column lists the parameter or input you changed; the second lists the 
 
 - Read the **`[auto-tune]`** block at the top of every run log to verify the runner picked the worker counts you expected. If you've just set `flatten_max_workers = 4` in `config.ini` but the log shows `flatten_max_workers = 1`, auto-tune was constrained by available RAM — close other apps or raise `mem_target_frac` and rerun.
 - The pre-flight at the start of Flatten checks both system-wide RAM use and a dataset-aware peak estimate (see [Memory safety nets](#memory-safety-nets) below). It will let small datasets through on busy desktops; if it ever blocks you incorrectly, the abort message names the two operator knobs to relax.
-- Use **Manage data → Create backup** before exploratory parameter sweeps. Reverting is one click; figuring out what changed three iterations later is not.
+- Use **Manage data → Store data** before exploratory parameter sweeps. Reverting is one click; figuring out what changed three iterations later is not.
 - The **Status** tab shows row counts for `tbl_stacked` and `tbl_flat`. If you tick "Flatten only" and rerun, watch the `tbl_flat` row count change; `tbl_stacked` should stay the same.
 - For pure parameter sweeps (importance / susceptibility only), tick just **Flatten + Backfill**. Tiles and Analysis can wait until you've settled on a parameter set worth rendering.
 

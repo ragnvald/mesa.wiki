@@ -175,9 +175,9 @@ Use **Manage data** for project-state operations and external publication.
 
 <a href="images/ui_manage.png"><img src="images/ui_manage.png" style="max-height:340px; width:auto;"></a>
 
-- **Backup and restore**
-  - **Create backup** saves `input/`, `output/`, and `config.ini` into one ZIP archive. The save dialog suggests a timestamped filename but lets you change folder and filename before writing. A small **options** dialog appears before the zip starts and lets you decide whether to include MBTiles (on by default) and whether to use **DEFLATE** (the default, openable by Windows Explorer Extract) or **LZMA** (~30–40 % smaller archives, but Windows Explorer cannot open them — most other tools can; a hint warns you).
-  - **Restore backup** replaces the current project state with a selected backup ZIP.
+- **Store and restore data**
+  - **Store data** saves `input/`, `output/`, and `config.ini` into one MESA package — a single ZIP holding exactly one project. The save dialog suggests a timestamped filename but lets you change folder and filename before writing. A small **Options** dialog appears before the zip starts and lets you decide whether to include MBTiles (on by default) and whether to use **DEFLATE** (the default, openable by Windows Explorer Extract) or **LZMA** (~30–40 % smaller packages, but Windows Explorer cannot open them — most other tools can; a hint warns you).
+  - **Restore data** replaces the current project state with a selected MESA package.
   - Both run on a daemon worker thread so the launcher stays responsive while the archive grows. A dedicated **archive progress** dialog shows per-file progress, blocks close while the zip is in flight (so you cannot dismiss it mid-archive), and flips to an enabled **OK** button only after the worker finishes.
 - **Clear generated data**
   - **Clear output** removes everything in `output/` while keeping source inputs and configuration intact.
@@ -213,7 +213,7 @@ The comparison table shows current values, advised values, and whether a change 
 The **Config** tab also has an **AI connection** panel that points MESA at an optional AI backend:
 
 - **Provider** — **OpenAI** (paste an API token) or **Ollama** (a local model server; give its URL and model name).
-- The token is masked in the UI and stored in `secrets/ai_connection.parquet` — **not** in `config.ini`. It survives **Clear generated data** and stays out of the default backup (a backup can opt to include it via a checkbox).
+- The token is masked in the UI and stored in `secrets/ai_connection.parquet` — **not** in `config.ini`. It survives **Clear generated data** and stays out of the default package (a package can opt to include it via a checkbox).
 
 This one connection powers three **optional** features, each of which falls back to a deterministic result when no AI is configured:
 
