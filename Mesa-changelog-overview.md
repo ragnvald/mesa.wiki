@@ -1,6 +1,58 @@
 # MESA changelog — what's new
 
-This page summarises the user-visible changes in each MESA release, newest first. The current release line is **MESA 5.5**; older release notes are kept underneath as the baseline so the page is self-contained.
+This page summarises the user-visible changes in each MESA release, newest first. The current release line is **MESA 5.6**; older release notes are kept underneath as the baseline so the page is self-contained.
+
+---
+
+## New in 5.6
+
+MESA 5.6 is a **housekeeping and correctness** release. Where your data lives is now separate from where the program lives, several values that were quietly wrong are fixed, and the words the interface uses for storing a project have settled.
+
+### Your data lives in your Documents folder
+
+A packaged MESA now keeps everything it writes under **`<Documents>\MESA`**: `input/`, `output/`, `config.ini`, `log.txt` and `qgis/`. The program folder holds only the application.
+
+This matters in practice: put your source files under `<Documents>\MESA\input\...`, and look for results there. Upgrading MESA no longer risks your project, because the two are in different places — and MESA can be installed somewhere the operating system does not let programs write to, which the earlier layout ruled out.
+
+Running from source is unchanged: the repository folder is the workspace.
+
+The program folder also ships **no project data**. `input/` and `output/` contain the folder tree and short `readme.txt` notes, nothing else. Load a MESA package under **Manage data → Restore data**, or import your own files.
+
+### Opening a package made by an older MESA
+
+Restoring a package that records an earlier version no longer guesses. MESA asks:
+
+- **Re-import from inputs** (recommended) — restores the source data, skips the stored results, marks the project current. You run Process afterwards, so the numbers reflect this version's fixes.
+- **Upgrade in place** — keeps the stored results and marks them current. Fast, but those values were computed by the older version and predate any corrections since.
+
+A package holding inputs only takes the re-import path automatically; there is nothing to keep.
+
+### Storing data: one word for one thing
+
+The interface used three words for the same ZIP — backup, archive, package. It now uses one. A **MESA package** is a single ZIP holding exactly one project; you **Store** and **Restore** it. **Manage data → Store data** replaces *Create backup*, and the options dialog is simply **Options**. New packages are named `mesa_package_<timestamp>.zip`.
+
+### Choose which grid levels to generate
+
+**Geocodes → Suggest H3** and **Suggest QDGC** used to list the matching levels and then build all of them — and a wide size range matches many levels, so 50 m to 50 km meant seven grids whether you wanted them or not. Each matching level is now its own checkbox, all ticked; untick what you do not need and **Generate** builds the rest.
+
+### The map popup names the assets
+
+Clicking a cell in **Maps → Overview** gave the number of asset groups and objects but not which ones. The popup now lists them by name under *Asset details*, so identifying what a cell actually contains no longer means leaving the map.
+
+### Corrections to published values
+
+Two numbers written into `tbl_flat` were wrong in every project, and both are fixed. **Re-run Process to pick up the corrected values** — existing outputs are not rewritten retroactively.
+
+- **Importance and susceptibility categories.** The A–E letters for these two columns were the letter **E** in every row of every project. The A–E bands in `config.ini` describe *sensitivity*, which runs 1–25 as importance × susceptibility; those same bands were being applied to the 1–5 factors, so every value fell inside E's range. They now use bands derived from the project's own valid input scale, so 5 → A and 1 → E. The QGIS Importance layer, which is keyed on this column, had been rendering one class for everything.
+- **The OWA index on unassessed data.** The index is built from a histogram of sensitivity scores, and scores were clipped into the 1–25 range before counting — so a `0`, which is what an asset group carries before anyone has valued it, became a real lowest-bin observation. On a project where nothing had been assessed, the index still produced a plausible 17–100 spread, ranking cells by how many assets overlapped them while presenting it as sensitivity. Unassessed values are now excluded, and such a project yields an index of 0, which is what "nothing to rank" should look like.
+
+### Parameters from Excel match on layer name
+
+**Parameters → Load from Excel** matched rows on the `id` column. An id is only meaningful inside the project that generated it, so a sheet that had been sorted, reused, or exported from elsewhere silently applied each layer's values to a different layer. Matching is now on `name_original`, the layer's own name, with `id` kept only as a fallback for older sheets that carry no name. Rows that match nothing are reported in both directions instead of passing quietly, and values outside the valid scale are refused rather than rounded into range. Groups that have not been assessed export as blank cells rather than `0`.
+
+### MESA on macOS
+
+MESA now builds for macOS as a signed, notarizable `.app` delivered in a `.dmg`, alongside the Windows build. Both keep their writable data in the user's Documents folder.
 
 ---
 
