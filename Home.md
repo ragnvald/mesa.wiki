@@ -2,7 +2,7 @@
 
 The MESA method identifies and evaluates key environmental factors such as ecological significance, biodiversity, species abundance, habitat quality, and the presence of sensitive or protected areas. By combining these factors, the method supports a structured assessment of how pollution incidents may affect the environment.
 
-Complementing the method, the MESA tool provides a Windows desktop workflow for conducting environmental sensitivity assessments and producing map- and report-ready outputs. The current MESA 5.5 build produces:
+Complementing the method, the MESA tool provides a Windows desktop workflow for conducting environmental sensitivity assessments and producing map- and report-ready outputs. The current MESA 5.6 build produces:
 
 - GeoParquet tables under `output/geoparquet/` as the canonical analysis store
 - MBTiles under `output/mbtiles/` for fast map viewing
@@ -11,7 +11,7 @@ Complementing the method, the MESA tool provides a Windows desktop workflow for 
 
 If you use the packaged distribution, start with `mesa.exe`. If you are running from source, start with `python mesa.py`.
 
-MESA 5.5 is the current release line. The method continues to evolve, and ongoing method development will guide future tool development.
+MESA 5.6 is the current release line. The method continues to evolve, and ongoing method development will guide future tool development.
 
 ## Download and citation
 

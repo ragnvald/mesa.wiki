@@ -229,7 +229,7 @@ AI is **off by default**. MESA does all of its analysis locally; nothing is sent
 
 ## About tab
 
-The launcher window title reads the active version from `config.ini` (e.g. `5.5.0`); when running from a packaged build the launcher banner adds the build timestamp (`5.5.0 Build 2026-XX-XX HH:MM`). The **About** tab is where the full picture lives:
+The launcher window title reads the active version from `config.ini` (e.g. `5.6.0`); when running from a packaged build the launcher banner adds the build timestamp (`5.6.0 Build 2026-XX-XX HH:MM`). The **About** tab is where the full picture lives:
 
 - **About MESA** - version line plus a short description of what the system does.
 - **How it works** - the four-phase workflow at a glance (Prepare → Configure → Process → Review).

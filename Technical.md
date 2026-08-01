@@ -3,7 +3,7 @@
 > This page is for developers, GIS administrators, and IT support.
 > If you only want to run MESA and produce results, use [[Quickstart]] and [[User-interface]] instead.
 
-MESA 5.5 is the current release line. The method continues to evolve, and the implementation is still being refined around that method.
+MESA 5.6 is the current release line. The method continues to evolve, and the implementation is still being refined around that method.
 
 ## System requirements (minimum)
 
