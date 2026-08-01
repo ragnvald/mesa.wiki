@@ -7,7 +7,7 @@ MESA 5.6 is the current release line. The method continues to evolve, and the im
 
 ## System requirements (minimum)
 
-- Windows 11
+- Windows 11, or macOS on Apple Silicon (the macOS build is arm64-only)
 - 16 GB RAM
 - 8 CPU cores
 
@@ -15,7 +15,7 @@ MESA 5.6 is the current release line. The method continues to evolve, and the im
 
 MESA has two normal runtime modes:
 
-- **Packaged** - start `mesa.exe`
+- **Packaged** - start `mesa.exe` (Windows) or the MESA application (macOS)
 - **Source** - start `python mesa.py`
 
 Both modes use the same workspace layout (`input/`, `output/`, `qgis/`, `config.ini`) and the same logical workflows. The launcher is now PySide6-based in both modes.

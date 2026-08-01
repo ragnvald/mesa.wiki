@@ -6,7 +6,7 @@ For a detailed walkthrough of each view and dialog, see [[User-interface]].
 
 MESA is operated from the desktop launcher:
 
-- Packaged distribution: start `mesa.exe`
+- Packaged distribution: start `mesa.exe` on Windows, or the MESA application on macOS
 - Running from source: start `python mesa.py`
 
 From the launcher you can import data, configure parameters, run processing, open interactive viewers, and export reports.
@@ -16,8 +16,8 @@ From the launcher you can import data, configure parameters, run processing, ope
 
 ## Getting ready
 
-1. **System** - Windows 11, minimum 16 GB RAM, minimum 8 CPU cores, and optional QGIS for atlas authoring.
-2. **Workspace** - unzip the latest MESA release (packaged) or clone the repository (source). Keep the folder structure intact.
+1. **System** - Windows 11 or macOS on Apple Silicon, minimum 16 GB RAM, minimum 8 CPU cores, and optional QGIS for atlas authoring.
+2. **Workspace** - unzip the latest MESA release, or open the macOS disk image and drag MESA to Applications, or clone the repository (source). Keep the folder structure intact.
    - **From MESA 5.6 a packaged build keeps your data separately from the program.** The first run creates `<Documents>\MESA` and works there: `input/`, `output/`, `config.ini`, `log.txt` and `qgis/` all live in that folder, not next to `mesa.exe`. Put your source files under `<Documents>\MESA\input\...`, and look for results there too. The unzipped program folder holds only the application. Running from source is unchanged — the repository folder is the workspace.
    - The program folder also ships **no project data** from 5.6 on: `input/` and `output/` contain only the folder tree and short `readme.txt` notes. Load a MESA package (**Manage data → Restore data**) or import your own files to get started.
 3. **Disk space** - plan for several GB free space for GeoParquet, MBTiles, logs, reports, and temporary processing files.

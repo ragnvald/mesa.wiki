@@ -15,7 +15,7 @@ If you want to know which buttons to click rather than what is happening underne
 
 ## Input data folders
 
-MESA reads inputs from a fixed folder layout next to `mesa.py` / `mesa.exe`:
+MESA reads inputs from a fixed folder layout inside the workspace — `<Documents>\MESA` for a packaged build from 5.6 on, or the repository folder when running from source:
 
 <p align="center"><a href="images/data_folders.png"><img src="images/data_folders.png" alt="MESA input data and folder layout" style="max-height:400px; width:auto;"></a></p>
 

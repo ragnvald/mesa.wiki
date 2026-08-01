@@ -2,29 +2,36 @@
 
 The MESA method identifies and evaluates key environmental factors such as ecological significance, biodiversity, species abundance, habitat quality, and the presence of sensitive or protected areas. By combining these factors, the method supports a structured assessment of how pollution incidents may affect the environment.
 
-Complementing the method, the MESA tool provides a Windows desktop workflow for conducting environmental sensitivity assessments and producing map- and report-ready outputs. The current MESA 5.6 build produces:
+Complementing the method, the MESA tool provides a desktop workflow — for Windows and macOS — for conducting environmental sensitivity assessments and producing map- and report-ready outputs. The current MESA 5.6 build produces:
 
 - GeoParquet tables under `output/geoparquet/` as the canonical analysis store
 - MBTiles under `output/mbtiles/` for fast map viewing
 - A ready-to-open QGIS project under `qgis/` for cartographic production
 - Word reports under `output/reports/`
 
-If you use the packaged distribution, start with `mesa.exe`. If you are running from source, start with `python mesa.py`.
+If you use the packaged distribution, start with `mesa.exe` on Windows or the MESA application on macOS. If you are running from source, start with `python mesa.py`.
 
 MESA 5.6 is the current release line. The method continues to evolve, and ongoing method development will guide future tool development.
 
 ## Download and citation
 
-The compiled Windows build is published on Zenodo, together with a ready-to-explore demonstration project:
+The compiled builds are published on Zenodo — a Windows 11 archive and a macOS disk image for Apple Silicon:
 
-- **Current release (5.5.0):** https://zenodo.org/records/21455341
+- **Current release (5.6.0):** https://doi.org/10.5281/zenodo.21745481
 - **All versions / cite MESA:** https://doi.org/10.5281/zenodo.10775727
 
-The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.21455341`) when you need to state exactly which build produced a result.
+From 5.6 the download contains no project data. Demonstration projects are published as their own records; download one and load it under **Manage data → Restore data**:
+
+- **Real open data, East Africa:** https://doi.org/10.5281/zenodo.21744273 — four projects covering sites in Uganda and Kenya, built from ESA WorldCover, OpenStreetMap and the Allen Coral Atlas
+- **Synthetic test data:** https://doi.org/10.5281/zenodo.21744040 — four projects with invented geometry and deliberately overlapping asset layers
+
+Both sets hold input data only, so run **Process** after restoring one.
+
+The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.21745481`) when you need to state exactly which build produced a result.
 
 ## System requirements (minimum)
 
-- Windows 11
+- Windows 11, or macOS on Apple Silicon
 - 16 GB RAM
 - 8 CPU cores
 
