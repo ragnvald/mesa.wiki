@@ -191,11 +191,14 @@ Use **Manage data** for project-state operations and external publication.
 
 ## Config tab
 
-The **Config** tab is a direct text editor for `config.ini`.
+The **Config** tab presents the settings you are expected to touch as labelled fields with a short explanation under each, rather than as raw text. The underlying file is still `config.ini`, and the full file is one click away.
 
-- **Reload** reloads the file from disk.
-- **Save** writes the edited text back to `config.ini`.
+- **Workspace (data location)** *(5.6)* — shows where MESA keeps your `input/`, `output/`, settings and reports. A packaged build creates `<Documents>\MESA` on first run and works there, deliberately separate from the program folder so upgrading never touches your data. **Open folder** opens it in Explorer. **Move workspace…** moves all MESA data somewhere else — it asks for confirmation showing the from and to paths, then closes MESA; reopen it to continue at the new location. Running from source the workspace is fixed to the project folder, so the button is disabled and the box says so.
+- **AI connection** — the optional backend used for plain-language descriptions (see [Classification](Segmentation-and-clustering#3-classification-segmentation_runpy)). The access token is stored in `secrets/`, never in `config.ini`.
+- **Setting groups** — Buffers, Tile zoom and Lines, each field with its own one-line explanation of what it changes and what it costs.
 - **Tune processing…** opens a popup that compares current processing settings against values derived from this computer's CPU and RAM, and lets you commit the recommended values to `config.ini`. Tune processing was previously a top-level tab; it now lives behind a deliberate click so the worker / RAM / batch settings it mutates aren't encountered casually while reading the regular config.
+- **Open settings file (advanced)…** opens `config.ini` in your system's text editor, for the keys this tab does not surface.
+- **Reload** discards unsaved edits and re-reads the file; **Save all** applies every edited value.
 
 <a href="images/ui_config.png"><img src="images/ui_config.png" style="max-height:320px; width:auto;"></a>
 
