@@ -150,7 +150,7 @@ MESA writes its canonical analysis store to `output/geoparquet/`. The most impor
 | --- | --- |
 | `tbl_asset_group` | One row per asset group (subfolder under `input/asset/`). Importance, susceptibility, sensitivity values are set per group via **Parameters**. |
 | `tbl_asset_object` | One row per imported asset polygon, with attributes plus a serialised "attributes" string for traceability. Geometry is in `working_projection_epsg`. |
-| `tbl_geocode_group` | One row per geocode group (e.g. `basic_mosaic`, H3 levels). |
+| `tbl_geocode_group` | One row per geocode group (e.g. `basic_mosaic`, `H3_R07`, `QDGC_L06`). Generated grids carry a two-digit level from 5.7; older projects are renamed on first start. |
 | `tbl_geocode_object` | One row per geocode cell, with the parent group reference. |
 | `tbl_stacked` | The "where assets touch geocodes" intersection result. Multi-part: one row per (asset, geocode) pair. Used by flatten to compute per-cell sensitivity. |
 | `tbl_flat` | The flattened analysis result: one row per geocode cell with its summary sensitivity (max, mean, count, codes, area_m²). The primary input to maps and reports. |
@@ -182,7 +182,7 @@ A few habits that pay off when revisiting a project later:
   - The downloaded **basemap cache** (`output/cache/`) is *never* included — it is just cached web tiles and only bloats the archive.
   - Optionally include the **AI token** (`secrets/`, off by default) and pick **compression** (Compatible ZIP/DEFLATE, or Smaller ZIP/LZMA for ~30–40 % less on text and parquet). A full package (input + all output) is enough to restore the exact pre-change state.
 - Keep a `README.txt` next to each `input/asset/<group>/` folder describing the data source, date, and any prep steps. The note is invaluable when re-running 6 months later.
-- The build/version banner in the launcher (`5.6.0 Build YYYY-MM-DD HH:MM` for packaged distributions) appears in the **About** tab and lets you tie an output back to a specific MESA build.
+- The build/version banner in the launcher (`5.7.0 Build YYYY-MM-DD HH:MM` for packaged distributions) appears in the **About** tab and lets you tie an output back to a specific MESA build.
 
 ## Related pages
 

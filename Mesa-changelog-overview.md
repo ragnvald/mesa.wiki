@@ -1,6 +1,117 @@
 # MESA changelog — what's new
 
-This page summarises the user-visible changes in each MESA release, newest first. The current release line is **MESA 5.6**; older release notes are kept underneath as the baseline so the page is self-contained.
+This page summarises the user-visible changes in each MESA release, newest first. The current release line is **MESA 5.7**; older release notes are kept underneath as the baseline so the page is self-contained.
+
+---
+
+## New in 5.7
+
+MESA 5.7 is in preparation. This section is written as the work lands, so it is complete for what is listed and will grow before release.
+
+### Important: generating H3 or QDGC could delete your mosaic
+
+**If you added an H3 or QDGC level to a project with a large `basic_mosaic`, check that the mosaic is still there.** In every MESA 5 release up to and including 5.6 it could be deleted without any message, and any processing run afterwards silently excluded it.
+
+What happened: generating a grid level read the whole geocode table into memory in order to add the new layer to it. On a large project that read could fail — one real project has 17.9 million mosaic faces, which is 23 GB once loaded — and a failed read was treated as *"there were no geocodes yet"*. The new grid was then written on its own, over everything else. The `basic_mosaic` entry stayed in the geocode list, so the project still looked complete; only the cells were gone.
+
+How to check: open **Geocodes** and look at the object count next to `basic_mosaic`. A group listed with **0 objects** is one this bug emptied. Results computed while it was empty do not include the mosaic and should be re-processed once it is restored.
+
+The fix has two parts. A geocode table that cannot be read now stops the operation with an error instead of being treated as absent, so the failure can no longer look like an empty project. And adding grid levels no longer loads the table at all — it streams through it, which removed the size limit that caused the failure in the first place: the merge that needed 23 GB now peaks at 0.5 GB and takes 15 seconds on a 19.4-million-cell table.
+
+Small projects were never affected. The read only failed once the mosaic grew past what memory allowed, which is why this went unnoticed through several releases.
+
+### 3D landscapes in the QGIS export, in two flavours
+
+The generated `qgis/mesa_results.qgz` carries interactive 3D views, and every geocode layer now gets two of them:
+
+- **Asset overlap** — column height follows the number of overlapping asset groups.
+- **Sensitivity** — column height follows the A–E sensitivity code, A tallest, E short but still visible, coloured with the same palette as the 2D sensitivity map.
+
+Columns used to be sized from the extent of the whole project, which meant every layer got the same height regardless of how big its cells are. On a fine grid that produced columns thirty times taller than the cell is wide — they read as pipes, and from any normal viewing angle you saw only their sides. Height is now proportioned to the cell, so a landscape looks like a landscape at every grid level.
+
+`basic_mosaic` gets the same treatment, with one addition: its cells follow the assets they were cut from, so a project can contain a handful of enormous ones. In one project a single cell covers 186 km², a third of the mosaic, and at full height it formed a lid over everything else. Cells far larger than their layer's typical cell now render semi-transparent, keeping the detail underneath visible without dropping anything from the map.
+
+### Projects are much smaller on disk, and one processing step is gone
+
+The analysis table that Intersect produces holds one row for every combination of a grid cell and an asset that touches it. Each of those rows also carried a full copy of the cell's outline — so a cell overlapped by forty assets stored its outline forty times, and a single complicated mosaic cell could carry two megabytes of outline in every one of them.
+
+Measured on real projects, those repeated outlines were between 72% and 83% of the whole table. One package had a 30.4 GB analysis table where the same outlines, stored once, take 2.15 GB.
+
+Cell outlines are now stored once, in the geocode table where they always lived, and looked up when something needs them. A few other columns that repeated the same value on every row of a cell went with them. Running the same project through both versions produced the identical 65,541 rows with the identical values, in an analysis table **92.8% smaller**.
+
+What this does *not* change is how long processing takes: the same comparison ran in 495 seconds against 505. The intersection work that dominates a run is untouched. What you gain is disk space, and the memory headroom that lets very large projects finish at all.
+
+Two things follow that you will see:
+
+- **The Backfill step is gone.** It existed only to copy each cell's area into every one of that cell's rows, which meant reading and rewriting the entire analysis table to add eight bytes per row. Area is a property of the cell, so it now stays with the cell. The processing stage list is numbered 1–9 without it.
+- **Study areas work on large projects.** Analysing against a study-area polygon used to load the whole analysis table into memory first, which on a large project could not complete at all. It now reads only the cells the polygon actually touches.
+
+If you have projects processed with an earlier version, they keep working — nothing needs converting. Re-running Process is what shrinks them.
+
+### Faster map tiles, and overview tiles now show the highest value
+
+Tile rendering was rebuilt around how the work actually scales. On a real project the tile stage went from 63.3 to 37.3 seconds, and the drawing core itself — the part that grows with the number of cells — is 3.1× faster. On large projects the difference is larger still, and more importantly the memory ceiling that made very large mosaics fail to render is gone: the cell outlines are now shared between the worker processes instead of copied into each one.
+
+There is one visible change, and it is worth knowing about. On a zoomed-out tile a single pixel can cover hundreds of cells. Until now, whichever cell happened to be drawn last won that pixel — an arbitrary outcome that could differ between two runs of the same data. **The highest value now wins.**
+
+For the sensitivity and importance maps that is the precautionary reading, and it matches what those layers already mean: they show a maximum. For the two count layers — overlapping assets and asset groups — it means an overview pixel shows *the busiest cell underneath it*, not a typical one. Zooming in always resolves it to the real per-cell values.
+
+Tiles now record which rule was used, so a viewer can say so rather than leave you to assume.
+
+### Classification is now something you ask for
+
+Classification joined every Process run as soon as a geocode layer had been configured, and it is by
+some distance the most expensive thing MESA does: it fits a Gaussian Mixture for every number of
+classes in the search range and picks the best, over every cell in the chosen layer, and it does
+that again on every run. A range of 2–15 means fourteen fits. On a large `basic_mosaic` that is the
+difference between a processing run you can wait for and one you leave overnight.
+
+**Configure → Classification** now opens with a tick box, off by default: *Run Classification as
+part of Process*. Alongside it is a short note on what the stage costs, so the choice is an informed
+one rather than a guess. The settings below it grey out while it is off — a configuration you made
+earlier is still visible and still saved, it simply is not used.
+
+With it off, Process skips Classification in both modes: in normal mode the stage does not run, and
+in advanced mode its checkbox is greyed out with the reason shown when you hover it. Nothing else in
+the pipeline depends on it, so everything else finishes as before. Running the classification tool
+directly is unaffected — the tick box governs whether the stage joins a Process run, not whether you
+are allowed to run one.
+
+If you use Classification regularly, tick it once and it stays ticked.
+
+### The classification popup names the asset groups
+
+Clicking a cell on the **Classifications** map showed its type, certainty, overlap count and the top
+importance × susceptibility bins — everything about *how* sensitive the type is, and nothing about
+*what it is made of*. The popup now also lists the type's main asset groups, the same text the
+Classifications table shows in its "Top asset groups" column, for example *Minor road corridor
+(30 m buffer), Shrubland, Grassland*.
+
+Both views of the map do this: the vector view on smaller layers and the raster view used for large
+ones.
+
+### Grid levels are named with two digits
+
+Generated grids are now named with a two-digit level: **`H3_R07`** instead of `H3_R7`, and
+**`QDGC_L06`** instead of `QDGC_L6`. Levels 10 and above keep their names (`H3_R10`, `QDGC_L11`).
+
+The reason is order. Lists of geocode groups — among them the report's map selection and the maps —
+sorted the names as text, so `H3_R10` came before `H3_R7` and the finest grid appeared first. With two digits, alphabetical order is level order: `H3_R07`, `H3_R08`,
+`H3_R09`, `H3_R10`.
+
+The same ordering decided which grid MESA falls back to when a project has no `basic_mosaic`. That
+fallback is meant to be the coarsest H3 grid, but with `H3_R10` sorted first it picked the finest —
+the one with the most cells and the slowest to work with. It now picks the coarsest, as intended.
+
+**Existing projects are renamed automatically.** The first time MESA 5.7 starts on a project, and
+whenever you restore a package made by an older MESA, it renames the grids everywhere they are
+stored: the geocode and result tables, the map tile files, and grid names in `config.ini` settings
+such as `segment_geocode_layer`. It takes well under a second on an ordinary project, and you do
+not need to run Process again. Only the *name* of the grid changes — the H3 cell indexes and QDGC
+cell codes inside it are exactly as before.
+
+If you refer to grid names outside MESA — in your own scripts, QGIS styles or notes — update them to
+the two-digit form.
 
 ---
 

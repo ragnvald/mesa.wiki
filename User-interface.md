@@ -59,7 +59,7 @@ Use these actions when source data has changed or must be created.
 <a href="images/overview_prepare_data.png"><img src="images/overview_prepare_data.png" style="max-height:340px; width:auto;"></a>
 
 - **Assets** - import area assets from `input/asset/` and maintain asset-group metadata. The Import tab has two convenience options on by default: **Dissolve adjacent polygons** (merges touching polygons that share identical attributes, removing source-grid moiré) and automatic buffering of point and line inputs using `default_point_buffer_m` / `default_line_buffer_m` so zero-area features still contribute to processing. The **Edit** tab shows a provenance line above the form (`Imported from: <path> · <utc> · N layer(s)`) so it is always clear which `input/asset/` folder the current parameter rows came from after multiple re-imports.
-- **Geocodes** - import geocode layers or generate supported grids used by analysis and reporting. **Suggest H3** / **Suggest QDGC** take a min/max cell size in metres and list the levels that match. From 5.6 each matching level arrives as its own **checkbox**, all ticked; untick the ones you do not want and **Generate** builds only the rest. A wide range matches many levels — 50 m to 50 km spans R4 to R10 — so this is usually a trim rather than a pick. Unticking everything disables Generate.
+- **Geocodes** - import geocode layers or generate supported grids used by analysis and reporting. **Suggest H3** / **Suggest QDGC** take a min/max cell size in metres and list the levels that match. From 5.6 each matching level arrives as its own **checkbox**, all ticked; untick the ones you do not want and **Generate** builds only the rest. A wide range matches many levels — 50 m to 50 km spans R4 to R10 — so this is usually a trim rather than a pick. Unticking everything disables Generate. Generated grids are named with a two-digit level — `H3_R07`, `QDGC_L06`, `H3_R10` — so they list in level order *(5.7)*.
 - **Atlas** - import or create atlas polygons and maintain atlas page metadata. The helper now surfaces existing atlas state on open, asks before overwriting, and includes a **Delete** action for the current atlas.
 
 <a href="images/ui_asset_manage.png"><img src="images/ui_asset_manage.png" style="max-height:320px; width:auto;"></a>
@@ -229,7 +229,7 @@ AI is **off by default**. MESA does all of its analysis locally; nothing is sent
 
 ## About tab
 
-The launcher window title reads the active version from `config.ini` (e.g. `5.6.0`); when running from a packaged build the launcher banner adds the build timestamp (`5.6.0 Build 2026-XX-XX HH:MM`). The **About** tab is where the full picture lives:
+The launcher window title reads the active version from `config.ini` (e.g. `5.7.0`); when running from a packaged build the launcher banner adds the build timestamp (`5.7.0 Build 2026-XX-XX HH:MM`). The **About** tab is where the full picture lives:
 
 - **About MESA** - version line plus a short description of what the system does.
 - **How it works** - the four-phase workflow at a glance (Prepare → Configure → Process → Review).
