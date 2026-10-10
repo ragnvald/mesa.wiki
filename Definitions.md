@@ -39,6 +39,11 @@ You can change the strategy later and re-run; the choice only controls whether t
 ### The built-in geocode: `basic_mosaic`
 `basic_mosaic` is itself a geocode produced from the asset geometry: it is a non-overlapping polygon mosaic created from the combined footprint of all imported asset objects. Each polygon represents an area where one or more assets are present (including overlaps), so areas with no assets are not part of the mosaic. Because it is always available and reflects where assets actually occur, it is the default basis used by the report engine and for quick QA.
 
+<center><a href="images/method_mosaic_creation.png"><img src="images/method_mosaic_creation.png" style="max-height:420px; width:auto;"></a></center>
+
+*How the basic mosaic is created, shown on constructed data. Overlapping asset polygons (a) are reduced to their combined boundary lines (b), which partition the area into non-overlapping mosaic units (c). Each unit then carries the number of overlapping assets (d) and, after processing, a sensitivity value such as the maximum (e).*
+
+
 Because `basic_mosaic` is derived directly from the asset footprint, it is the most logical (and, for exact asset-covered area totals, effectively the only strictly “true”) geocode for calculating areas. Other geocodes (administrative units, QDGC, H3, etc.) are still useful for reporting and communication, but they inevitably introduce aggregation choices.
 
 ### Other geocodes you can use

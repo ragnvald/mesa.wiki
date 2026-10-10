@@ -22,6 +22,11 @@ Atlases are used to screen areas for development, support the Environmental Impa
 
 In general, the development of an environmental sensitivity atlas should follow the procedure outlined in Figure 1, however each step can be adapted to the local context based on the intended use of the atlas, stakeholders’ values, drivers of change, data availability and the technical capacity of the users. This document provides step-by-step guidance for the process outlined in Figthe next figure.
 
+<center><a href="images/method_atlas_steps.png"><img src="images/method_atlas_steps.png" style="max-height:380px; width:auto;"></a></center>
+
+*The main steps in developing a MESA-based sensitivity atlas. Validation can send the work back to the identification of assets; the steps are meant to be iterated.*
+
+
 This document addresses the environmental sensitivity mapping process in relation to ecological assets. A separate process should be conducted for socio-economic assets with the appropriate stakeholders and experts. Due to a lack of comparability, the sensitivities of ecological and socio-economic assets are not to be aggregated. Instead, the atlas should present both asset types side-by-side so that both are considered in the decision-making process.
 
 The MESA methodology combines the ecological and socioeconomic importance of an asset with the susceptibility of that asset to a defined pressure, to determine the overall Sensitivity of a given area. Whilst MESA was developed initially for pressures related to oil and gas, it can be applied to a variety of pressures (e.g., habitat loss, flooding). The sensitivity of an area is the product of asset importance and asset susceptibility.
@@ -313,6 +318,8 @@ Scores for impact severity and the potential for recovery are then combined in a
 |
 | colspan="5" |Impact Severity
 |}
+<center><a href="images/method_susceptibility_matrix.png"><img src="images/method_susceptibility_matrix.png" style="max-height:260px; width:auto;"></a></center>
+
 Susceptibility matrix combining impact severity and potential to recover. Susceptibility ranges from Low (green) to Very High (red), with assets that experience very severe impacts with limited or no potential to recover being the most susceptible.
 
 # Combining
@@ -321,4 +328,9 @@ Once the importance and susceptibility rankings have been established, they are 
 Sensitivity ranking matrix combining the importance and susceptibility rankings for each asset.
 
 While the math can be performed manually, in practice MESA automates it as part of processing: it writes per-feature fields (`importance_max`, `sensitivity_max`, `index_owa`, etc.), exports them to GeoParquet, and renders MBTiles with the matching color ramps. This means analysts and decision-makers always see the latest calculations without rebuilding layouts by hand. (Technical implementation details: [[Technical]].)
+
+<center><a href="images/method_stacked_flattened.png"><img src="images/method_stacked_flattened.png" style="max-height:400px; width:auto;"></a></center>
+
+*Stacked and flattened representations of sensitivity. In the stacked representation every asset that intersects a mosaic unit keeps its own importance and susceptibility; an aggregation rule - here the maximum - reduces them to one value per unit. In MESA these are the tables `tbl_stacked` and `tbl_flat`.*
+
 
