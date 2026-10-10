@@ -14,6 +14,20 @@ Prerequisites:
 
 Open QGIS by double-clicking `qgis/mesa.qgz`.
 
+## The generated results project (`mesa_results.qgz`)
+
+Alongside the template, MESA writes a second project, `qgis/mesa_results.qgz`, built from your own results. From MESA 5.7 this is its own step in **Process** — stage 7, *QGIS project* — and it needs only the flattened results (`tbl_flat`), so it is produced even if you skip the Tiles stage. Re-run that stage alone, in Advanced mode, to refresh the project after new results.
+
+The generated project carries two interactive **3D landscapes** for every geocode layer, saved as 3D map views (in QGIS: **View → 3D Map Views**):
+
+- **Asset overlap** — column height follows the number of overlapping asset groups.
+- **Sensitivity** — column height follows the A–E sensitivity code, A tallest, coloured like the 2D sensitivity map.
+
+Column height is proportioned to the size of the cells in each layer, so the landscape reads as a landscape on both coarse and fine grids. In `basic_mosaic`, cells far larger than is typical for the layer are drawn semi-transparent so they do not hide the detail around them.
+
+<!-- qgis_3d_landscape.png — the two 3D map views of one geocode layer in QGIS (pending; needs QGIS). -->
+<a href="images/qgis_3d_landscape.png"><img src="images/qgis_3d_landscape.png" style="max-height:340px; width:auto;"></a>
+
 # QGIS opened
 
 When QGIS opens, the project can optionally pan/zoom to your data. This behavior depends on QGIS macros:

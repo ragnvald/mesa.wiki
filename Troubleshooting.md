@@ -153,6 +153,27 @@ From MESA 5.5, `basic_mosaic` runs a **pre-flight memory check** before it start
 - This is expected on a large asset set relative to the machine's RAM. Rough ceilings are ~1.3M assets on 16 GB, ~3M on 32 GB, ~6M on 64 GB, ~11M on 128 GB. For areas beyond your host's ceiling, use an **H3** or **QDGC** grid geocode layer instead of `basic_mosaic` — these tessellate the area without the single global union.
 - On a host with genuinely ample free RAM that is still being blocked, the gate can be tuned or overridden via the `mosaic_preflight_*` keys in `config.ini` (see [[Advanced]]) — raise the safety fraction or, as a last resort, allow oversized runs at the risk of an out-of-memory crash.
 
+## basic_mosaic is listed with 0 objects
+
+Open **Geocodes** and look at the object count next to `basic_mosaic`. If it says **0 objects**, the mosaic was emptied by a bug present in every MESA 5 release up to and including 5.6: generating an H3 or QDGC level on a project with a very large mosaic could overwrite the geocode table with the new grid alone, without any message.
+
+- Rebuild the mosaic (**Geocodes → Build mosaic**) in MESA 5.7 or later, then re-run **Process**. Results computed while the mosaic was empty do not include it.
+- MESA 5.7 cannot cause this: a geocode table that cannot be read stops the operation with an error, and adding grid levels no longer loads the table into memory.
+
+See [[Mesa-changelog-overview]] for the background.
+
+## Classification did not run
+
+From MESA 5.7 Classification is **off by default**. Open **Configure → Classification** and tick **Run Classification as part of Process**, then run Process again. In the Process runner's Advanced mode, a greyed-out *5. Classification* shows the reason when you hover it.
+
+## "A report is already being generated"
+
+Only one report is written at a time. If you press **Create report** while one is running, MESA says so and tells you when the running one started — wait for it to finish (the first run on a new area downloads basemap tiles and can take several minutes). Opening the report window again brings the existing window forward rather than opening a second one.
+
+## MESA asks about unsaved changes when I close a window
+
+From 5.7 every window with editable fields asks **Save / Discard / Cancel** before changes would be lost. **Cancel** returns you to the window. If you see the prompt in **Parameters** although you expected it to save by itself: it no longer does — press **Save**, or answer the prompt.
+
 ## Still stuck?
 
 When reporting a problem, include:

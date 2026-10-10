@@ -180,7 +180,7 @@ The heavy processing path is:
 
 The process runner can execute (eight numbered stages):
 
-- data processing (Prep / Intersect / Flatten / Backfill / **Segment** as independent sub-stages, with sliver cleanup as an option)
+- data processing (Prep / Intersect / Flatten / **Segment** as independent sub-stages, with sliver cleanup as an option; the Backfill sub-stage was removed in 5.7)
 - tiles processing
 - lines processing
 - analysis processing
@@ -271,7 +271,7 @@ Most users should leave `config.ini` alone, but some projects benefit from tunin
 
 Common processing knobs include:
 
-- `max_workers`, `flatten_max_workers`, `flatten_small_max_workers`, `flatten_huge_partition_mb`, `tiles_max_workers`, `backfill_max_workers` — keep these at `0` to delegate runtime sizing to `auto_tune`. Set a positive integer to override exactly.
+- `max_workers`, `flatten_max_workers`, `flatten_small_max_workers`, `flatten_huge_partition_mb`, `tiles_max_workers` — keep these at `0` to delegate runtime sizing to `auto_tune`. Set a positive integer to override exactly.
 - `auto_workers_min`, `auto_workers_max`
 - `approx_gb_per_worker`, `flatten_approx_gb_per_worker`, `tiles_approx_gb_per_worker`
 - `mem_target_frac` (0.70 on Apple Silicon, 0.85 elsewhere)

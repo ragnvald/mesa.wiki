@@ -9,7 +9,7 @@ questions and run in different places:
 |---|---|---|
 | Question | *“Which sensitivity codes co‑occur here?”* | *“What kind of sensitivity pattern is this place part of?”* |
 | Code | `code/segmentation.py` | `code/segmentation_run.py` |
-| Runs as | a sub‑stage of the processing pipeline | a stage of the processing pipeline (on by default when configured; set up under Configure → **Classification**) |
+| Runs as | a sub‑stage of the processing pipeline | a stage of the processing pipeline, **off by default from 5.7** — tick *Run Classification as part of Process* under Configure → **Classification** |
 | Method | deterministic **signatures** | **Gaussian Mixture** on the (importance, susceptibility) histogram |
 | Output tables | `tbl_segmentation`, `tbl_segmentation_profiles` | `tbl_seg_mv`, `tbl_seg_mv_profile` |
 | Touches the other? | no | no — but is **validated against** signatures (ARI/NMI) |

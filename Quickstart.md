@@ -61,7 +61,7 @@ The launcher also has three supporting tabs:
 
 1. Open **Workflows -> Process (step 3) -> Process**.
 2. In the process runner, select the steps you want:
-   - **Data processing** (Prep / Intersect / Flatten / Backfill / **Segment** as sub-stages)
+   - **Data processing** (Prep / Intersect / Flatten / **Segment** as sub-stages)
    - **Tiles processing**
    - **Lines processing**
    - **Analysis processing**
@@ -85,7 +85,7 @@ After the first end-to-end run, every stage's output sits on disk and downstream
 
 1. Run the full pipeline once so all the parquet outputs exist.
 2. Change the parameter you want to try (typically importance or susceptibility in the **Parameters** helper).
-3. In the **Process** runner switch to **Advanced** and tick **only** the stages affected by your change — for sensitivity tweaks that is **Flatten + Backfill**, then **Tiles** if you want the map layers refreshed and **Analysis** if you want the comparison outputs refreshed.
+3. In the **Process** runner switch to **Advanced** and tick **only** the stages affected by your change — for sensitivity tweaks that is **Flatten**, then **Tiles** if you want the map layers refreshed and **Analysis** if you want the comparison outputs refreshed.
 
 The full mapping from "what I changed" to "which stages I need to rerun" lives in [Advanced → Iterative workflow](Advanced#iterative-workflow-full-run-first-then-re-run-only-what-changed). It covers weight changes, mosaic-tuning changes, geocode additions, asset re-imports, and tile / line / analysis adjustments.
 

@@ -6,7 +6,9 @@ This page summarises the user-visible changes in each MESA release, newest first
 
 ## New in 5.7
 
-MESA 5.7 is in preparation. This section is written as the work lands, so it is complete for what is listed and will grow before release.
+MESA 5.7 is a release about **scale and safety**. Projects take far less disk and memory, map tiles render faster, and one data-loss bug that affected every earlier MESA 5 release is fixed. Around that, the interface was gone through window by window: MESA now asks before unsaved edits are lost, destructive actions are harder to trigger by accident, and the QGIS project, GeoNode publishing and the asset tools all gained functionality.
+
+If you only read one section, read the first one.
 
 ### Important: generating H3 or QDGC could delete your mosaic
 
@@ -112,6 +114,85 @@ cell codes inside it are exactly as before.
 
 If you refer to grid names outside MESA — in your own scripts, QGIS styles or notes — update them to
 the two-digit form.
+
+### The QGIS project is its own processing stage
+
+`qgis/mesa_results.qgz` used to be produced only as a by-product of the Tiles stage. If you skipped Tiles, or it could not run, you got no QGIS project even though the results it is built from were ready.
+
+It is now **stage 7, QGIS project**, with its own checkbox in Advanced mode. It needs only the flattened results (`tbl_flat`), so it can be run or re-run on its own. In Normal mode it runs whenever those results exist or are being produced in the same run. The stage list is: **1 Prep · 2 Intersect · 3 Flatten · 4 Segment · 5 Classification · 6 Tiles · 7 QGIS project · 8 Lines · 9 Analysis**.
+
+<!-- ui_processing_pipeline_run_advanced.png — Process runner in Advanced mode, showing the
+     nine numbered stages including "7. QGIS project". -->
+<a href="images/ui_processing_pipeline_run_advanced.png"><img src="images/ui_processing_pipeline_run_advanced.png" style="max-height:340px; width:auto;"></a>
+
+### MESA asks before your edits are lost
+
+Until now, no MESA window kept track of whether you had changed something without saving it. Closing a window, pressing Reload, or in the Atlas editor simply moving to the next page, discarded what you had typed without a word.
+
+Every window with editable fields now notices unsaved changes and asks **Save / Discard / Cancel** before they would be lost. Cancel is the default, so pressing Enter never throws work away.
+
+<!-- ui_unsaved_changes_dialog.png — the Save / Discard / Cancel prompt. -->
+<a href="images/ui_unsaved_changes_dialog.png"><img src="images/ui_unsaved_changes_dialog.png" style="max-height:200px; width:auto;"></a>
+
+Where you will meet it:
+
+- **Assets, Geocodes and Atlas editors** — on close and on Reload. In the Atlas editor also on Previous / Next, where edits used to disappear.
+- **Before a job that rewrites what you are editing** — an asset import, building the mosaic, generating H3 or QDGC, importing geocodes, or deleting a group. Asking afterwards would be too late.
+- **Classification setup** and the main window's **Config**, **Welcome** and **AI connection** sections — on close. The main window asks once and names the sections that have changes.
+- **Parameters** — see below.
+
+Two related problems were found while doing this, and both are fixed:
+
+- **Parameters could overwrite work done in Assets.** The Parameters window saved the whole asset-group table every time it closed, from the copy it loaded when it opened. A title, purpose or style you had saved in the Assets window in the meantime was silently replaced with the old value. Parameters now saves only the importance and susceptibility values, into the table as it is on disk at that moment. It also no longer saves by itself on close: like every other window it asks, and only when something has changed.
+- **Tune processing could be undone by "Save all".** After you committed a tuning, the Config tab kept showing the old values, so pressing **Save all** there wrote them back. The Config tab now shows the tuned values immediately.
+
+### Buttons: one place for Exit, and harder to do damage by accident
+
+- **Exit is top-right in every window.** It sat at the bottom in several of them, in different places.
+- **Destructive buttons look destructive** — Restore data, Delete token, Delete current atlas and Delete selected on the GeoNode server are marked in the same muted red as the other delete actions.
+- **Enter no longer confirms a deletion.** In the confirmation for Clear output, Restore, Move workspace and deleting geocode groups, the safe answer is now the default one.
+- **Three actions that acted at once now ask first:** deleting the AI token, **Cancel** in the Process runner (it discards the run so far), and **Load from Excel** in Parameters (it replaces the current values and saves them straight away).
+- **A running job cannot be started twice.** The buttons that start a mosaic build, a grid generation, a geocode or atlas import are locked while the job runs and come back when it finishes. A double-click used to start two jobs writing the same files.
+- **The main action stands out.** Each window has one highlighted button for what the window is for — Process, Create report, Save. A button that cannot be used now looks greyed out; some looked clickable when they were not.
+
+### Publish to GeoNode: maps, styles, segmentation and dashboards
+
+Publishing to a GeoNode server now produces something that looks like the MESA Maps window rather than a set of grey layers.
+
+- **One map per geocode group**, with Sensitivity, OWA index, Importance, number of asset groups and number of asset objects as switchable layers. Each group is uploaded once; the layers are styles on the same dataset, coloured as in MESA.
+- **Assets are published in the MESA map's colours**, one legend entry per asset group.
+- **Segmentation levels can be published**, styled by signature and, where clustering exists, by cluster.
+- **Dashboards** *(new)*: with *Create a GeoNode dashboard per geocode group and segmentation level* ticked — it is by default — MESA builds a dashboard for each one: a map, key figures and charts such as area per sensitivity class, which follow the map as you zoom and pan.
+- **Your own titles.** Each dataset, map and dashboard has a title field, pre-filled with a default, so what GeoNode shows reads as your project.
+- **Manage server** *(new tab)*: list the datasets, maps and dashboards on the server, filter them, and delete what is no longer needed — including a quick selection of everything MESA published.
+
+<!-- ui_geonode_manage_server.png — Publish to GeoNode window on the Manage server tab. -->
+<a href="images/ui_geonode_manage_server.png"><img src="images/ui_geonode_manage_server.png" style="max-height:340px; width:auto;"></a>
+
+<!-- geonode_dashboard_example.png — a published MESA dashboard in GeoNode (map, counters,
+     A–E area chart). Browser screenshot; cannot be produced by the capture tool. -->
+<a href="images/geonode_dashboard_example.png"><img src="images/geonode_dashboard_example.png" style="max-height:340px; width:auto;"></a>
+
+### Assets: upload files and delete a group from inside MESA
+
+- **Upload assets** picks `.gpkg`, `.shp` or `.parquet` files anywhere on disk, copies them into the asset folder and offers to import them straight away. A shapefile brings its companion files with it, and MESA tells you before anything already in the folder is overwritten. The existing button is now called **Import assets from folder**, so the two routes are easy to tell apart.
+- **Delete asset** on the Edit tab removes one asset group and its objects from the project. The source file is left where it is — importing the folder again brings the group back — and the confirmation says so. Results already computed still refer to the group until you run Process again.
+- **Delete all data** on the Manage data tab empties both the results and the four source folders, for starting a project over. Your settings (`config.ini` and `input/settings.xlsx`) are kept.
+
+### Reports: one window, and a clear message when a report is already running
+
+Starting a second report while the first was still being written could produce a Word file that would not open. MESA now allows one report run at a time. If you press **Create report** while one is running, a message tells you so and when the running one started. Opening the report window a second time brings the existing window forward instead of opening another.
+
+### Maps: "Link zoom & pan" holds the view again
+
+**Link zoom & pan** had stopped keeping the same area in view when you switched between the map tabs; it does so again. Switching layer on the Overview tab also no longer resets the zoom — the view only re-frames when you choose a different geocode group.
+
+### Smaller fixes
+
+- **The progress map shows what is actually computed.** Areas turn light green when intersected and dark green when their results are written. It used to colour areas by count rather than by which ones had finished, and turned everything green before the sensitivity values existed.
+- **Projects with an incomplete geocode file open normally.** A geocode table written by an early 5.7 development build could stop processing with an error about a missing coordinate system, and hide the Classification rasters. MESA now reads such files correctly; nothing needs regenerating.
+- **Saving in the Assets editor no longer breaks atlas generation.** Each save had stripped the spatial metadata from the asset-group table, after which creating an atlas failed.
+- **macOS:** the Tiles and Classification stages now run in the packaged app; they failed with "Missing helper" while the data stages ran.
 
 ---
 

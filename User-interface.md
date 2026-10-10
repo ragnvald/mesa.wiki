@@ -2,14 +2,14 @@
 
 The MESA 5 desktop launcher opens on **Workflows** and organizes the project into four practical phases: prepare data, configure the project, run processing, and review results. The desktop and the embedded helper windows share a PySide6-based visual style.
 
-> **Screenshots are being refreshed.** The captions describe the current build; some images may temporarily show the previous tab layout while new captures are produced.
+> **Screenshots were refreshed for MESA 5.7.** A few images that cannot be captured automatically are marked as pending; the text describes the current build.
 
 The launcher has six tabs (Welcome was added in MESA 5.1):
 
 - **Welcome** - project name and short description form; first thing a fresh checkout sees
 - **Workflows** - launch the per-phase tools
 - **Status** - read project counters, recent activity, and headline metrics
-- **Manage data** - back up, restore, clear output, publish to GeoNode
+- **Manage data** - store and restore packages, clear output, delete all data, publish to GeoNode
 - **Config** - edit `config.ini` directly; also opens the **Tune processing** popup
 - **About** - build information, system profile, and the **Credits…** dialog
 
@@ -37,6 +37,18 @@ This screenshot shows the **Config** tab.
 
 This screenshot shows the **About** tab.
 
+## Behaviour shared by all windows
+
+A few things work the same way everywhere, from MESA 5.7:
+
+- **Exit is in the top-right corner** of every window — in the tab bar where a window has tabs, otherwise on a row at the top.
+- **Unsaved changes are never dropped silently.** If you close a window, press Reload, or start something that would replace what you are editing, MESA asks **Save / Discard / Cancel**. Cancel is the default, so Enter keeps you where you are.
+- **One highlighted button per window** marks the main action (Process, Create report, Save). Buttons that delete or replace data are tinted red and ask for confirmation, with the safe answer as the default.
+- **A job that is running cannot be started again.** Its buttons are greyed out until it finishes.
+
+<!-- ui_unsaved_changes_dialog.png — the Save / Discard / Cancel prompt. -->
+<a href="images/ui_unsaved_changes_dialog.png"><img src="images/ui_unsaved_changes_dialog.png" style="max-height:200px; width:auto;"></a>
+
 ## Welcome tab
 
 The launcher opens on **Welcome** the first time you start MESA against a fresh workspace. It contains two things:
@@ -58,7 +70,7 @@ Use these actions when source data has changed or must be created.
 
 <a href="images/overview_prepare_data.png"><img src="images/overview_prepare_data.png" style="max-height:340px; width:auto;"></a>
 
-- **Assets** - import area assets from `input/asset/` and maintain asset-group metadata. The Import tab has two convenience options on by default: **Dissolve adjacent polygons** (merges touching polygons that share identical attributes, removing source-grid moiré) and automatic buffering of point and line inputs using `default_point_buffer_m` / `default_line_buffer_m` so zero-area features still contribute to processing. The **Edit** tab shows a provenance line above the form (`Imported from: <path> · <utc> · N layer(s)`) so it is always clear which `input/asset/` folder the current parameter rows came from after multiple re-imports.
+- **Assets** - import area assets from `input/asset/` and maintain asset-group metadata. The Import tab has two convenience options on by default: **Dissolve adjacent polygons** (merges touching polygons that share identical attributes, removing source-grid moiré) and automatic buffering of point and line inputs using `default_point_buffer_m` / `default_line_buffer_m` so zero-area features still contribute to processing. The **Edit** tab shows a provenance line above the form (`Imported from: <path> · <utc> · N layer(s)`) so it is always clear which `input/asset/` folder the current parameter rows came from after multiple re-imports. From 5.7 **Upload assets** copies `.gpkg`, `.shp` or `.parquet` files from anywhere on disk into the asset folder and offers to import them (the folder import is now labelled **Import assets from folder**), and **Delete asset** on the Edit tab removes one asset group and its objects from the project while leaving the source file in place.
 - **Geocodes** - import geocode layers or generate supported grids used by analysis and reporting. **Suggest H3** / **Suggest QDGC** take a min/max cell size in metres and list the levels that match. From 5.6 each matching level arrives as its own **checkbox**, all ticked; untick the ones you do not want and **Generate** builds only the rest. A wide range matches many levels — 50 m to 50 km spans R4 to R10 — so this is usually a trim rather than a pick. Unticking everything disables Generate. Generated grids are named with a two-digit level — `H3_R07`, `QDGC_L06`, `H3_R10` — so they list in level order *(5.7)*.
 - **Atlas** - import or create atlas polygons and maintain atlas page metadata. The helper now surfaces existing atlas state on open, asks before overwriting, and includes a **Delete** action for the current atlas.
 
@@ -77,8 +89,12 @@ Use these tools before heavy runs.
 - **Parameters** - adjust processing rules such as weights, thresholds, and related setup values.
 - **Lines** - import and edit line datasets such as transport, rivers, utilities, or coastlines. Lines are configuration-stage rather than prep-stage because they only matter when the line analysis is enabled.
 - **Analysis** - define study-area polygons and named analysis groups.
+- **Classification** - decide whether Classification runs as part of Process, and with which settings. The window opens with a tick box, **Run Classification as part of Process**, which is **off by default** *(5.7)*: Classification is the slowest stage MESA has, so it only joins a run when you ask for it. The settings below the tick grey out while it is off but keep their values. See [Classification](Segmentation-and-clustering#3-classification-segmentation_runpy).
 
-Both tools open in the **Special focus** window (Lines and Analysis as tabs). Their maps now behave consistently: each opens zoomed to the **geocode area** — the extent of your geocode layer, not the drawn lines — and draws a light **bounding box** around that area so you always see where the data sits. The Analysis area box is faint so map detail and features underneath stay readable, and the **Home** button re-frames the geocode area at any time.
+<!-- ui_segmentation_setup.png — Configure → Classification, showing the opt-in tick box. -->
+<a href="images/ui_segmentation_setup.png"><img src="images/ui_segmentation_setup.png" style="max-height:320px; width:auto;"></a>
+
+Lines and Analysis open in the **Special focus** window (as two tabs). Their maps now behave consistently: each opens zoomed to the **geocode area** — the extent of your geocode layer, not the drawn lines — and draws a light **bounding box** around that area so you always see where the data sits. The Analysis area box is faint so map detail and features underneath stay readable, and the **Home** button re-frames the geocode area at any time.
 
 <a href="images/ui_processing_setup.png"><img src="images/ui_processing_setup.png" style="max-height:320px; width:auto;"></a>
 
@@ -93,23 +109,33 @@ Use **Process** to run heavy computation and refresh outputs.
 <a href="images/overview_run_processing.png"><img src="images/overview_run_processing.png" style="max-height:340px; width:auto;"></a>
 
 - **Process** opens the unified processing runner.
-- The runner can execute, in order:
-  1. **Data processing** - prep, intersect, flatten, **backfill**, and **segment** as independent numbered sub-stages
-  2. **Tiles processing**
-  3. **Lines processing**
-  4. **Analysis processing**
-- **Segment** (sub-stage 5) builds a per-geocode-layer segmentation of the analysis result into `tbl_segmentation`: an **overlap-signature typology** — cells are grouped by the *set* of sensitivity codes A–E that co-occur in them (e.g. `B+C+D+E`). This is the only Segment mode; it is deterministic and tuning-free. The former algorithmic clustering was **retired and replaced by the [Classification tool](Segmentation-and-clustering#3-classification-segmentation_runpy)** (Configure → Classification, shown on the **Classifications** tab in Maps). A geocode-group multi-select chooses which layers to segment (default `basic_mosaic`); the results show on the **Segmentation** tab of the **Maps** window and in the report engine. Segment is on by default when data is available — see [[Mesa-changelog-overview]]. The mathematics of both facilities is in [[Segmentation-and-clustering]].
+- The runner can execute, in order, nine numbered stages *(5.7 numbering)*:
+  1. **Prep** - workspace and status
+  2. **Intersect** - builds the analysis table `tbl_stacked`
+  3. **Flatten** - builds the presentation table `tbl_flat`
+  4. **Segment** - builds `tbl_segmentation`
+  5. **Classification** - only when switched on under Configure → Classification
+  6. **Tiles** - the MBTiles the Maps window shows
+  7. **QGIS project** - writes `qgis/mesa_results.qgz`; needs only `tbl_flat`, so it can run without Tiles *(new in 5.7)*
+  8. **Lines**
+  9. **Analysis** - study areas
+
+  The **Backfill** stage of earlier versions is gone: cell area is no longer copied into every row of the analysis table (see [[Mesa-changelog-overview]]).
+- **Segment** (stage 4) builds a per-geocode-layer segmentation of the analysis result into `tbl_segmentation`: an **overlap-signature typology** — cells are grouped by the *set* of sensitivity codes A–E that co-occur in them (e.g. `B+C+D+E`). This is the only Segment mode; it is deterministic and tuning-free. The former algorithmic clustering was **retired and replaced by the [Classification tool](Segmentation-and-clustering#3-classification-segmentation_runpy)** (Configure → Classification, shown on the **Classifications** tab in Maps). A geocode-group multi-select chooses which layers to segment (default `basic_mosaic`); the results show on the **Segmentation** tab of the **Maps** window and in the report engine. Segment is on by default when data is available — see [[Mesa-changelog-overview]]. The mathematics of both facilities is in [[Segmentation-and-clustering]].
 - Each materially-costly stage has its own checkbox in the run grid, so any one of them can be re-run without forcing the others to repeat. The intended workflow is to run the full pipeline once and then switch to **Advanced** for selective re-runs after parameter changes — see [Advanced → Iterative workflow](Advanced#iterative-workflow-full-run-first-then-re-run-only-what-changed) for the per-stage cookbook.
 - A **Normal / Advanced** toggle at the top of the runner keeps the default view simple. Switch to **Advanced** to expose per-stage selectors, the directional run-order header row, and the sliver-cleanup option.
 - Status text shows numbered stage progress and includes rerun guidance when individual stages have already completed.
 - **Progress map** is launched from inside the processing runner, not from the main Workflows tab.
 - Worker counts for each stage are decided at runtime by the auto-tune step (see the `[auto-tune]` block at the top of the run log) unless you have set explicit values in `config.ini`.
-- **Cancel** stops the run mid-stage. A watchdog terminates the active subprocess within ~2 seconds, the inter-stage gates prevent follow-on stages from starting, and the runner finishes on a distinct **RUN CANCELLED** marker rather than sitting at "Cancelling…".
+- **Cancel** stops the run mid-stage, after asking for confirmation *(5.7)* because the run so far is discarded. A watchdog terminates the active subprocess within ~2 seconds, the inter-stage gates prevent follow-on stages from starting, and the runner finishes on a distinct **RUN CANCELLED** marker rather than sitting at "Cancelling…".
 - **Single-instance lock.** Each project holds an exclusive `output/.pipeline.lock` while a run is active. Trying to start a second run on the same project produces a clear "another run is already in progress" message instead of two pipelines silently interleaving in `log.txt`. Different MESA projects can still run in parallel on the same host. Stale locks left by a hard crash are reclaimed automatically.
 - **Tiles cleanup when unchecked.** Un-ticking **Tiles** for a re-run deletes existing `.mbtiles` at run start so they cannot silently misalign with the new processing results; the checkbox label surfaces this so the deletion is not a surprise.
 - **Self-calibrating progress weights.** The bar's allocation between Data / Tiles / Lines / Analysis is the moving mean of the last five clean completions per stage, stored in `output/geoparquet/tbl_stage_runtime.parquet`. Cancelled and errored runs are filtered out; first-run defaults are still reasonable.
 
 <a href="images/ui_processing_pipeline_run.png"><img src="images/ui_processing_pipeline_run.png" style="max-height:320px; width:auto;"></a>
+
+<!-- ui_processing_pipeline_run_advanced.png — the runner in Advanced mode with the nine numbered stages. -->
+<a href="images/ui_processing_pipeline_run_advanced.png"><img src="images/ui_processing_pipeline_run_advanced.png" style="max-height:340px; width:auto;"></a>
 
 ### Results (step 4)
 
@@ -120,12 +146,12 @@ Use these tools after processing.
 - **Maps** - one tabbed window (replacing the former separate *Asset map* and *Results map* viewers) with four tabs:
   - **Overview** - the index / sensitivity MBTiles layers over a basemap, with a small per-class area bar chart. Click a cell to identify it: the popup gives the OWA index, the number of asset groups and objects, the area, and the sensitivity / importance / susceptibility figures. From 5.6 it also lists **which** asset groups the cell contains, by their readable names, under *Asset details* — previously you got the counts but had to leave the map to find out what was actually there.
   - **Segmentation** - the signature zones produced by the Segment stage; empty until a project has a segmentation partition. The **Mode** selector offers **Signatures** — the only live mode, colouring cells by the set of A–E codes they carry — and a legacy **Clusters** option that appears *only* for older projects that still hold algorithmic-cluster results (retired; use the Classifications tab instead). The **Zones** table (bottom-right) is **sortable**: it opens sorted by **Sens** (sensitivity), highest first. Click a column header (Zone, Area km², Cells, Sens, Assets) to sort by it, click again to reverse; an up/down arrow marks the active column, and numeric columns start largest-first. The colour legend follows the table sort, so the legend and the table always read in the same order.
-  - **Classifications** - the **types** of sensitivity pattern produced by the [Classification tool](Segmentation-and-clustering#3-classification-segmentation_runpy). Pick a **run**, then **Colour by** *Types* (the categorical type map) or *Certainty* (`p_max`, how firmly each cell belongs to its type). Click a polygon to identify its type, certainty, coverage, and top importance×susceptibility bins. Empty until a Classification run exists.
+  - **Classifications** - the **types** of sensitivity pattern produced by the [Classification tool](Segmentation-and-clustering#3-classification-segmentation_runpy). Pick a **run**, then **Colour by** *Types* (the categorical type map) or *Certainty* (`p_max`, how firmly each cell belongs to its type). Click a polygon to identify its type, certainty, coverage, top importance×susceptibility bins and, from 5.7, the type's main asset groups. Empty until a Classification run exists.
   - **Assets** - imported asset layers, loaded lazily (none selected at first) so the window opens quickly; AI cartography assigns colours when you turn a group on.
 
-  Shared controls: **Link zoom & pan** keeps all maps framed on the same area, plus an **opacity** slider, a **basemap** selector, floating **layer controls**, and **Export PNG** for the active tab.
+  Shared controls: **Link zoom & pan** keeps all maps framed on the same area as you switch tabs (switching layer within a tab never resets the view), plus an **opacity** slider, a **basemap** selector, floating **layer controls**, and **Export PNG** for the active tab.
 - **Compare study areas** - compare analysis groups side by side.
-- **Report engine** - create a Word report from the latest results. Index maps now include legends, area maps are scaled down with explanatory text per section, atlas tile maps show the full atlas grid as context, and each atlas tile heading begins on a fresh page. The report now also has per-method segmentation sub-tables with a **Total area km²** column and report-time multi-selects for geocode groups and segmentation levels. *First run on a new AOI is noticeably slower because basemap tiles are downloaded from OpenStreetMap and cached under `output/tile_cache/`; later runs over the same area are much quicker — see [[Advanced]] for the cache lifetime and tips.*
+- **Report engine** - create a Word report from the latest results. One report is written at a time: pressing **Create report** while one is running shows a message saying so and when it started, and opening the window again brings the existing one forward. Index maps now include legends, area maps are scaled down with explanatory text per section, atlas tile maps show the full atlas grid as context, and each atlas tile heading begins on a fresh page. The report now also has per-method segmentation sub-tables with a **Total area km²** column and report-time multi-selects for geocode groups and segmentation levels. *First run on a new AOI is noticeably slower because basemap tiles are downloaded from OpenStreetMap and cached under `output/tile_cache/`; later runs over the same area are much quicker — see [[Advanced]] for the cache lifetime and tips.*
 
 <a href="images/ui_combined_map.png"><img src="images/ui_combined_map.png" style="max-height:320px; width:auto;"></a>
 
@@ -140,12 +166,12 @@ Use these tools after processing.
 
 ### Classifications map
 
-The unified Maps window has a **Classifications** tab that shows the output of **Classification** (sensitivity *generalisation*): every geocode cell is grouped into one of a handful of **types** by the *shape* of its importance/susceptibility pattern — answering "what kind of sensitivity pattern is this place part of?", complementary to the A–E "how sensitive is this place?" view. Classification runs as a stage in the processing pipeline (on by default when configured under **Configure → Classification**), and one run can cover a single geocode layer, a list, or all of them — each appears as its own entry in the **Run** selector. The legend and a per-type table (cells, area, mean importance/susceptibility, top asset groups) appear alongside.
+The unified Maps window has a **Classifications** tab that shows the output of **Classification** (sensitivity *generalisation*): every geocode cell is grouped into one of a handful of **types** by the *shape* of its importance/susceptibility pattern — answering "what kind of sensitivity pattern is this place part of?", complementary to the A–E "how sensitive is this place?" view. Classification runs as a stage in the processing pipeline when **Run Classification as part of Process** is ticked under **Configure → Classification** (off by default from 5.7), and one run can cover a single geocode layer, a list, or all of them — each appears as its own entry in the **Run** selector. The legend and a per-type table (cells, area, mean importance/susceptibility, top asset groups) appear alongside.
 
 How a layer is drawn depends on its size:
 
-- **Small geocode layers** are drawn as **vectors** — click any cell to identify it (type, certainty, coverage, top imp×sus bins).
-- **Large geocode layers** (for example the fine `basic_mosaic`, with millions of cells) are drawn as a **raster** image instead. These could previously not be displayed at all ("too many polygons"); the raster is generated by the **Tiles** stage. Because Classification now runs as part of the processing pipeline (before Tiles), a normal full run produces these rasters automatically — you only need to re-run Tiles if you classify separately afterwards. Per-cell click-identify is not available on the raster.
+- **Small geocode layers** are drawn as **vectors** — click any cell to identify it (type, certainty, coverage, top imp×sus bins, top asset groups).
+- **Large geocode layers** (for example the fine `basic_mosaic`, with millions of cells) are drawn as a **raster** image instead. These could previously not be displayed at all ("too many polygons"); the raster is generated by the **Tiles** stage. Because Classification now runs as part of the processing pipeline (before Tiles), a normal full run produces these rasters automatically — you only need to re-run Tiles if you classify separately afterwards. On the raster, hovering over a cell identifies it in a readout pinned to the map, with the same fields.
 
 **Colour by** switches between two views:
 
@@ -177,17 +203,23 @@ Use **Manage data** for project-state operations and external publication.
 
 - **Store and restore data**
   - **Store data** saves `input/`, `output/`, and `config.ini` into one MESA package — a single ZIP holding exactly one project. The save dialog suggests a timestamped filename but lets you change folder and filename before writing. A small **Options** dialog appears before the zip starts and lets you decide whether to include MBTiles (on by default) and whether to use **DEFLATE** (the default, openable by Windows Explorer Extract) or **LZMA** (~30–40 % smaller packages, but Windows Explorer cannot open them — most other tools can; a hint warns you).
-  - **Restore data** replaces the current project state with a selected MESA package.
+  - **Restore data** replaces the current project state with a selected MESA package. The button is tinted red and the confirmation defaults to **No**.
   - **Packages made by an older MESA are handled explicitly (5.6).** If the package records an earlier version than the one you are running, MESA asks how to open it rather than guessing. **Re-import from inputs** (recommended) restores the source data, skips the stored results and marks them current — you run Process afterwards, so the numbers reflect this version's fixes. **Upgrade in place** keeps the stored results and marks them current: fast, but those values were computed by the older version. A package holding inputs only takes the re-import path automatically, since there is nothing to keep. Either way the restore replaces `input/`, `output/` and `config.ini`.
   - Both run on a daemon worker thread so the launcher stays responsive while the package grows. A dedicated **progress** dialog shows per-file progress, blocks close while the zip is in flight (so you cannot dismiss it mid-write), and flips to an enabled **OK** button only after the worker finishes.
 - **Clear generated data**
   - **Clear output** removes everything in `output/` while keeping source inputs and configuration intact.
+  - **Delete all data** *(5.7)* empties `output/` **and** the four source folders (`input/asset`, `input/geocode`, `input/lines`, `input/images`), for starting a project over. `config.ini` and `input/settings.xlsx` are kept. It cannot be undone — use **Store data** first if you may need the project again.
 - **Publish to GeoNode**
-  - **Publish** opens a popup that publishes selected MESA layers (sensitivity geocode layers and supporting tables) to a GeoNode 5 server using OAuth2. The popup detects pre-existing layer names and lets you replace or skip per layer; partial runs and cancellation are supported.
+  - **Publish** opens a window with two tabs under a shared connection box.
+  - **Publish** tab: choose which layers to publish to a GeoNode 5 server — geocode groups, segmentation levels, assets and supporting tables. Each geocode group becomes one dataset and one **map** with Sensitivity, OWA index, Importance, number of asset groups and number of asset objects as switchable layers, coloured as in the MESA Maps window. With the dashboard option ticked (the default) each group and segmentation level also gets a **dashboard** with a map, key figures and charts. Every dataset, map and dashboard has an editable title. Layers that already exist on the server can be replaced or skipped one by one; partial runs and cancellation are supported.
+  - **Manage server** tab *(5.7)*: lists the datasets, maps and dashboards on the server, with a type filter, a text filter and quick selection of everything MESA published, and deletes the ones you tick after a confirmation.
 
 <a href="images/ui_backup_restore.png"><img src="images/ui_backup_restore.png" style="max-height:320px; width:auto;"></a>
 
 <a href="images/ui_geonode_publish_popup.png"><img src="images/ui_geonode_publish_popup.png" style="max-height:320px; width:auto;"></a>
+
+<!-- ui_geonode_manage_server.png — Publish to GeoNode window on the Manage server tab. -->
+<a href="images/ui_geonode_manage_server.png"><img src="images/ui_geonode_manage_server.png" style="max-height:320px; width:auto;"></a>
 
 ## Config tab
 
@@ -198,7 +230,7 @@ The **Config** tab presents the settings you are expected to touch as labelled f
 - **Setting groups** — Buffers, Tile zoom and Lines, each field with its own one-line explanation of what it changes and what it costs.
 - **Tune processing…** opens a popup that compares current processing settings against values derived from this computer's CPU and RAM, and lets you commit the recommended values to `config.ini`. Tune processing was previously a top-level tab; it now lives behind a deliberate click so the worker / RAM / batch settings it mutates aren't encountered casually while reading the regular config.
 - **Open settings file (advanced)…** opens `config.ini` in your system's text editor, for the keys this tab does not surface.
-- **Reload** discards unsaved edits and re-reads the file; **Save all** applies every edited value.
+- **Reload** re-reads the file, asking first if you have unsaved edits; **Save all** applies every edited value. Closing MESA with unsaved edits on this tab, the Welcome tab or the AI connection asks whether to save them *(5.7)*.
 
 <a href="images/ui_config.png"><img src="images/ui_config.png" style="max-height:320px; width:auto;"></a>
 
@@ -207,7 +239,7 @@ The **Config** tab presents the settings you are expected to touch as labelled f
 <a href="images/ui_tune_processing_popup.png"><img src="images/ui_tune_processing_popup.png" style="max-height:340px; width:auto;"></a>
 
 - **Evaluate** compares current values with advised values based on detected CPU and RAM.
-- **Commit changes** writes the advised values into `config.ini`.
+- **Commit changes** writes the advised values into `config.ini`. The Config tab shows them at once, so a later **Save all** keeps them.
 - **Restore previous tuning** restores the last saved pre-tuning values.
 
 The comparison table shows current values, advised values, and whether a change is suggested.
@@ -258,6 +290,8 @@ Typical tasks there include:
 
 - maintaining importance and susceptibility per asset group on the **Sensitivity** tab
 - importing/exporting parameter tables through Excel where supported by the helper
+
+From 5.7 the helper no longer saves by itself when it closes: press **Save**, or answer the prompt that appears if you close it with unsaved values. **Load from Excel** asks before it replaces the current values, because they are saved straight away. Saving writes only the importance and susceptibility values, so titles or descriptions edited in the **Assets** window while Parameters was open are kept.
 
 The **OWA index** is computed automatically from the sensitivity counts using a precautionary "worst-first" rule — there are no tunable index weights to set. (The former **Index weights** tab and the *Importance index* / *Sensitivity index* it fed were removed in MESA 5.2; see [[Indexes]].)
 
