@@ -88,13 +88,26 @@ Use these tools before heavy runs.
 
 - **Parameters** - adjust processing rules such as weights, thresholds, and related setup values.
 - **Lines** - import and edit line datasets such as transport, rivers, utilities, or coastlines. Lines are configuration-stage rather than prep-stage because they only matter when the line analysis is enabled.
-- **Analysis** - define study-area polygons and named analysis groups.
+- **Study areas** (the *Analysis* setup) - define named study areas, each made up of one or more polygons, for the Analysis stage and the report.
 - **Classification** - decide whether Classification runs as part of Process, and with which settings. The window opens with a tick box, **Run Classification as part of Process**, which is **off by default** *(5.7)*: Classification is the slowest stage MESA has, so it only joins a run when you ask for it. The settings below the tick grey out while it is off but keep their values. See [Classification](Segmentation-and-clustering#3-classification-segmentation_runpy).
 
 <!-- ui_segmentation_setup.png — Configure → Classification, showing the opt-in tick box. -->
 <a href="images/ui_segmentation_setup.png"><img src="images/ui_segmentation_setup.png" style="max-height:320px; width:auto;"></a>
 
-Lines and Analysis open in the **Special focus** window (as two tabs). Their maps now behave consistently: each opens zoomed to the **geocode area** — the extent of your geocode layer, not the drawn lines — and draws a light **bounding box** around that area so you always see where the data sits. The Analysis area box is faint so map detail and features underneath stay readable, and the **Home** button re-frames the geocode area at any time.
+Lines and study areas open in the **Special focus** window, as the tabs **Lines** and **Study areas**. From 5.7 the two tabs work the same way:
+
+- **Toolbar:** Home, **Save**, **Discard**, Import. Nothing is written until you click **Save**; **Discard** goes back to what was last saved. An *Unsaved changes* badge shows when there is something to save, and closing the window with unsaved changes on either tab asks first.
+- **Left:** the list of lines (or of the polygons in the chosen study area), the buttons **New**, **Edit shape** and **Delete**, and the form for the selected item. Click an item in the list or on the map to select it; everything stays visible and the selected item is drawn heavier.
+- **Adding:** click **New line** / **New polygon** (or the drawing icon on the map), click the points on the map, and finish with **Enter** or a double-click; **Esc** cancels. A banner on the map shows this while you draw. The new item is selected and the cursor is in its title.
+- **Changing a shape:** select the item, click **Edit shape**, drag the points, then **Apply shape** or **Cancel shape**.
+
+**Process and the report use saved data only.** If you edit a study area after the Analysis stage has run, the tab, the report and *Compare study areas* all say that it was edited after its last run; run Process (Analysis) again to bring the figures in line.
+
+On the Study areas tab a *study area* is the named group you choose at the top, and its *polygons* are listed below it. Deleting a polygon or a study area also removes its results when you save.
+
+On the Lines tab, **Import** replaces all lines with the files in `input/lines` — like every other change it only takes effect when you save. A line saved without a segment length or width gets the configured defaults, since the Lines stage would otherwise skip it.
+
+The maps on both tabs behave consistently: each opens zoomed to the **geocode area** — the extent of your geocode layer, not the drawn lines — and draws a light **bounding box** around that area so you always see where the data sits. The Analysis area box is faint so map detail and features underneath stay readable, and the **Home** button re-frames the geocode area at any time.
 
 <a href="images/ui_processing_setup.png"><img src="images/ui_processing_setup.png" style="max-height:320px; width:auto;"></a>
 

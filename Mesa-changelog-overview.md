@@ -146,6 +146,27 @@ Two related problems were found while doing this, and both are fixed:
 - **Parameters could overwrite work done in Assets.** The Parameters window saved the whole asset-group table every time it closed, from the copy it loaded when it opened. A title, purpose or style you had saved in the Assets window in the meantime was silently replaced with the old value. Parameters now saves only the importance and susceptibility values, into the table as it is on disk at that moment. It also no longer saves by itself on close: like every other window it asks, and only when something has changed.
 - **Tune processing could be undone by "Save all".** After you committed a tuning, the Config tab kept showing the old values, so pressing **Save all** there wrote them back. The Config tab now shows the tuned values immediately.
 
+### Lines and study areas are edited the same way
+
+The two tabs of the **Special focus** window — Lines and Analysis — followed different logics. Lines kept your changes until you saved; Analysis wrote every change straight away, with no way back. Adding something was easy to get wrong in both: the hint said *Enter* finished a line but it did not, a polygon drawn with the map's own drawing icon simply disappeared, and "area" meant both the group and a polygon in it.
+
+Both tabs now work the same way:
+
+- **Save and Discard on both.** Nothing is written until you click **Save**, and **Discard** takes you back to what was last saved — so a deletion or a wrongly drawn shape can be undone. Closing the window with unsaved changes asks first.
+- **The same layout:** a toolbar, a list of items with **New**, **Edit shape** and **Delete**, the form for the selected item, and the map. Everything stays visible on the map; the selected item is highlighted.
+- **Adding works as the screen says.** *Enter* or a double-click finishes a line or polygon, a banner on the map explains it while you draw, and the map icon and the button do the same thing.
+- **One word for one thing.** The second tab is called **Study areas**. A *study area* is the named group; its *polygons* are listed under it.
+
+If you are used to the Analysis tab saving by itself: it no longer does. Click **Save**.
+
+Three things that affected the figures were fixed at the same time:
+
+- **A study area you had only drawn a polygon for could be invisible to Process and the report.** One of its two tables was not written until you renamed or added a group. Save now always writes both.
+- **Deleted polygons stayed in the totals.** Results for a deleted polygon or study area were never removed. They are now removed when you save.
+- **Nothing told you the figures were older than the shapes.** The report shows the polygons as they are now, but the sensitivity figures from the last Analysis run. If a study area was edited after that run, the tab, the report and *Compare study areas* now say so.
+
+On the Lines tab, **Import** no longer overwrites your lines the moment you click it — it is a change like any other until you save — and a line without a segment length or width gets the defaults instead of being silently left out of processing.
+
 ### Buttons: one place for Exit, and harder to do damage by accident
 
 - **Exit is top-right in every window.** It sat at the bottom in several of them, in different places.
@@ -189,6 +210,8 @@ Starting a second report while the first was still being written could produce a
 
 ### Smaller fixes
 
+- **The legend in the progress map is visible again.** It was drawn underneath the map tiles.
+- **The Status tab counts the lines you have now**, not the ones from the last import.
 - **The progress map shows what is actually computed.** Areas turn light green when intersected and dark green when their results are written. It used to colour areas by count rather than by which ones had finished, and turned everything green before the sensitivity values existed.
 - **Projects with an incomplete geocode file open normally.** A geocode table written by an early 5.7 development build could stop processing with an error about a missing coordinate system, and hide the Classification rasters. MESA now reads such files correctly; nothing needs regenerating.
 - **Saving in the Assets editor no longer breaks atlas generation.** Each save had stripped the spatial metadata from the asset-group table, after which creating an atlas failed.
