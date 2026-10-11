@@ -18,8 +18,10 @@ From the launcher you can import data, configure parameters, run processing, ope
 
 1. **System** - Windows 11 or macOS on Apple Silicon, minimum 16 GB RAM, minimum 8 CPU cores, and optional QGIS for atlas authoring.
 2. **Workspace** - unzip the latest MESA release, or open the macOS disk image and drag MESA to Applications, or clone the repository (source). Keep the folder structure intact.
-   - **From MESA 5.6 a packaged build keeps your data separately from the program.** The first run creates `<Documents>\MESA` and works there: `input/`, `output/`, `config.ini`, `log.txt` and `qgis/` all live in that folder, not next to `mesa.exe`. Put your source files under `<Documents>\MESA\input\...`, and look for results there too. The unzipped program folder holds only the application. Running from source is unchanged — the repository folder is the workspace.
-   - The program folder also ships **no project data** from 5.6 on: `input/` and `output/` contain only the folder tree and short `readme.txt` notes. Load a MESA package (**Manage data → Restore data**) or import your own files to get started.
+   - **A packaged build keeps your data separately from the program.** The folder you unzip holds only `mesa.exe`, its tools and a `READ ME FIRST.txt`. Nothing you put there is read.
+   - **On the first start MESA asks where to keep your data.** It proposes `Documents\MESA`. If your Documents are synchronised by OneDrive or a similar service it proposes a folder outside the synchronised area, because a project is often several gigabytes of files that change while MESA runs. `input/`, `output/`, `config.ini`, `log.txt` and `qgis/` all live in the folder you choose.
+   - **The data folder is shown at the bottom of the main window**, with a button that opens it. You can move it under the **Config** tab.
+   - **Upgrading:** unzip the new version into a folder of its own and start it. If your data folder was last used with another version, MESA asks whether to continue with that data or to start with an empty project. Starting empty renames the old folder and keeps it.
 3. **Disk space** - plan for several GB free space for GeoParquet, MBTiles, logs, reports, and temporary processing files.
 4. **No data of your own yet?** Download a demonstration package from Zenodo and load it under **Manage data → Restore data**, then run **Process**. There are two sets: [open data from Uganda, Kenya and Ghana](https://doi.org/10.5281/zenodo.21744272) and [synthetic test data](https://doi.org/10.5281/zenodo.21744039). See [[Home]] for what they contain.
 
