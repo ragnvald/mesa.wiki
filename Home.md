@@ -20,12 +20,14 @@ The compiled builds are published on Zenodo — a Windows 11 archive and a macOS
 - **Current release (5.6.0):** https://doi.org/10.5281/zenodo.21745481
 - **All versions / cite MESA:** https://doi.org/10.5281/zenodo.10775727
 
-From 5.6 the download contains no project data. Demonstration projects are published as their own records; download one and load it under **Manage data → Restore data**:
+### Demonstration data
 
-- **Real open data, East Africa:** https://doi.org/10.5281/zenodo.21744273 — four projects covering sites in Uganda and Kenya, built from ESA WorldCover, OpenStreetMap and the Allen Coral Atlas
-- **Synthetic test data:** https://doi.org/10.5281/zenodo.21744040 — four projects with invented geometry and deliberately overlapping asset layers
+The download contains no project data: `input/` holds four empty folders and `output/` is empty. Demonstration projects are published as their own records on Zenodo. Download one and load it under **Manage data → Restore data**:
 
-Both sets hold input data only, so run **Process** after restoring one.
+- **Open data from Uganda, Kenya and Ghana:** https://doi.org/10.5281/zenodo.21744272. Projects built from ESA WorldCover, OpenStreetMap and the Allen Coral Atlas.
+- **Synthetic test data:** https://doi.org/10.5281/zenodo.21744039. Projects with invented geometry and deliberately overlapping asset layers, made to exercise segmentation and classification.
+
+Both sets hold input data only, so run **Process** after restoring one. Restore replaces the `input/`, `output/` and `config.ini` of the project you restore into. Each record includes a guide, and every package carries `docs/readme_demodata.txt` with its sources and credits. The two links always lead to the newest version of the data.
 
 The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.21745481`) when you need to state exactly which build produced a result.
 

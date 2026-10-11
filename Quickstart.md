@@ -21,6 +21,7 @@ From the launcher you can import data, configure parameters, run processing, ope
    - **From MESA 5.6 a packaged build keeps your data separately from the program.** The first run creates `<Documents>\MESA` and works there: `input/`, `output/`, `config.ini`, `log.txt` and `qgis/` all live in that folder, not next to `mesa.exe`. Put your source files under `<Documents>\MESA\input\...`, and look for results there too. The unzipped program folder holds only the application. Running from source is unchanged — the repository folder is the workspace.
    - The program folder also ships **no project data** from 5.6 on: `input/` and `output/` contain only the folder tree and short `readme.txt` notes. Load a MESA package (**Manage data → Restore data**) or import your own files to get started.
 3. **Disk space** - plan for several GB free space for GeoParquet, MBTiles, logs, reports, and temporary processing files.
+4. **No data of your own yet?** Download a demonstration package from Zenodo and load it under **Manage data → Restore data**, then run **Process**. There are two sets: [open data from Uganda, Kenya and Ghana](https://doi.org/10.5281/zenodo.21744272) and [synthetic test data](https://doi.org/10.5281/zenodo.21744039). See [[Home]] for what they contain.
 
 | Data set | Description | Required |
 | --- | --- | --- |
