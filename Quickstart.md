@@ -23,7 +23,7 @@ From the launcher you can import data, configure parameters, run processing, ope
    - **The data folder is shown at the bottom of the main window**, with a button that opens it. You can move it under the **Config** tab.
    - **Upgrading:** unzip the new version into a folder of its own and start it. If your data folder was last used with another version, MESA asks whether to continue with that data or to start with an empty project. Starting empty renames the old folder and keeps it.
 3. **Disk space** - plan for several GB free space for GeoParquet, MBTiles, logs, reports, and temporary processing files.
-4. **No data of your own yet?** Download a demonstration package from Zenodo and load it under **Manage data → Restore data**, then run **Process**. There are two sets: [open data from Uganda, Kenya and Ghana](https://doi.org/10.5281/zenodo.21744272) and [synthetic test data](https://doi.org/10.5281/zenodo.21744039). See [[Home]] for what they contain.
+4. **No data of your own yet?** Download a demonstration package from Zenodo: [synthetic test data](https://doi.org/10.5281/zenodo.21744039) (small, the right first choice) or [open data from Uganda, Kenya and Ghana](https://doi.org/10.5281/zenodo.21744272). Load it under **Manage data → Restore data**, then import the assets (**Assets → Import assets from folder**), load `input/settings.xlsx` under **Parameters → Load from Excel**, build the mosaic under **Geocodes**, and run **Process**. See [[Home]] for the packages.
 
 | Data set | Description | Required |
 | --- | --- | --- |

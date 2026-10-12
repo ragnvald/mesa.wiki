@@ -22,12 +22,36 @@ The compiled builds are published on Zenodo — a Windows 11 archive and a macOS
 
 ### Demonstration data
 
-The download contains no project data: `input/` holds four empty folders and `output/` is empty. Demonstration projects are published as their own records on Zenodo. Download one and load it under **Manage data → Restore data**:
+The download contains no project data. Demonstration projects are published as their own records on Zenodo, and each record includes a guide.
 
-- **Open data from Uganda, Kenya and Ghana:** https://doi.org/10.5281/zenodo.21744272. Projects built from ESA WorldCover, OpenStreetMap and the Allen Coral Atlas.
-- **Synthetic test data:** https://doi.org/10.5281/zenodo.21744039. Projects with invented geometry and deliberately overlapping asset layers, made to exercise segmentation and classification.
+**Synthetic test data:** https://doi.org/10.5281/zenodo.21744039. Four small projects with invented geometry and deliberately overlapping asset layers. Process takes 12 to 15 seconds, so these are the right first choice. The geometry says nothing about the place it is drawn on.
 
-Both sets hold input data only, so run **Process** after restoring one. Restore replaces the `input/`, `output/` and `config.ini` of the project you restore into. Each record includes a guide, and every package carries `docs/readme_demodata.txt` with its sources and credits. The two links always lead to the newest version of the data.
+| Package | Content |
+| --- | --- |
+| `coastal_zone` | Invented coastal zone in the Zanzibar Channel, Tanzania, 8 asset groups |
+| `river_system` | Invented river system at Rufiji, Tanzania, 10 asset groups |
+| `mountain_area` | Invented mountain area in Jotunheimen, Norway, 10 asset groups |
+| `mount_kenya` | Invented mountain area at Mount Kenya, Kenya, 10 asset groups |
+
+**Open data from Uganda, Kenya and Ghana:** https://doi.org/10.5281/zenodo.21744272. Five projects built from ESA WorldCover, OpenStreetMap and the Allen Coral Atlas.
+
+| Package | Content |
+| --- | --- |
+| `my_area` | A small area near Jinja, Uganda: ESA WorldCover and OpenStreetMap, 15 asset groups. Quick to run. |
+| `volta_delta` | The Volta Delta, Ghana: ESA WorldCover and OpenStreetMap, 16 asset groups |
+| `zirimiti_sample` | Zirimiti Forest Reserve south to Lake Victoria in Mukono, Uganda: ESA WorldCover and OpenStreetMap, 16 asset groups. The largest package of open data only. |
+| `mombasa_reef` | The coast at Mombasa, Kenya: coral reef habitat from the Allen Coral Atlas and OpenStreetMap, with invented use zones on the reef. 21 asset groups, a mix of real and synthetic data. |
+| `rwenzori` | The Rwenzori Mountains, Uganda: OpenStreetMap and ESA WorldCover, with invented alpine themes. 23 asset groups, two imported geocode layers and lines. The largest package, and the only one with lines and its own geocodes. |
+
+The packages hold input data only. To get from a package to results:
+
+1. **Manage data → Restore data** and pick the `.zip`. Restore replaces the `input/`, `output/` and `config.ini` of the project you restore into.
+2. **Assets → Import assets from folder.**
+3. **Parameters → Load from Excel**, which reads importance and susceptibility from `input/settings.xlsx`. Without this step Process stops in its check before it starts.
+4. **Geocodes → Build mosaic.**
+5. **Process.**
+
+Classification is switched off in the packages; tick it under **Configure → Classification** if you want it. The first report of a project needs a network connection and takes a few minutes, because the background maps are downloaded. Every package carries `docs/readme_demodata.txt` with its sources and credits. The two links above always lead to the newest version of the data.
 
 The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.21745481`) when you need to state exactly which build produced a result.
 
