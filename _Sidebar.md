@@ -29,5 +29,5 @@
 Compiled versions of the MESA tool are available at Zenodo:
 [MESA compiled versions](https://zenodo.org/communities/mesatool/)
 
-Current release: [5.6.0](https://doi.org/10.5281/zenodo.21745481)
+Current release: [5.7.0](https://doi.org/10.5281/zenodo.23314128)
 Cite MESA: [doi.org/10.5281/zenodo.10775727](https://doi.org/10.5281/zenodo.10775727)
