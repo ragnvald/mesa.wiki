@@ -72,7 +72,7 @@ The first column lists the parameter or input you changed; the second lists the 
 
 ## Workspace location overrides (`MESA_BASE_DIR`)
 
-By default the workspace folders (`input/`, `output/`, `qgis/`, `config.ini`) live in `<Documents>\MESA` for a packaged build (from MESA 5.6) or next to `mesa.py` when running from source.
+The workspace folders (`input/`, `output/`, `qgis/`, `config.ini`) live in the data folder of a packaged build, or next to `mesa.py` when running from source. From 5.7 a packaged build asks where the data folder should be on the first start; it proposes `<Documents>\MESA`, or a folder outside OneDrive when your Documents are synchronised, and shows the location at the bottom of the main window.
 
 If you want to keep the application code in one folder but your data workspace somewhere else, set an environment variable before launching:
 

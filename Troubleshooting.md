@@ -162,6 +162,22 @@ Open **Geocodes** and look at the object count next to `basic_mosaic`. If it say
 
 See [[Mesa-changelog-overview]] for the background.
 
+## "Importance (max)" shows nothing in the map window
+
+The layer is empty when the importance figures are missing from the results. In MESA 5.0 to 5.6 that could happen in projects where the rows of a geocode were spread over several files; the A to E classes were written but the numbers beside them were not. Run **Process** again in 5.7 with **Flatten** and **Tiles** ticked.
+
+## The project is in OneDrive or another synchronised folder
+
+A MESA project is often several gigabytes of files that change while MESA runs. A sync client uploads all of it and can hold files open while MESA writes them, which is slow and can interrupt processing. The main window shows *Synchronised by OneDrive* beside the data folder when this is the case. Move the data folder to a place outside the synchronised area with **Config → Move workspace…**. From 5.7 the tile stage no longer fails with "Invalid argument" in such a folder, and a new installation proposes a folder outside it.
+
+## A black command-line window appears and closes during processing
+
+In MESA 5.7.0 a console window can flash by during processing, typically in the Classification stage. It is harmless: a library asks Windows for the number of processor cores. It is fixed in the source code and goes out with the next build.
+
+## Where is my data? / I put files beside mesa.exe and nothing happens
+
+The folder with `mesa.exe` is only the program. Your project is in the data folder, which is shown at the bottom of the main window with an **Open folder** button. Put source files under `input\asset`, `input\geocode`, `input\lines` and `input\images` there. See the `READ ME FIRST.txt` beside `mesa.exe`.
+
 ## Classification did not run
 
 From MESA 5.7 Classification is **off by default**. Open **Configure → Classification** and tick **Run Classification as part of Process**, then run Process again. In the Process runner's Advanced mode, a greyed-out *5. Classification* shows the reason when you hover it.

@@ -22,6 +22,14 @@ The fix has two parts. A geocode table that cannot be read now stops the operati
 
 Small projects were never affected. The read only failed once the mosaic grew past what memory allowed, which is why this went unnoticed through several releases.
 
+### Results: importance, sensitivity and susceptibility figures could be empty
+
+In some projects the numbers for importance, sensitivity and susceptibility (the minimum and the maximum in each cell) were written empty, while the A to E classes beside them were filled. The **Importance (max)** layer in the map window was then blank, and the QGIS project and the GeoNode export lacked those figures. It happened in projects where the rows of a geocode were spread over several files, which depends on the size and shape of the project, and it has been possible since 5.0.
+
+The A to E sensitivity classes, the OWA index and the counts were not affected.
+
+**What to do:** run **Process** again in 5.7 with **Flatten** and **Tiles** ticked. To check a project first, open **Maps**, choose **Importance (max)** on the Overview tab, and see whether anything is drawn.
+
 ### 3D landscapes in the QGIS export, in two flavours
 
 The generated `qgis/mesa_results.qgz` carries interactive 3D views, and every geocode layer now gets two of them:
@@ -200,6 +208,26 @@ Publishing to a GeoNode server now produces something that looks like the MESA M
 - **Delete asset** on the Edit tab removes one asset group and its objects from the project. The source file is left where it is — importing the folder again brings the group back — and the confirmation says so. Results already computed still refer to the group until you run Process again.
 - **Delete all data** on the Manage data tab empties both the results and the four source folders, for starting a project over. Your settings (`config.ini` and `input/settings.xlsx`) are kept.
 
+### The program folder is only the program, and the first start asks
+
+*Windows.* The folder you unzip now holds only `mesa.exe`, its tools and a `READ ME FIRST.txt`. The `input`, `output` and `config.ini` that used to lie beside `mesa.exe` are gone from there: since 5.6 nothing put in them was read, but they looked like the place to put data.
+
+- **The first start asks where your data goes**, before anything is written. MESA proposes `Documents\MESA`. If your Documents are synchronised by OneDrive or a similar service it proposes a folder outside the synchronised area and says why: a project is often several gigabytes of files that change while MESA runs. You can choose another folder, and a folder that already holds other files gets a `MESA` subfolder.
+- **Data from another version.** If the data folder was last used with another MESA version, MESA asks whether to continue with that data or to start with an empty project. Starting empty renames the old folder (its name, the version and the date) and keeps it. Nothing is deleted.
+- **The data folder is always in view.** It is shown at the bottom of the main window with an **Open folder** button, and with a note when it lies in a synchronised folder. Moving it is still done under **Config**.
+
+### The Word report: wider maps, colour keys, and a progress line you can trust
+
+- **Maps** are wider and have a margin around the data, so they fill the page instead of standing as narrow strips. Study-area maps, which came out a few centimetres wide, now fill the panel.
+- **Page flow.** A heading, its introduction, the map, the credit line and the legend stay together on one page. Table rows no longer split across pages. Blank and nearly empty pages are gone; a test report went from 60 pages to 50.
+- **Colour keys** under the four "Other maps" and under every atlas tile.
+- **Geocode groups** are listed with the average and the total area of their cells.
+- **Classification** lists the sensitivity types in a table, and draws each type as a grid of importance against susceptibility with the share in each square, together with an explanation of how to read it.
+- **Progress.** A status line under the bar says which map is being drawn, how many background tiles are being downloaded and roughly how much time is left. The bar follows the work that is actually done instead of fixed percentages, so it no longer sits still for most of a long run.
+- **Background maps download about five times faster.** A first report of a project still needs a network connection, but takes minutes where it could take an hour.
+- **Example lines stay out.** When a project has no lines, Process draws three example lines. They are no longer shown in the report. Reshape one under **Special focus → Lines** and it counts as your own.
+- Area figures read `4,182 km²` instead of `4181.8031 km²`.
+
 ### Reports: one window, and a clear message when a report is already running
 
 Starting a second report while the first was still being written could produce a Word file that would not open. MESA now allows one report run at a time. If you press **Create report** while one is running, a message tells you so and when the running one started. Opening the report window a second time brings the existing window forward instead of opening another.
@@ -210,6 +238,13 @@ Starting a second report while the first was still being written could produce a
 
 ### Smaller fixes
 
+- **Windows opened from the workflow buttons come up in front.** They could open behind the main window.
+- **Tabs look like tabs.** The tabs in the map window and in Special focus are drawn like the tabs in the other windows, not as buttons.
+- **Lines: no ghost lines.** A reshaped or deleted line could stay on the map as a fainter copy, also after Save. While there is something unsaved, the Save button is highlighted and reads **Save changes**.
+- **Tiles in a synchronised folder.** With the project inside OneDrive, the tile stage could stop with "Invalid argument". Its temporary file is now written outside the synchronised folder.
+- **The Process bar does not jump.** After a cancelled or failed run, the next run's bar and percentage went up and down at the start.
+- **After Delete all data**, the message says what was kept and where to go next, with a button for each way. The notes in the source folders (`readme.txt`) are no longer deleted with the data.
+- **After Restore**, MESA lists what a project with input data only needs before Process: import the assets, load the parameters, build the mosaic.
 - **The legend in the progress map is visible again.** It was drawn underneath the map tiles.
 - **The Status tab counts the lines you have now**, not the ones from the last import.
 - **The progress map shows what is actually computed.** Areas turn light green when intersected and dark green when their results are written. It used to colour areas by count rather than by which ones had finished, and turned everything green before the sensitivity values existed.

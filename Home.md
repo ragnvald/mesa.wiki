@@ -15,7 +15,7 @@ MESA 5.7 is the current release line. The method continues to evolve, and ongoin
 
 ## Download and citation
 
-The compiled builds are published on Zenodo — a Windows 11 archive and a macOS disk image for Apple Silicon:
+The compiled builds are published on Zenodo. MESA 5.7.0 is available as a Windows 11 archive; the macOS disk image for Apple Silicon follows as a later version of the same record. Until then the newest macOS build is 5.6.0:
 
 - **Current release (5.7.0):** https://doi.org/10.5281/zenodo.23314128 (Windows 11; the macOS build follows as a later version of the same record)
 - **All versions / cite MESA:** https://doi.org/10.5281/zenodo.10775727
