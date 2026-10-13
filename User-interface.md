@@ -229,8 +229,6 @@ Use **Manage data** for project-state operations and external publication.
   - **Publish** tab: choose which layers to publish to a GeoNode 5 server — geocode groups, segmentation levels, assets and supporting tables. Each geocode group becomes one dataset and one **map** with Sensitivity, OWA index, Importance, number of asset groups and number of asset objects as switchable layers, coloured as in the MESA Maps window. With the dashboard option ticked (the default) each group and segmentation level also gets a **dashboard** with a map, key figures and charts. Every dataset, map and dashboard has an editable title. Layers that already exist on the server can be replaced or skipped one by one; partial runs and cancellation are supported.
   - **Manage server** tab *(5.7)*: lists the datasets, maps and dashboards on the server, with a type filter, a text filter and quick selection of everything MESA published, and deletes the ones you tick after a confirmation.
 
-<a href="images/ui_backup_restore.png"><img src="images/ui_backup_restore.png" style="max-height:320px; width:auto;"></a>
-
 <a href="images/ui_geonode_publish_popup.png"><img src="images/ui_geonode_publish_popup.png" style="max-height:320px; width:auto;"></a>
 
 <!-- ui_geonode_manage_server.png — Publish to GeoNode window on the Manage server tab. -->
