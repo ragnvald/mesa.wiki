@@ -15,9 +15,9 @@ MESA 5.7 is the current release line. The method continues to evolve, and ongoin
 
 ## Download and citation
 
-The compiled builds are published on Zenodo. MESA 5.7.0 is available as a Windows 11 archive; the macOS disk image for Apple Silicon follows as a later version of the same record. Until then the newest macOS build is 5.6.0:
+The compiled builds are published on Zenodo, for Windows 11 and for macOS on Apple Silicon. The newest release, MESA 5.7.1, is out for Windows; its macOS disk image follows as a later version of the same record, and until then the newest macOS build is 5.6.0:
 
-- **Current release (5.7.0):** https://doi.org/10.5281/zenodo.23314128 (Windows 11; the macOS build follows as a later version of the same record)
+- **Current release (5.7.1):** https://doi.org/10.5281/zenodo.23337078 (the Windows build; the macOS build follows)
 - **All versions / cite MESA:** https://doi.org/10.5281/zenodo.10775727
 
 ### Demonstration data
@@ -53,7 +53,7 @@ The packages hold input data only. To get from a package to results:
 
 Classification is switched off in the packages; tick it under **Configure → Classification** if you want it. The first report of a project needs a network connection and takes a few minutes, because the background maps are downloaded. Every package carries `docs/readme_demodata.txt` with its sources and credits. The two links above always lead to the newest version of the data.
 
-The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.23314128`) when you need to state exactly which build produced a result.
+The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.23337078`) when you need to state exactly which build produced a result.
 
 ## System requirements (minimum)
 
