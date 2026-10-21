@@ -10,6 +10,8 @@ MESA 5.7 is a release about **scale and safety**. Projects take far less disk an
 
 If you only read one section, read the first one.
 
+*Platforms.* MESA 5.7 is out for Windows 11. The macOS build follows as a later version of the same Zenodo record. Until then the newest macOS build is 5.6.0, and none of the changes on this page are in it.
+
 ### Important: generating H3 or QDGC could delete your mosaic
 
 **If you added an H3 or QDGC level to a project with a large `basic_mosaic`, check that the mosaic is still there.** In every MESA 5 release up to and including 5.6 it could be deleted without any message, and any processing run afterwards silently excluded it.
@@ -216,6 +218,8 @@ Publishing to a GeoNode server now produces something that looks like the MESA M
 - **Data from another version.** If the data folder was last used with another MESA version, MESA asks whether to continue with that data or to start with an empty project. Starting empty renames the old folder (its name, the version and the date) and keeps it. Nothing is deleted.
 - **The data folder is always in view.** It is shown at the bottom of the main window with an **Open folder** button, and with a note when it lies in a synchronised folder. Moving it is still done under **Config**.
 
+*macOS.* The application bundle has always held only the program. The first-start question, the question about data from another version and the data folder line come with the macOS build of 5.7; on a Mac the proposed folder is `~/Documents/MESA`.
+
 ### The Word report: wider maps, colour keys, and a progress line you can trust
 
 - **Maps** are wider and have a margin around the data, so they fill the page instead of standing as narrow strips. Study-area maps, which came out a few centimetres wide, now fill the panel.
@@ -250,7 +254,7 @@ Starting a second report while the first was still being written could produce a
 - **The progress map shows what is actually computed.** Areas turn light green when intersected and dark green when their results are written. It used to colour areas by count rather than by which ones had finished, and turned everything green before the sensitivity values existed.
 - **Projects with an incomplete geocode file open normally.** A geocode table written by an early 5.7 development build could stop processing with an error about a missing coordinate system, and hide the Classification rasters. MESA now reads such files correctly; nothing needs regenerating.
 - **Saving in the Assets editor no longer breaks atlas generation.** Each save had stripped the spatial metadata from the asset-group table, after which creating an atlas failed.
-- **macOS:** the Tiles and Classification stages now run in the packaged app; they failed with "Missing helper" while the data stages ran.
+- **macOS** (in the macOS build of 5.7, which follows later): the Tiles and Classification stages run in the packaged app. In 5.6.0 they failed with "Missing helper" while the data stages ran.
 
 ---
 
@@ -260,7 +264,7 @@ MESA 5.6 is a **housekeeping and correctness** release. Where your data lives is
 
 ### Your data lives in your Documents folder
 
-A packaged MESA now keeps everything it writes under **`<Documents>\MESA`**: `input/`, `output/`, `config.ini`, `log.txt` and `qgis/`. The program folder holds only the application.
+A packaged MESA now keeps everything it writes under **`<Documents>\MESA`** (on macOS `~/Documents/MESA`): `input/`, `output/`, `config.ini`, `log.txt` and `qgis/`. The program folder holds only the application.
 
 This matters in practice: put your source files under `<Documents>\MESA\input\...`, and look for results there. Upgrading MESA no longer risks your project, because the two are in different places — and MESA can be installed somewhere the operating system does not let programs write to, which the earlier layout ruled out.
 
@@ -302,7 +306,9 @@ Two numbers written into `tbl_flat` were wrong in every project, and both are fi
 
 ### MESA on macOS
 
-MESA now builds for macOS as a signed, notarizable `.app` delivered in a `.dmg`, alongside the Windows build. Both keep their writable data in the user's Documents folder.
+MESA 5.6.0 is the first release with a macOS build: an application for Apple Silicon (arm64), signed with a Developer ID and notarised by Apple, delivered as a `.dmg` beside the Windows build. Open the disk image and drag MESA to Applications. It keeps its data in `~/Documents/MESA`.
+
+In 5.6.0 on macOS the Tiles and Classification stages stop with "Missing helper"; the data stages, the maps and the report work. This is fixed for the macOS build of 5.7.
 
 ---
 
