@@ -61,36 +61,18 @@ There is no installer for 5.7.1. Unzip the archive into a folder of its own and 
 1. Open the downloaded `.dmg` file.
 2. Drag **MESA** to the **Applications** folder.
 
-> **Screenshot to come (macOS):** the opened disk image with MESA and the Applications folder.
-
-<!-- MACOS SCREENSHOT PLACEHOLDER
-file: images/install_macos_disk_image.png
-show: the opened disk image window, with the MESA icon and the Applications folder
-replace the "Screenshot to come" line above with: <img src="images/install_macos_disk_image.png">
--->
+<a href="images/install_macos_disk_image.png"><img src="images/install_macos_disk_image.png" alt="The opened disk image with MESA and the Applications folder" style="max-height:360px; width:auto;"></a>
 
 3. Eject the disk image.
 4. Start MESA from Applications. The application is signed and notarised by Apple. macOS asks you to confirm that you want to open an application downloaded from the internet; choose **Open**.
 
-> **Screenshot to come (macOS):** the question macOS asks the first time MESA is opened.
-
-<!-- MACOS SCREENSHOT PLACEHOLDER
-file: images/install_macos_first_open.png
-show: the macOS dialog on the first opening of the downloaded application
-replace the "Screenshot to come" line above with: <img src="images/install_macos_first_open.png">
--->
+<a href="images/install_macos_first_open.png"><img src="images/install_macos_first_open.png" alt="macOS asks whether to open MESA, an application downloaded from the internet" style="max-height:260px; width:auto;"></a>
 
 ### First start
 
 MESA asks where to keep your data and proposes the folder `MESA` in your Documents. If your Documents are synchronised to iCloud, choose a folder outside them. macOS may also ask whether MESA may use your Documents folder; allow it if that is where your data is.
 
-> **Screenshot to come (macOS):** the window where MESA asks for the data folder.
-
-<!-- MACOS SCREENSHOT PLACEHOLDER
-file: images/install_macos_data_folder.png
-show: the "Welcome to MESA" window with the proposed data folder
-replace the "Screenshot to come" line above with: <img src="images/install_macos_data_folder.png">
--->
+<a href="images/install_macos_data_folder.png"><img src="images/install_macos_data_folder.png" alt="The Welcome to MESA window with the proposed data folder" style="max-height:301px; width:auto;"></a>
 
 ### Upgrade
 
