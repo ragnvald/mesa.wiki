@@ -6,7 +6,7 @@ How to install, upgrade and remove MESA on Windows and macOS. For the first proj
 
 | | Windows | macOS |
 | --- | --- | --- |
-| System | Windows 11, 64-bit | Apple Silicon; macOS 14 or newer from MESA 5.8.0 |
+| System | Windows 11, 64-bit | Apple Silicon. MESA 5.8.0 needs macOS 15 or newer (macOS 27 recommended); the 5.7.1 build needs macOS 26 |
 | Download | `MESA-<version>-setup.exe` (from 5.8.0) | `MESA_<version>_macos_<date>.dmg` |
 | Administrator rights | Not needed | macOS asks for an administrator password if your account is not an administrator |
 
