@@ -274,10 +274,11 @@ AI is **off by default**. MESA does all of its analysis locally; nothing is sent
 
 ## About tab
 
-The launcher window title reads the active version from `config.ini` (e.g. `5.7.0`); when running from a packaged build the launcher banner adds the build timestamp (`5.7.0 Build 2026-XX-XX HH:MM`). The **About** tab is where the full picture lives:
+The launcher window title reads the active version from `config.ini` (e.g. `5.8.0`); when running from a packaged build the launcher banner adds the build timestamp (`5.8.0 Build 2026-XX-XX HH:MM`). The **About** tab is where the full picture lives:
 
 - **About MESA** - version line plus a short description of what the system does.
 - **How it works** - the four-phase workflow at a glance (Prepare → Configure → Process → Review).
+- **What's new** - a short list of what changed in the version you are running, with a link to the [[Mesa-changelog-overview]] (from 5.8.0).
 - **Resources** - link to the online documentation, the lead developer's profile, and a **Credits…** button that opens a modal dialog acknowledging the open-source libraries MESA leans on most directly (PySide6, GDAL, GEOS, PROJ, geopandas, shapely, pyproj, numpy, pandas, pyarrow, matplotlib, Pillow, pywebview, Leaflet, contextily, python-docx, h3, psutil, requests, OpenStreetMap, and others). The dialog is a scrollable three-column table — Library / Purpose in MESA / License.
 - **Your system** - a live host profile (OS, platform, CPU, cores, RAM, GPU + driver + VRAM, disk, Python, MESA version). The platform line uses friendly names — Windows 11 hosts read as "Windows 11" rather than the kernel-level "Windows-10". The MESA line always reflects the running config (was previously read from a one-time snapshot and could lag the running build). GPU VRAM is read from the GPU class registry's 64-bit `qwMemorySize` instead of the 32-bit `Win32_VideoController.AdapterRAM` field, so cards with ≥ 4 GB VRAM no longer show as a truncated or doubled-up "4.0 GB". A copy of the latest profile is also kept under `output/geoparquet/tbl_system_capabilities.parquet` for audit.
 

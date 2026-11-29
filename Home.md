@@ -2,7 +2,7 @@
 
 The MESA method identifies and evaluates key environmental factors such as ecological significance, biodiversity, species abundance, habitat quality, and the presence of sensitive or protected areas. By combining these factors, the method supports a structured assessment of how pollution incidents may affect the environment.
 
-Complementing the method, the MESA tool provides a desktop workflow — for Windows and macOS — for conducting environmental sensitivity assessments and producing map- and report-ready outputs. The current MESA 5.7 build produces:
+Complementing the method, the MESA tool provides a desktop workflow — for Windows and macOS — for conducting environmental sensitivity assessments and producing map- and report-ready outputs. The current MESA build produces:
 
 - GeoParquet tables under `output/geoparquet/` as the canonical analysis store
 - MBTiles under `output/mbtiles/` for fast map viewing
@@ -11,13 +11,13 @@ Complementing the method, the MESA tool provides a desktop workflow — for Wind
 
 If you use the packaged distribution, start with `mesa.exe` on Windows or the MESA application on macOS. If you are running from source, start with `python mesa.py`.
 
-MESA 5.7 is the current release line. The method continues to evolve, and ongoing method development will guide future tool development.
+MESA 5.7 is the current release line, and 5.8 is on its way. The method continues to evolve, and ongoing method development will guide future tool development.
 
 ## Download and citation
 
-The compiled builds are published on Zenodo, for Windows 11 and for macOS on Apple Silicon. The newest release, MESA 5.7.1, is out for Windows; its macOS disk image follows as a later version of the same record, and until then the newest macOS build is 5.6.0:
+The compiled builds are published on Zenodo, for Windows 11 and for macOS on Apple Silicon. The newest published release is MESA 5.7.1, for both. MESA 5.8.0 is not published yet; the [[Mesa-changelog-overview]] tells what it brings, among other things a Windows installer.
 
-- **Current release (5.7.1):** https://doi.org/10.5281/zenodo.23337078 (the Windows build; the macOS build follows)
+- **Current release (5.7.1):** https://doi.org/10.5281/zenodo.23481060
 - **All versions / cite MESA:** https://doi.org/10.5281/zenodo.10775727
 
 ### Demonstration data
@@ -53,7 +53,7 @@ The packages hold input data only. To get from a package to results:
 
 Classification is switched off in the packages; tick it under **Configure → Classification** if you want it. The first report of a project needs a network connection and takes a few minutes, because the background maps are downloaded. Every package carries `docs/readme_demodata.txt` with its sources and credits. The two links above always lead to the newest version of the data.
 
-The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.23337078`) when you need to state exactly which build produced a result.
+The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.23481060` for 5.7.1) when you need to state exactly which build produced a result.
 
 ## System requirements (minimum)
 
@@ -65,9 +65,14 @@ Together, the MESA method and tool support better pollution preparedness, respon
 
 <a href="images/Conflicting_interests.png"><img src="images/Conflicting_interests.png" align="left" style="max-height:340px; width:auto;"></a>
 
+## License
+
+MESA is free software under the [GNU General Public License, version 3 or later](https://github.com/ragnvald/mesa/blob/main/LICENSE) (`GPL-3.0-or-later`), and comes with no warranty. Copyright (C) 2023-2026 Ragnvald Larsen. You may use it, study it, change it and pass it on under the terms of that license. The [source code](https://github.com/ragnvald/mesa) is public. The libraries MESA is built with have licenses of their own; from 5.8.0 their texts come with the program, in the `licenses` folder. Your data and the results you produce remain yours.
+
 ## Where to start
 
 - What's new in this version: [[Mesa-changelog-overview]]
+- Installing, upgrading and removing MESA: [[Installation]]
 - Desktop overview and helper windows: [[User-interface]]
 - New to the tool: [[Quickstart]]
 - Producing maps in QGIS: [[QGIS]]

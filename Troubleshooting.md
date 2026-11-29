@@ -82,7 +82,7 @@ If the helper shows an explicit missing dependency/runtime error, that message i
 ## Common Windows setup pitfalls
 
 - **Running from a protected folder** (e.g. `C:\\Program Files`) can prevent MESA from writing `output/` and logs. Prefer a user-writable workspace folder.
-- **Unzipping “partial” releases**: keep the shipped folder structure intact (`input/`, `output/`, `tools/`, `system_resources/`, `qgis/`, `config.ini`).
+- **Incomplete program folder**: `mesa.exe`, the `tools` folder and the `_internal` folder must stay together. If something is missing, install MESA again (see [[Installation]]).
 - **Fresh Windows installs**: maps may fail until all Windows updates and runtimes (including WebView2) are in place.
 
 ## Processing aborts at flatten with a "PRE-FLIGHT ABORT" message

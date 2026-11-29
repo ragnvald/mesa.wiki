@@ -1,6 +1,49 @@
 # MESA changelog — what's new
 
-This page summarises the user-visible changes in each MESA release, newest first. The current release line is **MESA 5.7**; older release notes are kept underneath as the baseline so the page is self-contained.
+This page summarises the user-visible changes in each MESA release, newest first. The newest published release is **MESA 5.7.1**; 5.8.0 is not published yet. Older release notes are kept underneath as the baseline so the page is self-contained.
+
+---
+
+## Coming in 5.8
+
+MESA 5.8 adds a **Windows installer**, **two new ways of handing on the results** and a round of **security updates**. Upgrade when it is published.
+
+*Status.* MESA 5.8.0 is not published yet. Until it is, the newest build for Windows and macOS is 5.7.1.
+
+### A Windows installer
+
+`MESA-5.8.0-setup.exe` is digitally signed and installs MESA for your own user account, without administrator rights, in `%LocalAppData%\Programs\MESA`, with a Start menu shortcut. A later installer replaces the program. Your data folder is not touched, neither by an upgrade nor by uninstalling. From 5.8.0 the installer is the only Windows download; there is no zip archive. See [[Installation]].
+
+### Security
+
+MESA 5.8.0 closes security weaknesses in earlier versions, in the map windows and in libraries MESA is built with. Text from project data is always shown as text, Python and the GIS and image libraries are newer, a web engine MESA did not use is no longer included, and pictures such as map tiles are read only as PNG or JPEG. Treat a data package received from others with the same care as any other file from outside.
+
+### Results you can hand on
+
+The stage **7. QGIS, ArcGIS and web map** writes, besides the QGIS project:
+
+- **A 3D web map** in `output/distributable_map`. Double-click `view.html` and the sensitivity mosaic opens in a web browser, without MESA, QGIS or an internet connection. Share the whole folder. Titles and texts are edited in `data/settings.js`, which MESA keeps. A mosaic with more than 300 000 cells is left out.
+- **An export for ArcGIS Pro** in `output/arcgis`: a file geodatabase with the results, a map file and two 3D scene files. This is a **first version**, written from Esri's published file specification and **not yet opened in ArcGIS**. [Tell us how it works](https://github.com/ragnvald/mesa/issues). Layers with more than two million cells are left out, and backups do not include the folder.
+- The **3D views in the QGIS project** have matt lighting and columns three times as high.
+
+### Line results differ slightly
+
+A newer projection library computes the corridors around lines more accurately. In our test their areas came out 0.07 to 0.17 percent larger, and the number of segments changed a little. The new figures are the correct ones. Tables for areas and cells were the same as before. Run the **Lines** stage again for line results that match 5.8.
+
+### Fixes and smaller changes
+
+- **Compare study areas** stays open. In earlier versions the window could close as soon as it had opened.
+- The map preview in the atlas editor shows OpenStreetMap again, in place of "Access blocked" tiles.
+- **Exit** in Special focus asks about unsaved edits again. In 5.7.0 and 5.7.1 it closed without asking.
+- Large windows, such as the report window, can no longer open outside every screen on computers with several screens.
+- Columns in the QGIS 3D views keep their tops in QGIS 4.4.
+- A data folder kept from an earlier version receives the settings newer versions have added to `config.ini`. Your own values are kept.
+- The **license** is stated on the About tab, in `LICENSE.txt` in the program folder and in the user guide, and the license texts of the libraries MESA is built with come along in the `licenses` folder.
+- The **About** tab has a **What's new** box with a short list of the changes.
+
+### Upgrading
+
+Run the installer. MESA asks whether to continue with your existing data: answer that you continue. Run **Process** with the QGIS stage ticked to get the web map, the ArcGIS export and the new 3D views.
 
 ---
 
@@ -10,7 +53,7 @@ MESA 5.7 is a release about **scale and safety**. Projects take far less disk an
 
 If you only read one section, read the first one.
 
-*Platforms.* MESA 5.7 is out for Windows 11. The macOS build follows as a later version of the same Zenodo record. Until then the newest macOS build is 5.6.0, and none of the changes on this page are in it.
+*Platforms.* MESA 5.7 is available for Windows 11 and, from 5.7.1, for macOS on Apple Silicon.
 
 ### Important: generating H3 or QDGC could delete your mosaic
 
@@ -254,7 +297,7 @@ Starting a second report while the first was still being written could produce a
 - **The progress map shows what is actually computed.** Areas turn light green when intersected and dark green when their results are written. It used to colour areas by count rather than by which ones had finished, and turned everything green before the sensitivity values existed.
 - **Projects with an incomplete geocode file open normally.** A geocode table written by an early 5.7 development build could stop processing with an error about a missing coordinate system, and hide the Classification rasters. MESA now reads such files correctly; nothing needs regenerating.
 - **Saving in the Assets editor no longer breaks atlas generation.** Each save had stripped the spatial metadata from the asset-group table, after which creating an atlas failed.
-- **macOS** (in the macOS build of 5.7, which follows later): the Tiles and Classification stages run in the packaged app. In 5.6.0 they failed with "Missing helper" while the data stages ran.
+- **macOS** (in the macOS build of 5.7): the Tiles and Classification stages run in the packaged app. In 5.6.0 they failed with "Missing helper" while the data stages ran.
 
 ---
 

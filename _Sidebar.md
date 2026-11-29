@@ -4,6 +4,7 @@
 
 - [[Home]]
 - [[Mesa-changelog-overview]]
+- [[Installation]]
 - [[Quickstart]]
 - [[User-interface]]
 - [[Data]]
@@ -29,5 +30,6 @@
 Compiled versions of the MESA tool are available at Zenodo:
 [MESA compiled versions](https://zenodo.org/communities/mesatool/)
 
-Current release: [5.7.1](https://doi.org/10.5281/zenodo.23337078)
-Cite MESA: [doi.org/10.5281/zenodo.10775727](https://doi.org/10.5281/zenodo.10775727)
+Current release: [5.7.1](https://doi.org/10.5281/zenodo.23481060)
+Cite MESA: [doi.org/10.5281/zenodo.10775727](https://doi.org/10.5281/zenodo.10775727)  
+License: [GPL-3.0-or-later](https://github.com/ragnvald/mesa/blob/main/LICENSE)
