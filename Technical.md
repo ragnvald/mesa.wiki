@@ -3,11 +3,11 @@
 > This page is for developers, GIS administrators, and IT support.
 > If you only want to run MESA and produce results, use [[Quickstart]] and [[User-interface]] instead.
 
-MESA 5.7 is the current release line, and 5.8 is on its way. The method continues to evolve, and the implementation is still being refined around that method.
+MESA 5.8 is the current release line. The method continues to evolve, and the implementation is still being refined around that method.
 
 ## System requirements (minimum)
 
-- Windows 11, or macOS on Apple Silicon (the macOS build is arm64-only)
+- Windows 11, or macOS 15 or newer on Apple Silicon (the macOS build is arm64-only; macOS 27 recommended)
 - 16 GB RAM
 - 8 CPU cores
 
@@ -86,7 +86,7 @@ flowchart TB
 
 The packaged build is the normal delivery for analysts.
 
-- On Windows the installer (from 5.8.0) puts the program in `%LocalAppData%\Programs\MESA`; start MESA from the Start menu. A 5.7.1 archive is started with `mesa.exe` in the unzipped folder. On macOS the application is in Applications. See [[Installation]].
+- On Windows the installer puts the program in `%LocalAppData%\Programs\MESA`; start MESA from the Start menu. On macOS the application is in Applications. See [[Installation]].
 - Keep `mesa.exe`, `tools/` and `_internal/` together. `input/`, `output/`, `qgis/` and `config.ini` live in the data folder, not beside the program.
 - The launcher writes runtime messages to `log.txt` in the workspace root.
 

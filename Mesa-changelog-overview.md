@@ -1,14 +1,14 @@
 # MESA changelog — what's new
 
-This page summarises the user-visible changes in each MESA release, newest first. The newest published release is **MESA 5.7.1**; 5.8.0 is not published yet. Older release notes are kept underneath as the baseline so the page is self-contained.
+This page summarises the user-visible changes in each MESA release, newest first. The current release line is **MESA 5.8**; older release notes are kept underneath as the baseline so the page is self-contained.
 
 ---
 
-## Coming in 5.8
+## New in 5.8
 
-MESA 5.8 adds a **Windows installer**, **two new ways of handing on the results** and a round of **security updates**. Upgrade when it is published.
+MESA 5.8 adds a **Windows installer**, **two new ways of handing on the results** and a round of **security updates**. If you use an earlier version, upgrade.
 
-*Status.* MESA 5.8.0 is not published yet. Until it is, the newest build for Windows and macOS is 5.7.1.
+*Platforms.* MESA 5.8.0 is out for Windows 11 and for macOS 15 or newer on Apple Silicon (macOS 27 recommended).
 
 ### A Windows installer
 
@@ -43,7 +43,7 @@ A newer projection library computes the corridors around lines more accurately. 
 
 ### Upgrading
 
-Run the installer. MESA asks whether to continue with your existing data: answer that you continue. Run **Process** with the QGIS stage ticked to get the web map, the ArcGIS export and the new 3D views.
+On Windows, run the installer. On a Mac, replace MESA in Applications with the new one. MESA asks whether to continue with your existing data: answer that you continue. Run **Process** with the QGIS stage ticked to get the web map, the ArcGIS export and the new 3D views.
 
 ---
 

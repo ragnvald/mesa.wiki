@@ -1,13 +1,11 @@
 How to install, upgrade and remove MESA on Windows and macOS. For the first project, continue with [[Quickstart]].
 
-> **The Windows installer comes with MESA 5.8.0, which is not published yet.** The newest published build is 5.7.1. On Windows it is a zip archive: see [MESA 5.7.1 on Windows](#mesa-571-on-windows).
-
 ## Before you start
 
 | | Windows | macOS |
 | --- | --- | --- |
-| System | Windows 11, 64-bit | Apple Silicon. MESA 5.8.0 needs macOS 15 or newer (macOS 27 recommended); the 5.7.1 build needs macOS 26 |
-| Download | `MESA-<version>-setup.exe` (from 5.8.0) | `MESA_<version>_macos_<date>.dmg` |
+| System | Windows 11, 64-bit | Apple Silicon, macOS 15 or newer (macOS 27 recommended) |
+| Download | `MESA-<version>-setup.exe` | `MESA_<version>_macos_<date>.dmg` |
 | Administrator rights | Not needed | macOS asks for an administrator password if your account is not an administrator |
 
 Both need at least 16 GB of memory and 8 processor cores, and several gigabytes of free disk space for a project.
@@ -49,10 +47,6 @@ Run the installer of the new version. It replaces the program. When MESA starts,
 ### Remove
 
 Open **Windows Settings → Apps → Installed apps**, find **MESA** and choose **Uninstall**. The data folder stays. Delete it yourself if you no longer want the project.
-
-### MESA 5.7.1 on Windows
-
-There is no installer for 5.7.1. Unzip the archive into a folder of its own and start `mesa.exe`. The file `READ ME FIRST.txt` in the same folder explains where your data is kept. To remove it, delete that folder; the data folder stays.
 
 ## macOS
 

@@ -11,13 +11,13 @@ Complementing the method, the MESA tool provides a desktop workflow — for Wind
 
 If you use the packaged distribution, start with `mesa.exe` on Windows or the MESA application on macOS. If you are running from source, start with `python mesa.py`.
 
-MESA 5.7 is the current release line, and 5.8 is on its way. The method continues to evolve, and ongoing method development will guide future tool development.
+MESA 5.8 is the current release line. The method continues to evolve, and ongoing method development will guide future tool development.
 
 ## Download and citation
 
-The compiled builds are published on Zenodo, for Windows 11 and for macOS on Apple Silicon. The newest published release is MESA 5.7.1, for both. MESA 5.8.0 is not published yet; the [[Mesa-changelog-overview]] tells what it brings, among other things a Windows installer.
+The compiled builds are published on Zenodo, for Windows 11 and for macOS on Apple Silicon. The newest release is MESA 5.8.0, for both: an installer for Windows and a disk image for macOS. [[Installation]] has the steps.
 
-- **Current release (5.7.1):** https://doi.org/10.5281/zenodo.23481060
+- **Current release (5.8.0):** https://doi.org/10.5281/zenodo.24640428
 - **All versions / cite MESA:** https://doi.org/10.5281/zenodo.10775727
 
 ### Demonstration data
@@ -53,11 +53,11 @@ The packages hold input data only. To get from a package to results:
 
 Classification is switched off in the packages; tick it under **Configure → Classification** if you want it. The first report of a project needs a network connection and takes a few minutes, because the background maps are downloaded. Every package carries `docs/readme_demodata.txt` with its sources and credits. The two links above always lead to the newest version of the data.
 
-The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.23481060` for 5.7.1) when you need to state exactly which build produced a result.
+The second link is a *concept DOI* — it always resolves to the newest release, so it is the one to use in citations and in documents that should not go stale. Use the version DOI (`10.5281/zenodo.24640428` for 5.8.0) when you need to state exactly which build produced a result.
 
 ## System requirements (minimum)
 
-- Windows 11, or macOS on Apple Silicon
+- Windows 11, or macOS 15 or newer on Apple Silicon (macOS 27 recommended)
 - 16 GB RAM
 - 8 CPU cores
 

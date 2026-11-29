@@ -17,12 +17,12 @@ From the launcher you can import data, configure parameters, run processing, ope
 ## Getting ready
 
 1. **System** - Windows 11 or macOS on Apple Silicon, minimum 16 GB RAM, minimum 8 CPU cores, and optional QGIS for atlas authoring.
-2. **Program** - on Windows, run the MESA installer (from 5.8.0), or unzip the 5.7.1 archive into a folder of its own and start `mesa.exe`. On macOS, open the disk image and drag MESA to Applications. [[Installation]] has the steps. Or clone the repository (source).
-   - **Which version on which platform.** MESA 5.7.1 is the newest published build, for Windows 11 and macOS. 5.8.0 is not published yet (see the [[Mesa-changelog-overview]]).
+2. **Program** - on Windows, run the latest MESA installer. On macOS, open the disk image and drag MESA to Applications. [[Installation]] has the steps. Or clone the repository (source).
+   - **Which version on which platform.** MESA 5.8.0 is out for Windows 11 and for macOS 15 or newer on Apple Silicon (see the [[Mesa-changelog-overview]]).
    - **A packaged build keeps your data separately from the program.** On Windows the program folder holds only the program, its license texts and a `READ ME FIRST.txt`, and nothing you put there is read. On macOS the application bundle holds only the program.
    - **On the first start MESA asks where to keep your data.** It proposes `Documents\MESA` on Windows. If your Documents are synchronised by OneDrive or a similar service it proposes a folder outside the synchronised area, because a project is often several gigabytes of files that change while MESA runs. `input/`, `output/`, `config.ini`, `log.txt` and `qgis/` all live in the folder you choose.
    - **The data folder is shown at the bottom of the main window**, with a button that opens it. You can move it under the **Config** tab.
-   - **Upgrading:** on Windows, run the new installer. On macOS, replace MESA in Applications with the new one. With a zip archive, unzip it into a new folder. If your data folder was last used with another version, MESA asks whether to continue with that data or to start with an empty project. Starting empty renames the old folder and keeps it.
+   - **Upgrading:** on Windows, run the new installer. On macOS, replace MESA in Applications with the new one. If your data folder was last used with another version, MESA asks whether to continue with that data or to start with an empty project. Starting empty renames the old folder and keeps it.
 3. **Disk space** - plan for several GB free space for GeoParquet, MBTiles, logs, reports, and temporary processing files.
 4. **No data of your own yet?** Download a demonstration package from Zenodo: [synthetic test data](https://doi.org/10.5281/zenodo.21744039) (small, the right first choice) or [open data from Uganda, Kenya and Ghana](https://doi.org/10.5281/zenodo.21744272). Load it under **Manage data → Restore data**, then import the assets (**Assets → Import assets from folder**), load `input/settings.xlsx` under **Parameters → Load from Excel**, build the mosaic under **Geocodes**, and run **Process**. See [[Home]] for the packages.
 
